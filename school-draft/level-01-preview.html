@@ -57,27 +57,35 @@ p, li { font-size: 17px; }
 }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
 .b { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); }
-.b.off { background: var(--accent-soft); color: var(--accent); }
-.b.ok { background: var(--ok-soft); color: var(--ok); }
-.b.chat { background: var(--warn-soft); color: var(--warn); }
+.b.off { background: var(--accent-soft); color: var(--accent); border-color: #b7d6d4; }
+.b.ok { background: var(--ok-soft); color: var(--ok); border-color: #b7d8c4; }
+.b.chat { background: var(--warn-soft); color: var(--warn); border-color: #ead7a4; }
+.legend {
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted);
+ margin: 0 0 18px; max-width: 42rem;
+}
 .call { border: 1px solid var(--line); background: var(--paper); padding: 12px 14px; margin: 14px 0; }
 .call.warn { background: var(--warn-soft); border-color: #ead7a4; }
+.call > :first-child { margin-top: 0; }
+.call > :last-child { margin-bottom: 0; }
 .checkpoint { margin: 14px 0 22px; padding: 8px 12px; border-left: 3px solid var(--ok); background: var(--ok-soft); }
 figure { margin: 16px 0 20px; }
 figcaption, .cap { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
 img { max-width: 100%; height: auto; }
-ol.steps > li { margin: 8px 0; }
+main p { margin: 0 0 0.85rem; }
+ol.steps { margin: 10px 0 14px; padding-left: 1.35rem; }
+ol.steps > li { margin: 8px 0; padding-left: 0.15rem; }
 main ul { list-style: none; padding-left: 0; margin: 10px 0 14px; }
 main ul > li { position: relative; padding-left: 1.15em; margin: 6px 0; }
 main ul > li::before { content: "○"; position: absolute; left: 0; color: var(--accent); }
 code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; }
-.facts {
+.facts, .grid2 {
  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;
  margin: 14px 0 18px; font-family: "Segoe UI", Helvetica, Arial, sans-serif;
 }
-.facts div { border: 1px solid var(--line); background: var(--paper); padding: 10px 12px; }
-.facts b { display: block; font-size: 12px; color: var(--muted); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
-.facts span { font-size: 15px; }
+.facts div, .grid2 div { border: 1px solid var(--line); background: var(--paper); padding: 10px 12px; }
+.facts b, .grid2 b { display: block; font-size: 12px; color: var(--muted); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.facts span, .grid2 span { font-size: 15px; }
 figure.doc { margin: 16px 0 22px; position: relative; max-width: 100%; overflow: visible; }
 figure.doc img, .imgrow img {
  display: block; width: 100%; max-width: 100%; height: auto;
@@ -189,6 +197,7 @@ footer.page {
 <span class="b ok">Куб и Platform leveling — файлы есть</span>
 <span class="b chat">Слой по фото — нет эталонов высоко/низко</span>
 </div>
+<p class="legend">Зелёная полоса «можно дальше» — шаг закрыт. Жёлтый блок — осторожность или пока нет нужного фото.</p>
 
 <section id="facts">
     <h2>Цифры прогона лодочки</h2>
@@ -200,16 +209,16 @@ footer.page {
       <div><b>Оценка файла</b><span>~17,5 мин · 10,5 г</span></div>
       <div><b>Факт печати</b><span>~24,1 мин</span></div>
       <div><b>Нить</b><span>~3616 мм</span></div>
-      <div><b>Статус</b><span>completed</span></div>
+      <div><b>Статус</b><span>completed · готово</span></div>
     </div>
     <div class="imgrow screens">
 <figure class="doc">
 <img src="media/lesson-01-benchy/21-fluidd-start-temps.png" alt="Fluidd: начало печати, 210 и 60" loading="lazy">
-<figcaption class="cap">Fluidd в начале печати: сопло 210 °C, стол 60 °C</figcaption>
+<figcaption class="cap">Fluidd (веб-панель принтера) в начале печати: сопло 210 °C, стол 60 °C</figcaption>
 </figure>
 <figure class="doc">
 <img src="media/lesson-01-benchy/22-moonraker-temp-graph.png" alt="График температур Moonraker" loading="lazy">
-<figcaption class="cap">График temperature store после печати</figcaption>
+<figcaption class="cap">График температур после печати</figcaption>
 </figure>
 <figure class="doc">
 <img src="media/lesson-01-benchy/26-esun-label.jpg" alt="Этикетка eSUN PLA-Basic WHITE" loading="lazy">
@@ -263,19 +272,22 @@ footer.page {
       Скажите это вслух и запишите одной строкой. Тушить принтер сами вы не будете.
       Пока эта строка не записана, принтер не включайте.
     </p>
-    <div class="imgrow screens">
+    <div class="imgrow one">
 <figure class="doc">
 <img src="media/lesson-01-benchy/01-place-window.jpg" alt="Принтер у окна на жёстком столе" loading="lazy">
 <figcaption class="cap">Принтер у окна на жёстком столе</figcaption>
 </figure>
+</div>
+    <p>
+      Прежде чем вставлять вилку в розетку, загляните на заднюю стенку.
+      Над клавишей питания есть наклейка с напряжением: 220V~240V. Сверьте её с вашей розеткой.
+    </p>
+    <div class="imgrow one">
 <figure class="doc">
 <img src="media/lesson-01-benchy/28-power-switch.jpg" alt="Клавиша питания и наклейка 220–240 В" loading="lazy">
 <figcaption class="cap">Сзади: клавиша питания и наклейка 220–240 В</figcaption>
 </figure>
-</div><p>
-      Прежде чем вставлять вилку в розетку, загляните на заднюю стенку.
-      Над клавишей питания есть наклейка с напряжением: 220V~240V. Сверьте её с вашей розеткой.
-    </p>
+</div>
     <ul>
       <li>Совпало — запишите в журнал «совпало».</li>
       <li>Не совпало — не включайте принтер и покажите наклейку тому, кто его вам дал.</li>
@@ -284,7 +296,7 @@ footer.page {
       Не включайте принтер в один удлинитель с обогревателем или чайником.
       Когда включите, клавиша засветится красным — так и должно быть.
     </p>
-    <p class="checkpoint">Можно дальше, если место выбрано, путь к выходу записан, а напряжение на наклейке совпало с розеткой.</p>
+    <p class="checkpoint"><strong>Можно дальше, если</strong> место выбрано, путь к выходу записан, а напряжение на наклейке совпало с розеткой.</p>
 
     <h3 id="unpack">Распаковка</h3>
     <p>
@@ -334,7 +346,8 @@ footer.page {
     <p>
       Если пойдёт дым, запахнет гарью или полетят искры, уходите по записанному пути и к принтеру не возвращайтесь.
     </p>
-    <div class="call warn"><p>Нет отдельного кадра самопроверки / первого выравнивания стола — при желании доснимите с экрана</p></div><p class="checkpoint">Можно дальше, если в камере не осталось упаковки, голова освобождена от стяжек, трубка сидит до упора, а проверка и калибровка стола закончились.</p>
+    <div class="call warn"><p>Нет отдельного кадра самопроверки / первого выравнивания стола — при желании доснимите с экрана.</p></div>
+    <p class="checkpoint"><strong>Можно дальше, если</strong> в камере не осталось упаковки, голова освобождена от стяжек, трубка сидит до упора, а проверка и калибровка стола закончились.</p>
 
     <h3 id="update">Обновление</h3>
     <p>
@@ -373,10 +386,11 @@ footer.page {
 <img src="media/lesson-01-benchy/25-calibration-success.jpg" alt="Calibration successful" loading="lazy">
 <figcaption class="cap">Калибровка закончена</figcaption>
 </figure>
-</div><p>
+</div>
+    <p>
       Если на всё это ушёл вечер, ничего страшного: лодочку напечатаете в следующий раз. Распаковку повторять не придётся.
     </p>
-    <p class="checkpoint">Можно дальше, если обновлять было нечего или обе калибровки после обновления закончились.</p>
+    <p class="checkpoint"><strong>Можно дальше, если</strong> обновлять было нечего или обе калибровки после обновления закончились.</p>
 
     <h3 id="spool">Катушка</h3>
     <p>
@@ -389,7 +403,7 @@ footer.page {
     </p>
     <p>
       Для этого урока подходит только PLA. PETG, ABS, шёлковый и светящийся пластик сегодня не берите.
-      С шёлком будьте внимательны: его часто подписывают PLA Silk, и на экране принтера у него те же настройки, что у обычного PLA. Поэтому верьте этикетке, а не экрану.
+      Со шёлком будьте внимательны: его часто подписывают PLA Silk, и на экране принтера у него те же настройки, что у обычного PLA. Поэтому верьте этикетке, а не экрану.
     </p>
     <p>
       QIDI Box — блок на несколько катушек — в этом уроке снят. Если он всё ещё стоит на принтере, печать не начинайте.
@@ -408,6 +422,19 @@ footer.page {
 <img src="media/lesson-01-benchy/26-esun-label.jpg" alt="Этикетка eSUN" loading="lazy">
 <figcaption class="cap">Этикетка катушки автора: PLA, 210–230 °C</figcaption>
 </figure>
+</div>
+<p>
+      Наденьте катушку на держатель и проверьте, что она свободно крутится от руки, а витки не заходят друг на друга.
+      Конец прутка срежьте прямо кусачками, лезвием от пальцев.
+    </p>
+    <p>Теперь загрузите пруток:</p>
+    <ol class="steps">
+      <li>Вставьте пруток во внешний вход и продвигайте, пока он не упрётся. Дальше не толкайте — остальное сделает принтер.</li>
+      <li>На экране нажмите иконку катушки. Появится меню из трёх пунктов: Edit, Load, Unload.</li>
+      <li>Нажмите Load — загрузку. Edit не открывайте: это редактор настроек пластика, а не загрузка.</li>
+      <li>Дождитесь, пока из сопла выйдет ровная нить.</li>
+    </ol>
+    <div class="imgrow screens">
 <figure class="doc">
 <img src="media/lesson-01-benchy/36-filament-slot-pla.jpg" alt="Слот PLA на экране" loading="lazy">
 <figcaption class="cap">Катушка PLA на экране</figcaption>
@@ -420,18 +447,8 @@ footer.page {
 <img src="media/lesson-01-benchy/38-filament-loading.jpg" alt="Загрузка пластика, нагрев" loading="lazy">
 <figcaption class="cap">Загрузка с внешней катушки</figcaption>
 </figure>
-</div><p>
-      Наденьте катушку на держатель и проверьте, что она свободно крутится от руки, а витки не заходят друг на друга.
-      Конец прутка срежьте прямо кусачками, лезвием от пальцев.
-    </p>
-    <p>Теперь загрузите пруток:</p>
-    <ol class="steps">
-      <li>Вставьте пруток во внешний вход и продвигайте, пока он не упрётся. Дальше не толкайте — остальное сделает принтер.</li>
-      <li>На экране нажмите иконку катушки. Появится меню из трёх пунктов: Edit, Load, Unload.</li>
-      <li>Нажмите Load — загрузку. Edit не открывайте: это редактор настроек пластика, а не загрузка.</li>
-      <li>Дождитесь, пока из сопла выйдет ровная нить.</li>
-    </ol>
-    <p>
+</div>
+<p>
       Пруток через Box не подавайте. Холодный пруток назад не тяните.
       Если меню из трёх пунктов не появилось, перепишите, что на экране, и не печатайте.
     </p>
@@ -446,7 +463,7 @@ footer.page {
       <li>Загрузите пруток ещё раз.</li>
     </ol>
     <p>Если и со второго раза не вышло, дайте принтеру остыть, перепишите экран и сегодня не печатайте.</p>
-    <p class="checkpoint">Можно дальше, если в журнале записаны марка и PLA, катушка свободно крутится, а из сопла вышла ровная нить.</p>
+    <p class="checkpoint"><strong>Можно дальше, если</strong> в журнале записаны марка и PLA, катушка свободно крутится, а из сопла вышла ровная нить.</p>
 
     <h3 id="sheet">Лист и дверца</h3>
     <p>
@@ -468,7 +485,21 @@ footer.page {
     <p>
       Положите лист обратно на стол и проверьте, что он не качается, а края совпадают.
     </p>
-    <p>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/39-sheet-wash.jpg" alt="Мойка листа губкой" loading="lazy">
+<figcaption class="cap">Лист моют вне принтера</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/40-sheet-dry.jpg" alt="Сушка листа" loading="lazy">
+<figcaption class="cap">Вытирают насухо</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/41-sheet-clean.jpg" alt="Чистый сухой лист" loading="lazy">
+<figcaption class="cap">Чистый сухой лист</figcaption>
+</figure>
+</div>
+<p>
       Теперь откройте переднюю дверцу и снимите верхнее стекло: PLA печатают с открытым верхом.
       В закрытой камере пруток размягчается раньше, чем дойдёт до сопла, и печать встаёт.
     </p>
@@ -494,26 +525,11 @@ footer.page {
 <img src="media/lesson-01-benchy/29-top-glass-film.jpg" alt="Плёнка на верхнем стекле" loading="lazy">
 <figcaption class="cap">Заводская плёнка на верхнем стекле</figcaption>
 </figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/27-scraper.jpg" alt="Металлический скребок из комплекта" loading="lazy">
-<figcaption class="cap">Металлический скребок из комплекта</figcaption>
-</figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/39-sheet-wash.jpg" alt="Мойка листа губкой" loading="lazy">
-<figcaption class="cap">Лист моют вне принтера</figcaption>
-</figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/40-sheet-dry.jpg" alt="Сушка листа" loading="lazy">
-<figcaption class="cap">Вытирают насухо</figcaption>
-</figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/41-sheet-clean.jpg" alt="Чистый сухой лист" loading="lazy">
-<figcaption class="cap">Чистый сухой лист</figcaption>
-</figure>
-</div><p>
+</div>
+<p>
       Напоследок загляните в камеру и уберите инструменты, пакеты и обрезки упаковки. На лист ничего не кладите.
     </p>
-    <p class="checkpoint">Можно дальше, если лист сухой и лежит ровно, дверца открыта, стекло лежит на столе, а в камере пусто.</p>
+    <p class="checkpoint"><strong>Можно дальше, если</strong> лист сухой и лежит ровно, дверца открыта, стекло лежит на столе, а в камере пусто.</p>
 
     <h3 id="print">Печать</h3>
     <p>
@@ -526,20 +542,18 @@ footer.page {
       На плитке файла написано около 17 минут и 10 г.
     </p>
     <p>
-      Берите только этот файл. Если его нет, не заменяйте его другим и сегодня не печатайте.
+      Берите только этот файл. Если его нет, не заменяйте его другим и сегодня не печатайте.</p>
 <div class="imgrow screens">
 <figure class="doc">
 <img src="media/lesson-01-benchy/42-internal-models-grid.jpg" alt="Заводские модели во Internal" loading="lazy">
-<figcaption class="cap">Заводские модели во встроенной памяти</figcaption>
+<figcaption class="cap">Заводские модели во встроенной памяти: лодочка — 3DBenchy</figcaption>
 </figure>
 <figure class="doc">
-<img src="media/lesson-01-benchy/43-internal-models-more.jpg" alt="Ещё модели во Internal" loading="lazy">
-<figcaption class="cap">Прокрутка списка Internal</figcaption>
+<img src="media/lesson-01-benchy/05-plate-confirm-benchy.jpg" alt="Подтверждение 3DBenchy" loading="lazy">
+<figcaption class="cap">Файл лодочки: около 17 минут и 10 г</figcaption>
 </figure>
 </div>
-
-    </p>
-    <p>
+<p>
       Теперь сверьте температуру. Файл нагреет сопло до 210 °C, а стол — до 60 °C.
       Возьмите диапазон с этикетки и мысленно расширьте его на 15 °C в обе стороны:
     </p>
@@ -552,6 +566,12 @@ footer.page {
       Справа должно быть написано PLA и EXT. EXT означает внешнюю катушку.
       Если там другой пластик или не EXT, Print не нажимайте. Edit не открывайте.
     </p>
+    <div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/06-match-filament-pla.jpg" alt="Match filament PLA" loading="lazy">
+<figcaption class="cap">Match filament: справа PLA и EXT</figcaption>
+</figure>
+</div>
     <p>
       Флешка для этого урока не нужна. На фирменной флешке из коробки лежат программы и инструкция, лодочки там нет.
       Чужие файлы из интернета не скачивайте.
@@ -566,30 +586,19 @@ footer.page {
     </p>
     <div class="imgrow screens">
 <figure class="doc">
-<img src="media/lesson-01-benchy/03-internal-factory-files.jpg" alt="Internal с заводскими файлами" loading="lazy">
-<figcaption class="cap">Заводские файлы во встроенной памяти</figcaption>
-</figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/05-plate-confirm-benchy.jpg" alt="Подтверждение 3DBenchy" loading="lazy">
-<figcaption class="cap">Файл лодочки: около 17 минут и 10 г</figcaption>
-</figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/06-match-filament-pla.jpg" alt="Match filament PLA" loading="lazy">
-<figcaption class="cap">Match filament: справа PLA и EXT</figcaption>
-</figure>
-<figure class="doc">
 <img src="media/lesson-01-benchy/07-heating-clean-nozzle.jpg" alt="Нагрев, Clean nozzle" loading="lazy">
 <figcaption class="cap">Нагрев и очистка сопла</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/20-prime-line.jpg" alt="Линия прочистки на листе" loading="lazy">
+<figcaption class="cap">Линия прочистки сопла перед первым слоем</figcaption>
 </figure>
 <figure class="doc">
 <img src="media/lesson-01-benchy/08-printing-screen-4pct.jpg" alt="Печать, 210 и 60" loading="lazy">
 <figcaption class="cap">Идёт печать: сопло 210 °C, стол 60 °C</figcaption>
 </figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/12-screen-pause-stop-57pct.jpg" alt="Pause и Stop на экране" loading="lazy">
-<figcaption class="cap">Кнопки Pause и Stop</figcaption>
-</figure>
-</div><p>
+</div>
+<p>
       После старта не суйте руки в камеру: сопло и стол горячие, а голова движется.
       Смотрите на первый слой сбоку, не прижимаясь лицом к проёму. В норме нити ложатся рядом друг с другом и держатся на листе.
     </p>
@@ -612,18 +621,19 @@ footer.page {
 <figcaption class="cap">Сопло слишком высоко, в норме и слишком низко. Схема STEMFIE, CC BY-SA</figcaption>
 </figure>
 <figure class="doc">
-<img src="media/lesson-01-benchy/11-progress-hull.jpg" alt="Печать корпуса лодочки" loading="lazy">
-<figcaption class="cap">Печать идёт</figcaption>
+<img src="media/lesson-01-benchy/12-screen-pause-stop-57pct.jpg" alt="Pause и Stop на экране" loading="lazy">
+<figcaption class="cap">Кнопки Pause и Stop</figcaption>
 </figure>
 <figure class="doc">
-<img src="media/lesson-01-benchy/20-prime-line.jpg" alt="Линия прочистки на листе" loading="lazy">
-<figcaption class="cap">Линия прочистки сопла перед печатью</figcaption>
+<img src="media/lesson-01-benchy/11-progress-hull.jpg" alt="Печать корпуса лодочки" loading="lazy">
+<figcaption class="cap">Печать идёт</figcaption>
 </figure>
 <figure class="doc">
 <img src="media/lesson-01-benchy/13-print-complete.jpg" alt="Print Complete" loading="lazy">
 <figcaption class="cap">Печать закончена</figcaption>
 </figure>
-</div><p>
+</div>
+<p>
       Когда нити легли и держатся, можно отойти, но так, чтобы слышать принтер.
       В другую комнату не уходите, путь к выходу держите свободным.
     </p>
@@ -641,7 +651,7 @@ footer.page {
       <li><strong>Кончилась нить.</strong> Остановите печать, дождитесь, пока принтер остынет, и перепишите надпись с экрана. Новый файл поверх недопечатанной лодочки не запускайте. Зачёта в этот раз не будет.</li>
       <li><strong>Погас свет.</strong> Эту печать не продолжайте. Если после включения экран предложит продолжить, не соглашайтесь, а просто запишите, что он предложил. Новый файл поверх недопечатанной лодочки тоже не запускайте. Как продолжать оборванную печать, разберём на отдельном занятии.</li>
     </ul>
-    <p class="checkpoint">Можно дальше, если печать дошла до конца, а в журнале записано, скребло ли сопло и держалась ли нить. Если печать пришлось остановить, зачёта пока нет.</p>
+    <p class="checkpoint"><strong>Можно дальше, если</strong> печать дошла до конца, а в журнале записано, скребло ли сопло и держалась ли нить. Если печать пришлось остановить, зачёта пока нет.</p>
 
     <h3 id="remove">Снять и записать</h3>
     <p>
@@ -665,6 +675,10 @@ footer.page {
 <figcaption class="cap">Лист сгибают, и лодочка отходит</figcaption>
 </figure>
 <figure class="doc">
+<img src="media/lesson-01-benchy/27-scraper.jpg" alt="Металлический скребок из комплекта" loading="lazy">
+<figcaption class="cap">Металлический скребок из комплекта</figcaption>
+</figure>
+<figure class="doc">
 <img src="media/lesson-01-benchy/16-benchy-bottom.jpg" alt="Низ лодочки" loading="lazy">
 <figcaption class="cap">Низ лодочки</figcaption>
 </figure>
@@ -676,11 +690,8 @@ footer.page {
 <img src="media/lesson-01-benchy/18-benchy-front.jpg" alt="Нос лодочки" loading="lazy">
 <figcaption class="cap">Нос</figcaption>
 </figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/19-purge-chute.jpg" alt="Отсек для сброса отходов при подготовке головы" loading="lazy">
-<figcaption class="cap">Отсек, куда принтер сбрасывает пластик, пока готовит голову к печати</figcaption>
-</figure>
-</div><p>
+</div>
+<p>
       Теперь допишите в журнал вторую фразу: что получилось. Первую не исправляйте.
     </p>
     <p>
@@ -688,7 +699,7 @@ footer.page {
       Потом найдите сопло на остывшей голове. Голову не разбирайте, сопло не трогайте.
     </p>
     <p>И последнее: лодочка — не посуда. Не используйте её для еды и питья.</p>
-    <p class="checkpoint">Зачёт: лодочка целая, в журнале две фразы, сопло вы не трогали, на листе нет новых царапин.</p>
+    <p class="checkpoint"><strong>Зачёт:</strong> лодочка целая, в журнале две фразы, сопло вы не трогали, на листе нет новых царапин.</p>
     <p>
       Готово: у вас первая напечатанная деталь, и видно, что она сложена из нитей.
       Дальше по плану — два одинаковых кубика, напечатанных тем же способом и без новых настроек.
@@ -738,7 +749,7 @@ footer.page {
 <figcaption class="cap">Voron_Design_Cube: около 26 минут, 10 г</figcaption>
 </figure>
 </div>
-<p class="checkpoint">Зачёт: два целых куба рядом и фраза «похожи» или «не похожи» в журнале.</p>
+<p class="checkpoint"><strong>Зачёт:</strong> два целых куба рядом и фраза «похожи» или «не похожи» в журнале.</p>
 </section>
 
 <section id="vtoroy">
@@ -746,17 +757,13 @@ footer.page {
 <p>Третий зачёт уровня. Другая деталь, тот же способ: заводской файл, PLA, без правок в настройках.</p>
 <p>Во Internal найдите <code>Platform leveling block.gcode</code> (на экране часто <code>Platform leveli…</code>). На плитке около 26 минут и 14 г. Не путайте с <code>Hot bed leveling block</code> — это другой файл, его сейчас не берите.</p>
 <p>Печатайте как лодочку и кубы. После печати запишите в журнал, что получилось. Слайсер и чужие модели из сети не открывайте.</p>
-<div class="imgrow screens">
+<div class="imgrow one">
 <figure class="doc">
 <img src="media/lesson-01-benchy/45-platform-leveling-confirm.jpg" alt="Подтверждение Platform leveling block" loading="lazy">
 <figcaption class="cap">Platform leveling block: около 26 минут, 14 г</figcaption>
 </figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/43-internal-models-more.jpg" alt="Продолжение списка Internal" loading="lazy">
-<figcaption class="cap">Внизу списка Internal тоже есть Platform leveling</figcaption>
-</figure>
 </div>
-<p class="checkpoint">Зачёт: целая деталь Platform leveling и строка в журнале.</p>
+<p class="checkpoint"><strong>Зачёт:</strong> целая деталь Platform leveling и строка в журнале.</p>
 </section>
 
 <section id="pitanie">
@@ -771,16 +778,16 @@ footer.page {
         Как продолжать оборванную печать — отдельное занятие по
         <a href="https://wiki.qidi3d.com/en/Q2/power-loss-recover" target="_blank" rel="noopener">Power loss recover</a>.
       </p>
-      <div class="call warn"><p>Пока нет вашего кадра диалога Confirm / продолжения печати.</p></div>
     </div>
+    <div class="call warn"><p>Пока нет вашего кадра диалога Confirm / продолжения печати.</p></div>
     <div class="call">
       <h3>47а. Нить кончилась</h3>
       <p>
         Перепишите текст с экрана. Если принтер предлагает загрузить нить — Load — и продолжить ту же печать, делайте так.
         Новый файл поверх недопечатанной детали не запускайте. Кадр этого экрана ещё не снят.
       </p>
-      <div class="call warn"><p>Пока нет кадра экрана при конце или обрыве нити.</p></div>
     </div>
+    <div class="call warn"><p>Пока нет кадра экрана при конце или обрыве нити.</p></div>
   </section>
 
 <section id="uhod">
