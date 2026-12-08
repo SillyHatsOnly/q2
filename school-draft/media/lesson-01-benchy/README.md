@@ -65,3 +65,7 @@ Platform Calibration (ручная высота) лежит отдельно: `s
 | 45-platform-leveling-confirm | Platform leveling block — 3-я задача уровня |
 | 46-hotbed-leveling-confirm | Hot bed leveling block (заводской, не задача урока) |
 | 47-kickstart-torture-not-for-lesson | Kickstart_TortureTest (не брать в урок) |
+
+| 50-firmware-update | Firmware → Update |
+| 51-function-menu | Function: Calibration / Filament Drying / Platform Calibration |
+| 52-wifi-connected | Wi‑Fi подключён |

@@ -73,19 +73,19 @@ figure { margin: 16px 0 20px; }
 figcaption, .cap { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
 img { max-width: 100%; height: auto; }
 main p { margin: 0 0 0.85rem; }
-ol.steps { margin: 10px 0 14px; padding-left: 1.35rem; }
-ol.steps > li { margin: 8px 0; padding-left: 0.15rem; }
+ol.steps { margin: 10px 0 14px; padding-left: 1.6rem; }
+ol.steps > li { margin: 10px 0; padding-left: 0.35rem; }
 main ul { list-style: none; padding-left: 0; margin: 10px 0 14px; }
-main ul > li { position: relative; padding-left: 1.15em; margin: 6px 0; }
-main ul > li::before { content: "○"; position: absolute; left: 0; color: var(--accent); }
+main ul > li { position: relative; padding-left: 1.55em; margin: 8px 0; }
+main ul > li::before { content: "○"; position: absolute; left: 0.1em; top: 0; color: var(--accent); }
 code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; }
 .facts, .grid2 {
  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;
  margin: 14px 0 18px; font-family: "Segoe UI", Helvetica, Arial, sans-serif;
 }
 .facts div, .grid2 div { border: 1px solid var(--line); background: var(--paper); padding: 10px 12px; }
-.facts b, .grid2 b { display: block; font-size: 12px; color: var(--muted); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
-.facts span, .grid2 span { font-size: 15px; }
+.facts b, .grid2 b { display: block; font-size: 12px; color: var(--muted); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
+.facts span, .grid2 span { display: block; font-size: 15px; line-height: 1.35; }
 figure.doc { margin: 16px 0 22px; position: relative; max-width: 100%; overflow: visible; }
 figure.doc img, .imgrow img {
  display: block; width: 100%; max-width: 100%; height: auto;
@@ -195,6 +195,7 @@ footer.page {
 <div class="badges">
 <span class="b ok">Лодочка готова</span>
 <span class="b ok">Куб и Platform leveling — файлы есть</span>
+<span class="b ok">Холодный уход готов</span>
 <span class="b chat">Слой по фото — нет эталонов высоко/низко</span>
 </div>
 <p class="legend">Зелёная полоса «можно дальше» — шаг закрыт. Жёлтый блок — осторожность или пока нет нужного фото.</p>
@@ -365,6 +366,16 @@ footer.page {
       <li>Если обновление началось, дождитесь конца и не выключайте принтер на полпути. Исключение одно: дым, запах гари или искры. Тогда сначала уходите.</li>
       <li>Если QIDI Box уже подключён, не выключайте его, пока экран не сообщит, что обновление закончилось.</li>
     </ul>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/52-wifi-connected.png" alt="Wi‑Fi подключён" loading="lazy">
+<figcaption class="cap">Сеть подключена</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/50-firmware-update.jpg" alt="Экран Firmware с кнопкой Update" loading="lazy">
+<figcaption class="cap">Firmware → Update: проверка обновления по сети</figcaption>
+</figure>
+</div>
     <p>
       После обновления откройте Function → Calibration. На экране две галочки:
       Auto Leveling (выравнивание стола, около 15 минут) и Input Shaping (около 7 минут).
@@ -373,7 +384,11 @@ footer.page {
     <p>
       Что делает вторая проверка, разберём в другой раз. Пока обе не закончились, печать не запускайте.
     </p>
-    <div class="imgrow screens">
+<div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/51-function-menu.jpg" alt="Меню Function" loading="lazy">
+<figcaption class="cap">Function: дальше нужен Calibration</figcaption>
+</figure>
 <figure class="doc">
 <img src="media/lesson-01-benchy/23-calibration-menu.jpg" alt="Calibration: две галочки и Start" loading="lazy">
 <figcaption class="cap">Меню Calibration: две галочки и Start</figcaption>
@@ -411,16 +426,12 @@ footer.page {
     </p>
     <div class="imgrow screens">
 <figure class="doc">
-<img src="media/lesson-01-benchy/02-spool-holder-left.jpg" alt="Катушка на левом держателе" loading="lazy">
-<figcaption class="cap">Катушка на левом держателе</figcaption>
-</figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/35-spool-holder-tube.jpg" alt="Боковой держатель и трубка" loading="lazy">
-<figcaption class="cap">Держатель и трубка внешней катушки</figcaption>
+<img src="media/lesson-01-benchy/35-spool-holder-tube.jpg" alt="Пустой боковой держатель и трубка" loading="lazy">
+<figcaption class="cap">Пустой держатель и трубка внешней катушки</figcaption>
 </figure>
 <figure class="doc">
 <img src="media/lesson-01-benchy/26-esun-label.jpg" alt="Этикетка eSUN" loading="lazy">
-<figcaption class="cap">Этикетка катушки автора: PLA, 210–230 °C</figcaption>
+<figcaption class="cap">Тип катушки на этикетке: PLA, 210–230 °C</figcaption>
 </figure>
 </div>
 <p>
@@ -434,7 +445,7 @@ footer.page {
       <li>Нажмите Load — загрузку. Edit не открывайте: это редактор настроек пластика, а не загрузка.</li>
       <li>Дождитесь, пока из сопла выйдет ровная нить.</li>
     </ol>
-    <div class="imgrow screens">
+<div class="imgrow screens">
 <figure class="doc">
 <img src="media/lesson-01-benchy/36-filament-slot-pla.jpg" alt="Слот PLA на экране" loading="lazy">
 <figcaption class="cap">Катушка PLA на экране</figcaption>
@@ -445,7 +456,17 @@ footer.page {
 </figure>
 <figure class="doc">
 <img src="media/lesson-01-benchy/38-filament-loading.jpg" alt="Загрузка пластика, нагрев" loading="lazy">
-<figcaption class="cap">Загрузка с внешней катушки</figcaption>
+<figcaption class="cap">Идёт загрузка</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/04-load-filament.jpg" alt="Этапы Load Filament" loading="lazy">
+<figcaption class="cap">Load: нагрев и подача прутка</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/02-spool-holder-left.jpg" alt="Катушка на левом держателе, пруток заправлен" loading="lazy">
+<figcaption class="cap">Катушка на держателе, пруток заправлен в печать</figcaption>
 </figure>
 </div>
 <p>
@@ -504,11 +525,10 @@ footer.page {
       В закрытой камере пруток размягчается раньше, чем дойдёт до сопла, и печать встаёт.
     </p>
     <p>
-      Если на верхнем стекле осталась заводская плёнка, снимите её.
       Стекло берите двумя руками и кладите плашмя на стол рядом с принтером — не в камеру и не на пол.
       Если стекло не снимается, запишите это и не начинайте печать.
     </p>
-    <div class="imgrow screens">
+<div class="imgrow screens">
 <figure class="doc">
 <img src="media/lesson-01-benchy/31-door-hatch-closed.jpg" alt="Дверца и верх закрыты" loading="lazy">
 <figcaption class="cap">Дверца и верх закрыты</figcaption>
@@ -520,10 +540,6 @@ footer.page {
 <figure class="doc">
 <img src="media/lesson-01-benchy/33-door-open.jpg" alt="Передняя дверца открыта" loading="lazy">
 <figcaption class="cap">Дверца открыта</figcaption>
-</figure>
-<figure class="doc">
-<img src="media/lesson-01-benchy/29-top-glass-film.jpg" alt="Плёнка на верхнем стекле" loading="lazy">
-<figcaption class="cap">Заводская плёнка на верхнем стекле</figcaption>
 </figure>
 </div>
 <p>
@@ -792,18 +808,41 @@ footer.page {
 
 <section id="uhod">
     <h2>48–49. Холодный уход</h2>
-    <div class="call">
-      <p><strong>48.</strong> Когда принтер остыл и выключен, сухой тряпкой сотрите пыль с корпуса снаружи. Крышки не открывайте, водой не мойте, валы не смазывайте.</p>
-      <p><strong>49.</strong> Проверьте, сидит ли трубка. Не вынимайте её.</p>
-      <p>Подробного текста занятия ещё нет. Отдельные фото почти не обязательны.</p>
-    </div>
-    <div class="imgrow one">
+    <p>
+      Когда три зачёта уровня уже записаны — или печать пришлось остановить и принтер остыл — сделайте короткий холодный уход.
+      Горячий принтер не протирайте.
+    </p>
+    <h3>48. Пыль с корпуса</h3>
+    <p>
+      Выключите питание клавишей на задней стенке. Сухой мягкой тряпкой сотрите пыль с корпуса снаружи:
+      бока, дверца, верх, если он на месте.
+    </p>
+    <ul>
+      <li>Крышки и панели не открывайте.</li>
+      <li>Водой, средством для стёкол и влажными салфетками корпус не мойте.</li>
+      <li>Валы, ремни и направляющие не смазывайте — это не этот уровень.</li>
+    </ul>
+    <p class="checkpoint"><strong>Можно дальше, если</strong> питание выключено, а снаружи корпус без видимой пыли.</p>
+    <h3>49. Трубка на месте</h3>
+    <p>
+      Посмотрите на боковой держатель и трубку. Трубка должна сидеть в штуцере до упора.
+      Легко потяните у самого разъёма: если держится и не выскальзывает — всё в порядке. Вынимать трубку для проверки не нужно.
+    </p>
+    <p>
+      Если трубка вышла, посадите её до упора так же, как при распаковке, и снова проверьте лёгким усилием.
+      Пока она не сидит, урок не закрывайте.
+    </p>
+<div class="imgrow one">
 <figure class="doc">
-<img src="media/lesson-01-benchy/02-spool-holder-left.jpg" alt="Трубка на держателе" loading="lazy">
-<figcaption class="cap">Проверка: трубка сидит на держателе</figcaption>
+<img src="media/lesson-01-benchy/35-spool-holder-tube.jpg" alt="Держатель и трубка" loading="lazy">
+<figcaption class="cap">Проверка: трубка сидит в штуцере</figcaption>
 </figure>
 </div>
-<div class="call warn"><p>По желанию: кадр выключенного принтера после урока.</p></div>
+    <p class="checkpoint"><strong>Зачёт уровня 1:</strong> лодочка, два куба и Platform leveling записаны в журнале; корпус протёрт; трубка на месте.</p>
+    <p>
+      На сегодня всё. Следующий уровень — уже другие детали и одна правка настроек за печать.
+      К нему переходите только с тремя зачётами и закрытым холодным уходом.
+    </p>
 </section>
 
 </main>
