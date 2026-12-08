@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+ try { document.documentElement.classList.add("js"); } catch (e) {}
+})();
+</script>
+<title>Уровень 1 · школа QIDI Q2</title>
+<meta name="robots" content="noindex">
+<style>
+
+:root {
+ --bg: #f3efe6; --paper: #faf7f2; --nav: #efeae1; --ink: #1c1915; --muted: #5c564c;
+ --line: #d9d0c2; --accent: #0e5f5c; --accent-soft: #e5f1f0; --warn: #7a4e08; --warn-soft: #f8efd8;
+ --stop: #7f2430; --stop-soft: #f8e6e8; --ok: #1d5c32; --ok-soft: #e5f2ea; --img-bg: #fff;
+ color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+ margin: 0; background: var(--bg); color: var(--ink);
+ font: 17px/1.55 Georgia, "Liberation Serif", "Noto Serif", "Times New Roman", serif;
+ font-synthesis: none; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+.layout {
+ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px) minmax(0, 1fr);
+ column-gap: 0; min-height: 100vh; width: 100%; max-width: 100%; margin: 0; padding: 0 16px;
+}
+nav {
+ grid-column: 1; justify-self: end; width: 100%; max-width: 240px; box-sizing: border-box;
+ position: sticky; top: 0; height: 100vh; overflow: auto; padding: 22px 20px 40px 0;
+ border-right: 1px solid var(--line); background: var(--bg);
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; line-height: 1.35;
+}
+nav strong { display: block; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+nav a { display: block; color: var(--ink); text-decoration: none; padding: 5px 0; }
+nav a.sub { padding-left: 12px; font-size: 12.5px; color: var(--muted); }
+nav a:hover, nav a.on { color: var(--accent); }
+nav a.on { font-weight: 650; }
+nav .g { margin: 14px 0 2px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+main { grid-column: 2; max-width: none; width: 100%; min-width: 0; padding: 36px 8px 80px 28px; overflow-x: clip; }
+h1, h2, h3 { font-weight: 700; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: 26px; line-height: 1.2; margin: 48px 0 12px; padding-top: 12px; }
+h3 { font-size: 19px; margin: 26px 0 8px; }
+p, li { font-size: 17px; }
+.lede { font-size: 19px; color: var(--muted); }
+.meta { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); }
+.banner {
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px;
+ background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line);
+ padding: 10px 12px; margin: 0 0 18px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+.b { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); }
+.b.off { background: var(--accent-soft); color: var(--accent); }
+.b.ok { background: var(--ok-soft); color: var(--ok); }
+.b.chat { background: var(--warn-soft); color: var(--warn); }
+.call { border: 1px solid var(--line); background: var(--paper); padding: 12px 14px; margin: 14px 0; }
+.call.warn { background: var(--warn-soft); border-color: #ead7a4; }
+.checkpoint { margin: 14px 0 22px; padding: 8px 12px; border-left: 3px solid var(--ok); background: var(--ok-soft); }
+figure { margin: 16px 0 20px; }
+figcaption, .cap { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
+img { max-width: 100%; height: auto; }
+ol.steps > li { margin: 8px 0; }
+main ul { list-style: none; padding-left: 0; margin: 10px 0 14px; }
+main ul > li { position: relative; padding-left: 1.15em; margin: 6px 0; }
+main ul > li::before { content: "○"; position: absolute; left: 0; color: var(--accent); }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; }
+.facts {
+ display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;
+ margin: 14px 0 18px; font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.facts div { border: 1px solid var(--line); background: var(--paper); padding: 10px 12px; }
+.facts b { display: block; font-size: 12px; color: var(--muted); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.facts span { font-size: 15px; }
+figure.doc { margin: 16px 0 22px; position: relative; max-width: 100%; overflow: visible; }
+figure.doc img, .imgrow img {
+ display: block; width: 100%; max-width: 100%; height: auto;
+ border: 1px solid var(--line); background: var(--img-bg);
+ cursor: zoom-in; object-fit: contain; object-position: center;
+}
+.imgrow, .imgrow.screens {
+ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+ margin: 14px 0 18px; align-items: stretch; max-width: none;
+}
+.imgrow.one { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+.imgrow figure { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+.imgrow:not(.one) figure > img {
+ width: 100%; height: 220px; max-height: none; flex-shrink: 0;
+ object-fit: contain; object-position: center; background: var(--img-bg);
+}
+.imgrow .cap, .imgrow figcaption { font-variant-numeric: tabular-nums; margin-top: 8px; }
+#bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 9; }
+#tog { display: none; font: inherit; width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid var(--line); background: var(--paper); }
+#toTop {
+ position: fixed; right: 14px; bottom: 18px; z-index: 20; width: 48px; height: 48px; border-radius: 50%;
+ border: 1px solid var(--line); background: var(--accent-soft); color: var(--accent);
+ font: 650 22px/1 "Segoe UI", Helvetica, Arial, sans-serif; cursor: pointer;
+ opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease;
+}
+#toTop.show { opacity: 1; pointer-events: auto; transform: none; }
+#lb {
+ display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(20, 18, 14, 0.88);
+ align-items: center; justify-content: center; padding: 24px 16px 40px; box-sizing: border-box;
+}
+#lb.open { display: flex; flex-direction: column; }
+#lb[hidden] { display: none !important; }
+#lb .lb-top {
+ display: flex; justify-content: space-between; align-items: center; gap: 12px;
+ width: min(1100px, 100%); margin: 0 auto 10px;
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #f3efe6; font-size: 14px;
+}
+#lb .lb-top button, #lb .lb-nav button {
+ font: inherit; cursor: pointer; border: 1px solid #9a9080; background: #2a2620; color: #f3efe6; padding: 6px 12px;
+}
+#lb .lb-stage { display: flex; flex: 1; min-height: 0; width: min(96vw, 1400px); margin: 0 auto; overflow: auto; }
+#lb img {
+ display: block; margin: auto; width: auto; height: auto; max-width: none; max-height: none;
+ background: #fff; border: 1px solid #7a7265; cursor: default; object-fit: contain; object-position: center;
+}
+#lb img.fit { max-width: min(94vw, 1400px); max-height: min(78vh, 100%); }
+#lb img.native { max-width: none; max-height: none; }
+#lb .lb-nav { display: flex; flex-wrap: wrap; gap: 8px; width: min(1100px, 100%); margin: 10px auto 0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+#lb .lb-nav button.on { background: #4a4034; border-color: #c9b89a; }
+footer.page {
+ grid-column: 2; max-width: none; width: 100%; padding: 0 8px 48px 28px;
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted);
+ border-top: 1px solid var(--line); margin-top: 24px;
+}
+@media (max-width: 1240px) and (min-width: 901px) {
+ .layout { grid-template-columns: 240px minmax(0, 1fr); }
+ nav { justify-self: stretch; max-width: none; }
+ main, footer.page { grid-column: 2; }
+}
+@media (max-width: 900px) {
+ .layout { grid-template-columns: minmax(0, 1fr); padding: 0; }
+ nav {
+ grid-column: 1; justify-self: stretch; width: auto; max-width: none; position: relative; height: auto;
+ border-right: 0; border-bottom: 1px solid var(--line); background: var(--nav); padding: 16px;
+ }
+ main, footer.page { grid-column: 1; padding: 24px 16px 64px; }
+ #tog { display: block; }
+ html.js nav:not(.open) #toc a, html.js nav:not(.open) #toc .g { display: none; }
+ .imgrow, .imgrow.screens, .imgrow.one { grid-template-columns: minmax(0, 1fr); }
+ .imgrow:not(.one) figure > img { height: auto; max-height: min(70vw, 420px); }
+ h1 { font-size: 28px; } h2 { font-size: 22px; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Оглавление">
+<button type="button" id="tog" aria-expanded="false">Содержание</button>
+<div id="toc">
+<strong>Уровень 1</strong>
+<a href="#facts">Цифры прогона</a>
+<div class="g">Лодочка</div>
+<a class="sub" href="#lodochka">Урок. Лодочка</a>
+<a class="sub" href="#place">Место</a>
+<a class="sub" href="#unpack">Распаковка</a>
+<a class="sub" href="#update">Обновление</a>
+<a class="sub" href="#spool">Катушка</a>
+<a class="sub" href="#sheet">Лист и дверца</a>
+<a class="sub" href="#print">Печать</a>
+<a class="sub" href="#remove">Снять и записать</a>
+<div class="g">Дальше по уровню</div>
+<a href="#sloi">43. Слой по фото</a>
+<a href="#kuby">44–45. Два куба</a>
+<a href="#vtoroy">46. Platform leveling</a>
+<a href="#pitanie">47. Питание и нить</a>
+<a href="#uhod">48–49. Холодный уход</a>
+</div>
+</nav>
+<main>
+<div class="banner">Черновик школы · страница не входит в живой учебник. Главный сайт не меняли.</div>
+<p class="meta">Школа QIDI Q2 · уровень 1</p>
+<h1>Первая печать: от места до холодного ухода</h1>
+<p class="lede">Лодочка — первый зачёт. Дальше два куба и Platform leveling из заводской памяти принтера. Часть шагов ещё без эталонных фото — это видно в оглавлении и в тексте.</p>
+<div class="badges">
+<span class="b ok">Лодочка готова</span>
+<span class="b ok">Куб и Platform leveling — файлы есть</span>
+<span class="b chat">Слой по фото — нет эталонов высоко/низко</span>
+</div>
+
+<section id="facts">
+    <h2>Цифры прогона лодочки</h2>
+    <div class="grid2">
+      <div><b>Файл</b><span>3DBenchy.gcode.3mf</span></div>
+      <div><b>Сопло / стол</b><span>210 / 60 °C</span></div>
+      <div><b>Катушка</b><span>eSUN PLA-Basic WHITE</span></div>
+      <div><b>Этикетка</b><span>210–230 °C</span></div>
+      <div><b>Оценка файла</b><span>~17,5 мин · 10,5 г</span></div>
+      <div><b>Факт печати</b><span>~24,1 мин</span></div>
+      <div><b>Нить</b><span>~3616 мм</span></div>
+      <div><b>Статус</b><span>completed</span></div>
+    </div>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/21-fluidd-start-temps.png" alt="Fluidd: начало печати, 210 и 60" loading="lazy">
+<figcaption class="cap">Fluidd в начале печати: сопло 210 °C, стол 60 °C</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/22-moonraker-temp-graph.png" alt="График температур Moonraker" loading="lazy">
+<figcaption class="cap">График temperature store после печати</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/26-esun-label.jpg" alt="Этикетка eSUN PLA-Basic WHITE" loading="lazy">
+<figcaption class="cap">Этикетка катушки автора</figcaption>
+</figure>
+</div></section>
+
+<section id="lodochka">
+    <h2>Урок. Лодочка</h2>
+    <p>
+      Сегодня у вас одна цель: напечатать маленькую лодочку и записать о ней две фразы.
+      Рисовать и настраивать ничего не придётся — файл лодочки уже лежит в памяти принтера.
+    </p>
+    <p>
+      Не торопитесь. Если распаковка или обновление займут весь вечер, лодочку напечатаете в следующий раз, и это нормально.
+      Точного срока не обещаем: у автора сама печать заняла около 24–27 минут, но без распаковки и обновления.
+    </p>
+    <p>
+      Заведите журнал — подойдёт блокнот или заметка в телефоне. В нём будет всего две фразы.
+      Первую вы запишете до старта: что хотите увидеть на лодочке. Вторую — после печати: что получилось.
+      Первую фразу потом не исправляйте, даже если ожидания не сбылись.
+    </p>
+    <p>
+      Как это работает: принтер плавит пластик и укладывает его тонкой нитью туда, куда велит файл.
+      Нить ложится слой за слоем, и из неё складывается деталь. Лодочку никто не вырезает и не лепит — вы увидите, что она сложена из нитей.
+    </p>
+    <p>В файле сегодня ничего не меняйте. Для начала хватит четырёх слов, остальные появятся по ходу урока:</p>
+    <ul>
+      <li><strong>Сопло</strong> — отверстие, из которого выходит горячий пластик.</li>
+      <li><strong>Стол</strong> — площадка, на которой печатается деталь. Он греется снизу.</li>
+      <li><strong>Лист</strong> — съёмная гибкая пластина на столе. На ней и растёт деталь.</li>
+      <li><strong>Слой</strong> — один «этаж» из нитей на одной высоте.</li>
+    </ul>
+
+    <h3 id="place">Место</h3>
+    <p>
+      Поставьте принтер на жёсткий устойчивый стол. Откройте окно или включите вытяжку.
+      Принтер должен стоять там, где до него не дотянутся дети.
+    </p>
+    <p>
+      Оставьте свободное место вокруг, сзади тоже: внутри ездит печатающая голова — блок над столом, в котором находится сопло.
+      Уберите подальше ковёр, шторы и всё, что легко горит. В закрытый шкаф принтер не ставьте.
+    </p>
+    <p>
+      Сегодня вы будете печатать с открытой дверцей принтера, поэтому воздух из него пойдёт в комнату.
+      Встроенный фильтр уменьшает пыль и запах, но комнату не проветривает.
+      Закройте дверь из этой комнаты в жилые — так запах не разойдётся дальше. Но только если путь к выходу остаётся свободным, а дверь не запирается.
+    </p>
+    <p>
+      Теперь важное. Решите заранее, куда вы выйдете и кого позовёте, если из принтера пойдёт дым.
+      Скажите это вслух и запишите одной строкой. Тушить принтер сами вы не будете.
+      Пока эта строка не записана, принтер не включайте.
+    </p>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/01-place-window.jpg" alt="Принтер у окна на жёстком столе" loading="lazy">
+<figcaption class="cap">Принтер у окна на жёстком столе</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/28-power-switch.jpg" alt="Клавиша питания и наклейка 220–240 В" loading="lazy">
+<figcaption class="cap">Сзади: клавиша питания и наклейка 220–240 В</figcaption>
+</figure>
+</div><p>
+      Прежде чем вставлять вилку в розетку, загляните на заднюю стенку.
+      Над клавишей питания есть наклейка с напряжением: 220V~240V. Сверьте её с вашей розеткой.
+    </p>
+    <ul>
+      <li>Совпало — запишите в журнал «совпало».</li>
+      <li>Не совпало — не включайте принтер и покажите наклейку тому, кто его вам дал.</li>
+    </ul>
+    <p>
+      Не включайте принтер в один удлинитель с обогревателем или чайником.
+      Когда включите, клавиша засветится красным — так и должно быть.
+    </p>
+    <p class="checkpoint">Можно дальше, если место выбрано, путь к выходу записан, а напряжение на наклейке совпало с розеткой.</p>
+
+    <h3 id="unpack">Распаковка</h3>
+    <p>
+      Этот шаг нужен, только если принтер ещё в коробке.
+      Если он уже стоит на столе, крепления сняты, а стол откалиброван, переходите сразу к обновлению.
+      Не помните, калибровали ли стол? Тогда не спешите подключать сеть: сначала дождитесь проверки стола, которую покажет экран.
+    </p>
+    <p>
+      Распаковывайте по официальной инструкции QIDI с картинками:
+      <a href="https://wiki.qidi3d.com/en/Q2/unboxing_step" target="_blank" rel="noopener">QIDI Unboxing Step</a>.
+      Шаги в ней не переставляйте. Винты, которые держат стол, снимают только после включения и выбора языка.
+      Пока стол закреплён винтами, он не поднимется, и поролон из-под него не достать.
+    </p>
+    <ol class="steps">
+      <li>Откройте коробку, снимите крышку и верхний пенопласт. Корпус тяжёлый, доставайте его вдвоём. Стяжки внутри пока не режьте, за трубку не тяните, винты стола не трогайте.</li>
+      <li>Подключите кабели экрана, как на картинке, и установите экран на место. Кабель не должен быть натянут или зажат дверцей.</li>
+      <li>Закрепите кронштейн держателя катушки сбоку на корпусе. Если стоять лицом к дверце, держатель окажется слева. Вставьте трубку в штуцер на кронштейне — разъём, который её держит.</li>
+      <li>Вставьте трубку до упора, как на картинке. Это первая посадка, до включения. Если слегка потянуть, трубка не должна выходить.</li>
+      <li>Вставьте кабель питания в принтер и в розетку, которую вы проверили. Пока вилка не вошла до конца, принтер не включайте.</li>
+      <li>Включите принтер — загорится экран. Винты стола пока не трогайте.</li>
+      <li>Выберите язык и пройдите шаги мастера настройки. Другие меню не открывайте.</li>
+      <li>Открутите винты, которые держат стол, и отложите их. Стол руками не тяните.</li>
+      <li>Подождите, пока стол поднимется сам, и выньте из-под него поролон. Пока стол движется, не придерживайте его.</li>
+      <li>Сверьтесь с картинкой и убедитесь, что стол разблокирован. Запишите «разблокирован». Пока этого нет, стяжки не режьте.</li>
+      <li>Срежьте стяжки, которые держат голову. Работайте кусачками или ножницами, лезвие держите подальше от проводов и трубки. Если не уверены, стяжка перед вами или провод, — не режьте: сфотографируйте, запишите и остановитесь.</li>
+      <li>Выньте картонную вставку. За провода не тяните.</li>
+      <li>Снимите ленту, которой закреплены детали. С проводов и трубки ленту не отрывайте.</li>
+      <li>Ещё раз вставьте трубку до упора. Это вторая посадка. Не пропускайте её, даже если трубка и так на месте.</li>
+      <li>Уберите из камеры — внутреннего пространства принтера — остатки поролона. Пока он внутри, дальше не идите.</li>
+    </ol>
+    <p>
+      После включения принтер сам себя проверит. Это ещё не калибровка, просто дайте ему закончить:
+      не прерывайте проверку, не вводите никаких чисел и ничего не трогайте внутри.
+    </p>
+    <p>
+      Затем принтер сам откалибрует стол, то есть проверит, насколько ровно тот стоит.
+      Это уже калибровка, но делает её машина, а не вы. Пока она идёт:
+    </p>
+    <ul>
+      <li>ничего не кладите на лист;</li>
+      <li>не крутите высоту;</li>
+      <li>не трогайте сопло: капля пластика или нить на нём мешают датчику в голове.</li>
+    </ul>
+    <p>
+      Дождитесь, пока цикл закончится сам. Если экран остановился на какой-то надписи, перепишите её в журнал и дальше не идите.
+    </p>
+    <p>
+      Если пойдёт дым, запахнет гарью или полетят искры, уходите по записанному пути и к принтеру не возвращайтесь.
+    </p>
+    <div class="call warn"><p>Нет отдельного кадра самопроверки / первого выравнивания стола — при желании доснимите с экрана</p></div><p class="checkpoint">Можно дальше, если в камере не осталось упаковки, голова освобождена от стяжек, трубка сидит до упора, а проверка и калибровка стола закончились.</p>
+
+    <h3 id="update">Обновление</h3>
+    <p>
+      QIDI просит после покупки проверить, не вышла ли новая прошивка — встроенная программа принтера.
+      Не пропускайте этот шаг.
+    </p>
+    <p>
+      Подключите принтер к сети, следуя подсказкам на экране. В характеристиках указан Wi‑Fi 2,4 ГГц:
+      если принтер не видит вашу сеть, переключитесь на 2,4 ГГц или подключите кабель.
+      Не вводите чужой пароль. Обновлять принтер с флешки в этом уроке не нужно.
+    </p>
+    <p>Запустите проверку обновления.</p>
+    <ul>
+      <li>Если обновлять нечего, запишите это и идите дальше.</li>
+      <li>Если обновление началось, дождитесь конца и не выключайте принтер на полпути. Исключение одно: дым, запах гари или искры. Тогда сначала уходите.</li>
+      <li>Если QIDI Box уже подключён, не выключайте его, пока экран не сообщит, что обновление закончилось.</li>
+    </ul>
+    <p>
+      После обновления откройте Function → Calibration. На экране две галочки:
+      Auto Leveling (выравнивание стола, около 15 минут) и Input Shaping (около 7 минут).
+      Оставьте обе и нажмите Start. Числа не вводите.
+    </p>
+    <p>
+      Что делает вторая проверка, разберём в другой раз. Пока обе не закончились, печать не запускайте.
+    </p>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/23-calibration-menu.jpg" alt="Calibration: две галочки и Start" loading="lazy">
+<figcaption class="cap">Меню Calibration: две галочки и Start</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/24-calibration-running.jpg" alt="Калибровка идёт" loading="lazy">
+<figcaption class="cap">Калибровка идёт</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/25-calibration-success.jpg" alt="Calibration successful" loading="lazy">
+<figcaption class="cap">Калибровка закончена</figcaption>
+</figure>
+</div><p>
+      Если на всё это ушёл вечер, ничего страшного: лодочку напечатаете в следующий раз. Распаковку повторять не придётся.
+    </p>
+    <p class="checkpoint">Можно дальше, если обновлять было нечего или обе калибровки после обновления закончились.</p>
+
+    <h3 id="spool">Катушка</h3>
+    <p>
+      Пластик для принтера продают намотанным на катушку. Это длинный пруток, его называют нитью или филаментом.
+    </p>
+    <p>
+      Посмотрите на этикетку катушки и перепишите в журнал две вещи: тип пластика и диапазон температуры сопла.
+      Диапазон обычно указан двумя числами, например 210–230 °C.
+      Марку можно дописать рядом, но на выбор она не влияет. Влажность не пишите: вы её не измеряли.
+    </p>
+    <p>
+      Для этого урока подходит только PLA. PETG, ABS, шёлковый и светящийся пластик сегодня не берите.
+      С шёлком будьте внимательны: его часто подписывают PLA Silk, и на экране принтера у него те же настройки, что у обычного PLA. Поэтому верьте этикетке, а не экрану.
+    </p>
+    <p>
+      QIDI Box — блок на несколько катушек — в этом уроке снят. Если он всё ещё стоит на принтере, печать не начинайте.
+      Катушку ставьте на боковой держатель: если стоять лицом к дверце, он слева.
+    </p>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/02-spool-holder-left.jpg" alt="Катушка на левом держателе" loading="lazy">
+<figcaption class="cap">Катушка на левом держателе</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/35-spool-holder-tube.jpg" alt="Боковой держатель и трубка" loading="lazy">
+<figcaption class="cap">Держатель и трубка внешней катушки</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/26-esun-label.jpg" alt="Этикетка eSUN" loading="lazy">
+<figcaption class="cap">Этикетка катушки автора: PLA, 210–230 °C</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/36-filament-slot-pla.jpg" alt="Слот PLA на экране" loading="lazy">
+<figcaption class="cap">Катушка PLA на экране</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/37-filament-menu-load-unload.jpg" alt="Меню Edit Load Unload" loading="lazy">
+<figcaption class="cap">Меню катушки: Edit, Load, Unload</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/38-filament-loading.jpg" alt="Загрузка пластика, нагрев" loading="lazy">
+<figcaption class="cap">Загрузка с внешней катушки</figcaption>
+</figure>
+</div><p>
+      Наденьте катушку на держатель и проверьте, что она свободно крутится от руки, а витки не заходят друг на друга.
+      Конец прутка срежьте прямо кусачками, лезвием от пальцев.
+    </p>
+    <p>Теперь загрузите пруток:</p>
+    <ol class="steps">
+      <li>Вставьте пруток во внешний вход и продвигайте, пока он не упрётся. Дальше не толкайте — остальное сделает принтер.</li>
+      <li>На экране нажмите иконку катушки. Появится меню из трёх пунктов: Edit, Load, Unload.</li>
+      <li>Нажмите Load — загрузку. Edit не открывайте: это редактор настроек пластика, а не загрузка.</li>
+      <li>Дождитесь, пока из сопла выйдет ровная нить.</li>
+    </ol>
+    <p>
+      Пруток через Box не подавайте. Холодный пруток назад не тяните.
+      Если меню из трёх пунктов не появилось, перепишите, что на экране, и не печатайте.
+    </p>
+    <p>
+      Во время загрузки сопло горячее, руками его не трогайте. Свисающую нить скребком не счищайте.
+      Если она мешает начать печать, дайте принтеру остыть и сегодня больше не печатайте.
+    </p>
+    <p>Если нить вышла неровно или не вышла вовсе:</p>
+    <ol class="steps">
+      <li>Выберите на экране Unload — выгрузку — и дождитесь, пока сопло нагреется.</li>
+      <li>Когда цикл закончится, вытяните пруток из внешнего входа: ровно, без рывков. Пока цикл идёт, не тяните.</li>
+      <li>Загрузите пруток ещё раз.</li>
+    </ol>
+    <p>Если и со второго раза не вышло, дайте принтеру остыть, перепишите экран и сегодня не печатайте.</p>
+    <p class="checkpoint">Можно дальше, если в журнале записаны марка и PLA, катушка свободно крутится, а из сопла вышла ровная нить.</p>
+
+    <h3 id="sheet">Лист и дверца</h3>
+    <p>
+      Перед печатью лист нужно вымыть: жир с пальцев мешает пластику держаться.
+      У печатников это сцепление называется адгезией.
+    </p>
+    <p>Убедитесь, что лист холодный, снимите его со стола и мойте вне принтера:</p>
+    <ol class="steps">
+      <li>Смочите лист водой.</li>
+      <li>Нанесите средство для посуды без масел и кремов.</li>
+      <li>Протрите мягкой губкой.</li>
+      <li>Смойте тёплой водой.</li>
+      <li>Вытрите насухо руки и лист.</li>
+    </ol>
+    <p>
+      Спирт для этой мойки не берите: на текстурной поверхности он размазывает жир.
+      Ацетон тоже не используйте. Середины листа пальцами не касайтесь, держите его за края.
+    </p>
+    <p>
+      Положите лист обратно на стол и проверьте, что он не качается, а края совпадают.
+    </p>
+    <p>
+      Теперь откройте переднюю дверцу и снимите верхнее стекло: PLA печатают с открытым верхом.
+      В закрытой камере пруток размягчается раньше, чем дойдёт до сопла, и печать встаёт.
+    </p>
+    <p>
+      Если на верхнем стекле осталась заводская плёнка, снимите её.
+      Стекло берите двумя руками и кладите плашмя на стол рядом с принтером — не в камеру и не на пол.
+      Если стекло не снимается, запишите это и не начинайте печать.
+    </p>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/31-door-hatch-closed.jpg" alt="Дверца и верх закрыты" loading="lazy">
+<figcaption class="cap">Дверца и верх закрыты</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/32-hatch-open.jpg" alt="Верхний люк открыт" loading="lazy">
+<figcaption class="cap">Верх открыт</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/33-door-open.jpg" alt="Передняя дверца открыта" loading="lazy">
+<figcaption class="cap">Дверца открыта</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/29-top-glass-film.jpg" alt="Плёнка на верхнем стекле" loading="lazy">
+<figcaption class="cap">Заводская плёнка на верхнем стекле</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/27-scraper.jpg" alt="Металлический скребок из комплекта" loading="lazy">
+<figcaption class="cap">Металлический скребок из комплекта</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/39-sheet-wash.jpg" alt="Мойка листа губкой" loading="lazy">
+<figcaption class="cap">Лист моют вне принтера</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/40-sheet-dry.jpg" alt="Сушка листа" loading="lazy">
+<figcaption class="cap">Вытирают насухо</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/41-sheet-clean.jpg" alt="Чистый сухой лист" loading="lazy">
+<figcaption class="cap">Чистый сухой лист</figcaption>
+</figure>
+</div><p>
+      Напоследок загляните в камеру и уберите инструменты, пакеты и обрезки упаковки. На лист ничего не кладите.
+    </p>
+    <p class="checkpoint">Можно дальше, если лист сухой и лежит ровно, дверца открыта, стекло лежит на столе, а в камере пусто.</p>
+
+    <h3 id="print">Печать</h3>
+    <p>
+      Прежде чем запускать печать, запишите в журнал первую фразу: что вы хотите увидеть на лодочке.
+      Пока её нет, старт не нажимайте — после печати такую фразу честно уже не придумать.
+    </p>
+    <p>
+      Откройте Print Files → Model → Internal (встроенная память принтера) и найдите файл <code>3DBenchy.gcode</code>.
+      G-code — это готовый набор команд для принтера: куда ехать голове и сколько выдавить пластика.
+      На плитке файла написано около 17 минут и 10 г.
+    </p>
+    <p>
+      Берите только этот файл. Если его нет, не заменяйте его другим и сегодня не печатайте.
+<div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/42-internal-models-grid.jpg" alt="Заводские модели во Internal" loading="lazy">
+<figcaption class="cap">Заводские модели во встроенной памяти</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/43-internal-models-more.jpg" alt="Ещё модели во Internal" loading="lazy">
+<figcaption class="cap">Прокрутка списка Internal</figcaption>
+</figure>
+</div>
+
+    </p>
+    <p>
+      Теперь сверьте температуру. Файл нагреет сопло до 210 °C, а стол — до 60 °C.
+      Возьмите диапазон с этикетки и мысленно расширьте его на 15 °C в обе стороны:
+    </p>
+    <ul>
+      <li>210 попадает в расширенный диапазон — идите дальше. Например, на этикетке 210–230 °C: 210 подходит.</li>
+      <li>210 ниже нижней границы минус 15 или выше верхней плюс 15 — Print не нажимайте. Запишите диапазон с этикетки и остановитесь.</li>
+    </ul>
+    <p>
+      Затем откроется экран Match filament — здесь принтер сверяет пластик в файле с загруженным.
+      Справа должно быть написано PLA и EXT. EXT означает внешнюю катушку.
+      Если там другой пластик или не EXT, Print не нажимайте. Edit не открывайте.
+    </p>
+    <p>
+      Флешка для этого урока не нужна. На фирменной флешке из коробки лежат программы и инструкция, лодочки там нет.
+      Чужие файлы из интернета не скачивайте.
+    </p>
+    <p>
+      В самом файле ничего не меняйте: температура, скорость, заполнение и высота слоя уже в нём.
+    </p>
+    <p>
+      Убедитесь, что загружена та самая нить, которую вы довели до сопла, и что Box не вернулся на принтер. Нажмите Print.
+      Пока принтер греется, проверьте цифры на экране: сопло должно идти к 210 °C, стол — к 60 °C.
+      Если цифры другие, остановите печать и перепишите экран.
+    </p>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/03-internal-factory-files.jpg" alt="Internal с заводскими файлами" loading="lazy">
+<figcaption class="cap">Заводские файлы во встроенной памяти</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/05-plate-confirm-benchy.jpg" alt="Подтверждение 3DBenchy" loading="lazy">
+<figcaption class="cap">Файл лодочки: около 17 минут и 10 г</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/06-match-filament-pla.jpg" alt="Match filament PLA" loading="lazy">
+<figcaption class="cap">Match filament: справа PLA и EXT</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/07-heating-clean-nozzle.jpg" alt="Нагрев, Clean nozzle" loading="lazy">
+<figcaption class="cap">Нагрев и очистка сопла</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/08-printing-screen-4pct.jpg" alt="Печать, 210 и 60" loading="lazy">
+<figcaption class="cap">Идёт печать: сопло 210 °C, стол 60 °C</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/12-screen-pause-stop-57pct.jpg" alt="Pause и Stop на экране" loading="lazy">
+<figcaption class="cap">Кнопки Pause и Stop</figcaption>
+</figure>
+</div><p>
+      После старта не суйте руки в камеру: сопло и стол горячие, а голова движется.
+      Смотрите на первый слой сбоку, не прижимаясь лицом к проёму. В норме нити ложатся рядом друг с другом и держатся на листе.
+    </p>
+    <p>
+      Если сопло скребёт по листу или нить не держится, остановите печать кнопкой на экране.
+      Сопло не трогайте, высоту не крутите, настройки не меняйте. Запишите, что увидели.
+      Другой файл поверх этой печати не запускайте.
+    </p>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/09-first-layer.jpg" alt="Первый слой сбоку" loading="lazy">
+<figcaption class="cap">Первый слой: вид сбоку</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/10-first-layer-top.jpg" alt="Первый слой сверху" loading="lazy">
+<figcaption class="cap">Первый слой: вид сверху</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/first-layer/first-layer-gap.png" alt="Схема: высоко / норма / низко" loading="lazy">
+<figcaption class="cap">Сопло слишком высоко, в норме и слишком низко. Схема STEMFIE, CC BY-SA</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/11-progress-hull.jpg" alt="Печать корпуса лодочки" loading="lazy">
+<figcaption class="cap">Печать идёт</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/20-prime-line.jpg" alt="Линия прочистки на листе" loading="lazy">
+<figcaption class="cap">Линия прочистки сопла перед печатью</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/13-print-complete.jpg" alt="Print Complete" loading="lazy">
+<figcaption class="cap">Печать закончена</figcaption>
+</figure>
+</div><p>
+      Когда нити легли и держатся, можно отойти, но так, чтобы слышать принтер.
+      В другую комнату не уходите, путь к выходу держите свободным.
+    </p>
+    <p>
+      Во время печати на экране видны кнопки Pause и Stop.
+      Если дыма нет, но экран не отвечает и остановить печать не получается, выключите принтер клавишей на задней стенке.
+      Руки к соплу и столу не подносите. Запишите, во сколько остановили печать.
+    </p>
+    <p>
+      Если пошёл дым, запахло гарью или полетели искры, сначала уходите.
+      Выключайте принтер, только если для этого не нужно к нему возвращаться.
+    </p>
+    <p>Если что-то пошло не так:</p>
+    <ul>
+      <li><strong>Кончилась нить.</strong> Остановите печать, дождитесь, пока принтер остынет, и перепишите надпись с экрана. Новый файл поверх недопечатанной лодочки не запускайте. Зачёта в этот раз не будет.</li>
+      <li><strong>Погас свет.</strong> Эту печать не продолжайте. Если после включения экран предложит продолжить, не соглашайтесь, а просто запишите, что он предложил. Новый файл поверх недопечатанной лодочки тоже не запускайте. Как продолжать оборванную печать, разберём на отдельном занятии.</li>
+    </ul>
+    <p class="checkpoint">Можно дальше, если печать дошла до конца, а в журнале записано, скребло ли сопло и держалась ли нить. Если печать пришлось остановить, зачёта пока нет.</p>
+
+    <h3 id="remove">Снять и записать</h3>
+    <p>
+      Подождите, пока лист остынет. Не проверяйте рукой, горячий ли он, и не поливайте его водой. Сопло тоже не трогайте.
+    </p>
+    <p>
+      Лист гибкий. Снимите его со стола и слегка согните, держа за края. Если лодочка отошла, скребок не нужен.
+    </p>
+    <p>
+      Если не отошла, подденьте её металлическим скребком из комплекта у самой кромки.
+      Лезвие держите от себя и заводите под деталь, а не ведите плашмя по листу, — так вы его не поцарапаете.
+      Если скребка нет, не отрывайте лодочку руками и не берите нож. Запишите это и остановитесь.
+    </p>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/14-remove-plate.jpg" alt="Снятие листа" loading="lazy">
+<figcaption class="cap">Лист снимают со стола</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/15-flex-release.jpg" alt="Сгиб листа" loading="lazy">
+<figcaption class="cap">Лист сгибают, и лодочка отходит</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/16-benchy-bottom.jpg" alt="Низ лодочки" loading="lazy">
+<figcaption class="cap">Низ лодочки</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/17-benchy-side.jpg" alt="Бок лодочки" loading="lazy">
+<figcaption class="cap">Бок: видны полоски слоёв</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/18-benchy-front.jpg" alt="Нос лодочки" loading="lazy">
+<figcaption class="cap">Нос</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/19-purge-chute.jpg" alt="Отсек для сброса отходов при подготовке головы" loading="lazy">
+<figcaption class="cap">Отсек, куда принтер сбрасывает пластик, пока готовит голову к печати</figcaption>
+</figure>
+</div><p>
+      Теперь допишите в журнал вторую фразу: что получилось. Первую не исправляйте.
+    </p>
+    <p>
+      Рассмотрите лодочку: тонкие полоски на её боках — это и есть слои.
+      Потом найдите сопло на остывшей голове. Голову не разбирайте, сопло не трогайте.
+    </p>
+    <p>И последнее: лодочка — не посуда. Не используйте её для еды и питья.</p>
+    <p class="checkpoint">Зачёт: лодочка целая, в журнале две фразы, сопло вы не трогали, на листе нет новых царапин.</p>
+    <p>
+      Готово: у вас первая напечатанная деталь, и видно, что она сложена из нитей.
+      Дальше по плану — два одинаковых кубика, напечатанных тем же способом и без новых настроек.
+      Переходите к ним, только когда в журнале есть обе фразы.
+    </p>
+  </section>
+
+<section id="sloi">
+    <h2>43. Назвать свой слой по фото</h2>
+    <p>
+      После лодочки посмотрите на свой первый слой и сравните его с эталонами: слишком высоко, нормально, слишком низко.
+      Назовите вслух, какой вариант ближе. Высоту не крутите.
+    </p>
+    <p>Пока есть нормальный слой лодочки автора и чужая схема. Своих фото «высоко» и «низко» ещё нет.</p>
+    <div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/10-first-layer-top.jpg" alt="Нормальный слой" loading="lazy">
+<figcaption class="cap">Нормальный первый слой</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/first-layer/first-layer-gap.png" alt="Схема: высоко / норма / низко" loading="lazy">
+<figcaption class="cap">Схема STEMFIE · CC BY-SA</figcaption>
+</figure>
+</div>
+<div class="call warn"><p>Эталон «слишком высоко» — нужно фото автора.</p></div>
+<div class="call warn"><p>Эталон «слишком низко / скрежет» — нужно фото автора.</p></div>
+</section>
+
+<section id="kuby">
+<h2>44–45. Два куба</h2>
+<p>Вторая задача уровня: два одинаковых куба подряд, без смены настроек. Файл уже лежит во встроенной памяти принтера.</p>
+<p>Откройте Print Files → Model → Internal и найдите <code>Voron_Design_Cube.gcode</code> (на экране имя может обрезаться до <code>Voron_Design…</code>). На плитке около 26 минут и 10 г.</p>
+<p>Печатайте тем же путём, что и лодочку: Match filament — PLA и EXT, в файле ничего не меняйте. Высоту не крутите.</p>
+<ol class="steps">
+<li>Напечатайте первый куб. Дождитесь остывания, снимите его с листа.</li>
+<li>Запустите тот же файл ещё раз — второй куб.</li>
+<li>Поставьте кубы рядом и запишите в журнал: «похожи» или «не похожи».</li>
+</ol>
+<p>Штангенциркуль не трогайте. Чужой файл куба из сети не подставляйте.</p>
+<div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/42-internal-models-grid.jpg" alt="Заводские модели во Internal" loading="lazy">
+<figcaption class="cap">Internal: заводские модели. Куб — Voron_Design…</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/44-voron-cube-confirm.jpg" alt="Подтверждение Voron Design Cube" loading="lazy">
+<figcaption class="cap">Voron_Design_Cube: около 26 минут, 10 г</figcaption>
+</figure>
+</div>
+<p class="checkpoint">Зачёт: два целых куба рядом и фраза «похожи» или «не похожи» в журнале.</p>
+</section>
+
+<section id="vtoroy">
+<h2>46. Третья деталь — Platform leveling</h2>
+<p>Третий зачёт уровня. Другая деталь, тот же способ: заводской файл, PLA, без правок в настройках.</p>
+<p>Во Internal найдите <code>Platform leveling block.gcode</code> (на экране часто <code>Platform leveli…</code>). На плитке около 26 минут и 14 г. Не путайте с <code>Hot bed leveling block</code> — это другой файл, его сейчас не берите.</p>
+<p>Печатайте как лодочку и кубы. После печати запишите в журнал, что получилось. Слайсер и чужие модели из сети не открывайте.</p>
+<div class="imgrow screens">
+<figure class="doc">
+<img src="media/lesson-01-benchy/45-platform-leveling-confirm.jpg" alt="Подтверждение Platform leveling block" loading="lazy">
+<figcaption class="cap">Platform leveling block: около 26 минут, 14 г</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-01-benchy/43-internal-models-more.jpg" alt="Продолжение списка Internal" loading="lazy">
+<figcaption class="cap">Внизу списка Internal тоже есть Platform leveling</figcaption>
+</figure>
+</div>
+<p class="checkpoint">Зачёт: целая деталь Platform leveling и строка в журнале.</p>
+</section>
+
+<section id="pitanie">
+    <h2>47–47а. Пропажа питания и конец нити</h2>
+    <div class="call">
+      <h3>47. Пропажа питания</h3>
+      <p>
+        Если питание пропало, после включения экран может предложить продолжить печать (Confirm).
+        В уроке лодочки продолжение закрыто: не подтверждайте. Новый файл поверх оборванной детали не запускайте. Вилку нарочно не дёргайте.
+      </p>
+      <p>
+        Как продолжать оборванную печать — отдельное занятие по
+        <a href="https://wiki.qidi3d.com/en/Q2/power-loss-recover" target="_blank" rel="noopener">Power loss recover</a>.
+      </p>
+      <div class="call warn"><p>Пока нет вашего кадра диалога Confirm / продолжения печати.</p></div>
+    </div>
+    <div class="call">
+      <h3>47а. Нить кончилась</h3>
+      <p>
+        Перепишите текст с экрана. Если принтер предлагает загрузить нить — Load — и продолжить ту же печать, делайте так.
+        Новый файл поверх недопечатанной детали не запускайте. Кадр этого экрана ещё не снят.
+      </p>
+      <div class="call warn"><p>Пока нет кадра экрана при конце или обрыве нити.</p></div>
+    </div>
+  </section>
+
+<section id="uhod">
+    <h2>48–49. Холодный уход</h2>
+    <div class="call">
+      <p><strong>48.</strong> Когда принтер остыл и выключен, сухой тряпкой сотрите пыль с корпуса снаружи. Крышки не открывайте, водой не мойте, валы не смазывайте.</p>
+      <p><strong>49.</strong> Проверьте, сидит ли трубка. Не вынимайте её.</p>
+      <p>Подробного текста занятия ещё нет. Отдельные фото почти не обязательны.</p>
+    </div>
+    <div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/02-spool-holder-left.jpg" alt="Трубка на держателе" loading="lazy">
+<figcaption class="cap">Проверка: трубка сидит на держателе</figcaption>
+</figure>
+</div>
+<div class="call warn"><p>По желанию: кадр выключенного принтера после урока.</p></div>
+</section>
+
+</main>
+<footer class="page">
+<p>Медиа: <code>school-draft/media/lesson-01-benchy/</code>. Схемы слоя: <code>media/first-layer/</code> (STEMFIE, CC BY-SA). Platform Calibration вынесена отдельно и в этот урок не входит.</p>
+<p>Живой учебник: <a href="https://sillyhatsonly.github.io/q2/">sillyhatsonly.github.io/q2</a>. Эта страница: <a href="https://sillyhatsonly.github.io/q2/school-draft/level-01-preview.html">school-draft/level-01-preview.html</a>.</p>
+</footer>
+</div>
+<div id="bar"></div>
+<button type="button" id="toTop" aria-label="В начало страницы" title="В начало">↑</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Просмотр изображения" hidden>
+ <div class="lb-top">
+ <span id="lb-cap"></span>
+ <button type="button" id="lb-close">Закрыть · Esc</button>
+ </div>
+ <div class="lb-stage"><img id="lb-img" class="fit" alt=""></div>
+ <div class="lb-nav">
+ <button type="button" id="lb-prev">← Предыдущая</button>
+ <button type="button" id="lb-next">Следующая →</button>
+ <button type="button" id="lb-fit" class="on">Вписать в экран</button>
+ <button type="button" id="lb-native">Размер 1:1 (пиксели)</button>
+ <button type="button" id="lb-open">Открыть файл отдельно</button>
+ </div>
+</div>
+<script>
+(() => {
+ const btn = document.getElementById("toTop");
+ if (!btn) return;
+ const threshold = () => Math.max(420, Math.round(window.innerHeight * 0.7));
+ function sync() { btn.classList.toggle("show", window.scrollY > threshold()); }
+ btn.addEventListener("click", () => {
+ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+ });
+ addEventListener("scroll", sync, { passive: true });
+ addEventListener("resize", sync, { passive: true });
+ sync();
+})();
+</script>
+<script>
+(() => {
+ const nav = document.querySelector("nav");
+ const tog = document.getElementById("tog");
+ if (tog) {
+ function setNavOpen(open) {
+ nav.classList.toggle("open", open);
+ tog.setAttribute("aria-expanded", open ? "true" : "false");
+ }
+ tog.onclick = () => setNavOpen(!nav.classList.contains("open"));
+ nav.addEventListener("click", e => { if (e.target.closest("a")) setNavOpen(false); });
+ }
+ const links = [...nav.querySelectorAll("#toc a")];
+ const heads = links.map(a => document.getElementById(a.hash.slice(1)));
+ const bar = document.getElementById("bar");
+ function onScroll() {
+ const h = document.documentElement;
+ if (bar) bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%";
+ let cur = 0;
+ heads.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 120) cur = i; });
+ links.forEach((a, i) => {
+ const on = i === cur;
+ a.classList.toggle("on", on);
+ if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+ });
+ }
+ addEventListener("scroll", onScroll, { passive: true });
+ onScroll();
+})();
+</script>
+<script>
+(() => {
+ const imgs = [...document.querySelectorAll("main figure.doc img")];
+ if (!imgs.length) return;
+ const lb = document.getElementById("lb");
+ const lbImg = document.getElementById("lb-img");
+ const lbCap = document.getElementById("lb-cap");
+ const btnClose = document.getElementById("lb-close");
+ const btnPrev = document.getElementById("lb-prev");
+ const btnNext = document.getElementById("lb-next");
+ const btnFit = document.getElementById("lb-fit");
+ const btnNative = document.getElementById("lb-native");
+ const btnOpen = document.getElementById("lb-open");
+ let i = 0; let mode = "fit"; let lastTrigger = null;
+ function setMode(m) {
+ mode = m;
+ lbImg.classList.toggle("fit", m === "fit");
+ lbImg.classList.toggle("native", m === "native");
+ btnFit.classList.toggle("on", m === "fit");
+ btnNative.classList.toggle("on", m === "native");
+ }
+ function focusables() { return [...lb.querySelectorAll("button")].filter(el => !el.disabled); }
+ imgs.forEach((img, idx) => {
+ img.setAttribute("tabindex", "0");
+ img.setAttribute("role", "button");
+ img.title = "Нажмите, чтобы увеличить";
+ const open = () => show(idx, img);
+ img.addEventListener("click", open);
+ img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+ });
+ function captionFor(img) {
+ const fig = img.closest("figure");
+ const cap = fig && fig.querySelector("figcaption");
+ if (!cap) return img.alt || "";
+ return (cap.innerText || "").trim();
+ }
+ function show(idx, trigger) {
+ if (trigger) lastTrigger = trigger;
+ i = (idx + imgs.length) % imgs.length;
+ const img = imgs[i];
+ if (!trigger) lastTrigger = lastTrigger || img;
+ lbImg.src = img.currentSrc || img.src;
+ lbImg.alt = img.alt || "";
+ lbCap.textContent = (i + 1) + " / " + imgs.length + " — " + captionFor(img);
+ setMode(mode);
+ lb.removeAttribute("hidden");
+ lb.classList.add("open");
+ document.body.style.overflow = "hidden";
+ btnClose.focus();
+ }
+ function hide() {
+ lb.classList.remove("open");
+ lb.setAttribute("hidden", "");
+ lbImg.removeAttribute("src");
+ document.body.style.overflow = "";
+ if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+ }
+ btnClose.addEventListener("click", hide);
+ btnPrev.addEventListener("click", () => show(i - 1));
+ btnNext.addEventListener("click", () => show(i + 1));
+ btnFit.addEventListener("click", () => setMode("fit"));
+ btnNative.addEventListener("click", () => setMode("native"));
+ btnOpen.addEventListener("click", () => { if (lbImg.src) window.open(lbImg.src, "_blank"); });
+ lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-stage")) hide(); });
+ addEventListener("keydown", e => {
+ if (!lb.classList.contains("open")) return;
+ if (e.key === "Escape") { e.preventDefault(); hide(); return; }
+ if (e.key === "ArrowLeft") show(i - 1);
+ if (e.key === "ArrowRight") show(i + 1);
+ if (e.key === "1") setMode("native");
+ if (e.key === "0") setMode("fit");
+ if (e.key === "Tab") {
+ const list = focusables();
+ if (!list.length) return;
+ const first = list[0], last = list[list.length - 1];
+ if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+ else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+ }
+ });
+})();
+</script>
+</body>
+</html>

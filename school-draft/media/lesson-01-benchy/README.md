@@ -58,3 +58,10 @@ Platform Calibration (ручная высота) лежит отдельно: `s
 - Этикетка eSUN: 210–230 °C → допуск 15 °C открыт
 
 Исходная папка `Desktop/benchy` после отбора удалена; дубликаты не храним.
+
+| 42-internal-models-grid | заводские модели во Internal |
+| 43-internal-models-more | продолжение списка Internal |
+| 44-voron-cube-confirm | Voron_Design_Cube — 2-я задача уровня |
+| 45-platform-leveling-confirm | Platform leveling block — 3-я задача уровня |
+| 46-hotbed-leveling-confirm | Hot bed leveling block (заводской, не задача урока) |
+| 47-kickstart-torture-not-for-lesson | Kickstart_TortureTest (не брать в урок) |
