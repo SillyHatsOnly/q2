@@ -245,9 +245,11 @@ Slice Plate → Preview. Запишите, где опора появилась 
 
 # Что ещё открыто (не выдумывать)
 
-**Закрыто:** экран Q2 (фото L1); Studio-имена и путь USB; текст урока; модель после вердикта B (22×14×30, вылет 6 мм); ссылка на актуальный Windows-установщик Studio (2.07.02.73 / верхний релиз).
-**Страница ученика:** https://sillyhatsonly.github.io/q2/school-draft/level-02-preview.html  
-**Пакет консилиума по HTML:** `school-draft/lessons/02-html-consilium.md`
+**Закрыто:** экран Q2 (путь USB текстом); Studio-имена по wiki + 2.03; модель после вердикта B (22×14×30, вылет 6 мм); блок Windows Studio 2.07.02.73; правки текста после консилиума HTML (см. `02-html-consilium-reply.md`).
+**Вердикт консилиума HTML:** **C** для выдачи ученику — нужен авторский прогон 1 и 4. Текст после правок готов к прогону.
+**Страница (черновик):** https://sillyhatsonly.github.io/q2/school-draft/level-02-preview.html  
+**Raw:** https://raw.githubusercontent.com/SillyHatsOnly/q2/main/school-draft/level-02-preview.html  
+**Открыто:** живой прогон; фото USB / Scale 2.07 / детали; сверка Save As и дефолта «только на столе» на 2.07.
 
 1. **Прогон с учеником / автором** по чеклисту в `models/level-02/README.md`; фото по жёлтым слотам в HTML.
 2. **Кадр USB** с файлом урока.
