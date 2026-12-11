@@ -2,9 +2,13 @@
 
 Проверьте живую страницу для ученика, не карточки плана.
 
-**Страница:** https://sillyhatsonly.github.io/q2/school-draft/level-02-preview.html  
-**STL:** https://sillyhatsonly.github.io/q2/school-draft/models/level-02/l2-polka-ugolok.stl  
-**Исходник текста:** `school-draft/lessons/02-odin-parametr.md`  
+**Страница (для людей):** https://sillyhatsonly.github.io/q2/school-draft/level-02-preview.html  
+**Если github.io не открывается (часто у ботов):** берите raw / blob ниже.  
+**HTML raw:** https://raw.githubusercontent.com/SillyHatsOnly/q2/main/school-draft/level-02-preview.html  
+**HTML на GitHub:** https://github.com/SillyHatsOnly/q2/blob/main/school-draft/level-02-preview.html  
+**Текст урока (markdown, удобнее для ревью):** https://raw.githubusercontent.com/SillyHatsOnly/q2/main/school-draft/lessons/02-odin-parametr.md  
+**Этот бриф raw:** https://raw.githubusercontent.com/SillyHatsOnly/q2/main/school-draft/lessons/02-html-consilium.md  
+**STL:** https://raw.githubusercontent.com/SillyHatsOnly/q2/main/school-draft/models/level-02/l2-polka-ugolok.stl  
 **Модель после вердикта B:** 22×14×30 мм, вылет 6 мм, печать 2 = ось X.
 
 Школа бесплатная. Ученик на Windows. Живой сайт учебника не правят этой страницей.
