@@ -373,12 +373,19 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em;
 </figure>
 <div class="act">
 <p><strong>Нажмите.</strong> Слева в окне — флешку. Имя только латиницей, для печати 1: <code>pechat-1-orientaciya</code>. Сохранить. Дождитесь конца записи. В Windows у часов: значок флешки → «Извлечь», и только потом вынимайте.</p>
-<p><strong>Увидите.</strong> На флешке файл с этим именем, расширение вроде <code>.gcode</code>.</p>
+<p><strong>Увидите.</strong> На флешке файл с этим именем; на Q2 удобнее брать <code>.gcode.3mf</code> (экспорт проекта стола), рядом может лежать и обычный <code>.gcode</code>.</p>
 <p><strong>Зачем.</strong> Кириллицу экран принтера может не показать. Выдернутая на середине записи флешка даёт битый файл. На флешке для урока держите только эти четыре файла, чтобы не перепутать имя. Во время печати флешку не вынимайте.</p>
+</div>
+<div class="call">
+<p><strong>Формат флешки — FAT32.</strong> Q2 не читает exFAT и NTFS: на вкладке USB будет «External storage unavailable» / «USB format not supported». Перед уроком проверьте свойства флешки на компьютере. Если формат не FAT32 — переформатируйте в FAT32 (лучше объём до 32 ГБ; всё с флешки сотрётся), снова скопируйте файлы латиницей, извлеките безопасно.</p>
 </div>
 
 <h2 id="printer">Экраны принтера</h2>
-<p>Подписи ниже — с экрана машины автора, они могут быть на английском. Фото — с того же Q2 из уровня 1 (на кадрах часто Benchy: смотрите кнопки и вкладки, не имя файла). Если у вас другое слово, не жмите похожую кнопку наугад: запишите, что видите.</p>
+<p>Подписи с экрана Q2 автора, часто на английском. Ниже — живые кадры этой машины (и запасные из уровня 1 с Benchy: смотрите кнопки и вкладки, не имя файла). Если у вас другое слово, не жмите похожую кнопку наугад: запишите, что видите.</p>
+<figure>
+<img src="media/lesson-02-odin-parametr/printer/02-home-usb-inserted.jpg" alt="Домашний экран Q2, флешка вставлена в порт справа от экрана">
+<figcaption>Флешку вставляют в порт справа от экрана до конца. На домашнем экране открывайте плитку <strong>Print Files</strong>.</figcaption>
+</figure>
 <div class="act">
 <p><strong>Нажмите.</strong> Вставьте флешку в принтер до конца. На домашнем экране откройте <strong>Print Files</strong> (или «Файлы»).</p>
 <p><strong>Увидите.</strong> Список источников.</p>
@@ -390,8 +397,16 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em;
 <p><strong>Зачем.</strong> Internal — чужие модели. Четыре печати тогда не с чем сравнить.</p>
 </div>
 <figure>
-<img src="media/lesson-01-benchy/03-internal-factory-files.jpg" alt="Экран Print Files: вкладки Internal и USB">
-<figcaption>Print Files → вкладка <strong>Model</strong>. Сейчас выбрана <strong>Internal</strong> — заводские файлы (Benchy и прочее). Вам нужна соседняя вкладка <strong>USB</strong> и ваш <code>pechat-…</code>, не эти плитки.</figcaption>
+<img src="media/lesson-02-odin-parametr/printer/03-print-files-internal.jpg" alt="Print Files: вкладка Internal с заводскими моделями">
+<figcaption>Print Files → <strong>Model</strong>. Сейчас выбрана <strong>Internal</strong> — заводские файлы. Рядом вкладка <strong>USB</strong> — туда и идите за <code>pechat-1-orientaciya</code>.</figcaption>
+</figure>
+<figure>
+<img src="media/lesson-02-odin-parametr/printer/04-usb-format-unsupported.jpg" alt="USB: External storage unavailable, format not supported">
+<figcaption>Если на USB видите «External storage unavailable» и «USB format not supported» — флешка не FAT32 (часто exFAT). Печать с неё не начнётся. Верните флешку на компьютер, отформатируйте в FAT32, скопируйте файл снова. В меню Storage на машине при этом может гореть «No USB», пока формат чужой.</figcaption>
+</figure>
+<figure>
+<img src="media/lesson-01-benchy/03-internal-factory-files.jpg" alt="Запасной кадр: Internal и USB из уровня 1">
+<figcaption>Тот же экран с уровня 1 (на превью Benchy). Ориентир тот же: не Internal, а <strong>USB</strong>.</figcaption>
 </figure>
 <div class="act">
 <p><strong>Нажмите.</strong> Свой файл. На экране листа галочку <strong>Bed Leveling</strong> не снимайте. <strong>Next</strong> / «Далее».</p>
