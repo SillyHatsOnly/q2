@@ -1,0 +1,57 @@
+Источники изображений (учебный комплект; перед коммерческой перепечаткой сверьте лицензии)
+
+QIDI Wiki / документация производителя (wiki.qidi3d.com):
+  q2-overview.png, unbox-*.png, first-layer-*.png/jpg, screen-*.png,
+  load-filament-*.png, external-filament-*.jpg, disable-box-screen.png,
+  studio-*.png, wifi-connect.png, box-product.png
+  studio-plate-slice.png, studio-preview.png, studio-send.png —
+  QIDI Studio Quick Start (на кадрах Q1 Pro, интерфейс тот же)
+
+Официальный PDF «BOX Start Guide Q2 Series» (3d.nice-cdn.com):
+  box-usage-en.png, box-parts-en.png, box-specs-en.png,
+  box-usage-ru.png, box-parts-ru.png, box-specs-ru.png, box-unbox-ru.png
+  (страницы PDF отрендерены локально pdftoppm)
+
+Wikimedia Commons (свободные лицензии, см. страницы файлов на commons):
+  fdm-zureks.png — CC BY-SA (Zureks)
+  fdm-schematic.png — Schematic representation of Fused Filament Fabrication 01
+  fdm-diagram.svg — FDM printing diagram
+  first-layer-gap.png / .svg — 3D printing calibration build plate first layer gap
+  caliper-vernier.svg, caliper-legends.svg — Vernier caliper diagrams
+  caliper-digital.jpg — Digital caliper.jpg
+
+Prusa Knowledge Base (help.prusa3d.com) — справочные фото первого слоя / PEI:
+  prusa-first-layer-calib.jpg, prusa-first-layer-issues.jpg, prusa-pei-sheet.jpg
+  (принтер другой; физика первого слоя та же)
+
+Пользовательские снимки из чатов (учебный контекст; не штатный QIDI):
+  box-ptfe-saver-chat.jpg — мод PTFE/кронштейн на входе фидера
+  box-desiccant-bambu-ref.jpg — силикагель в AMS Bambu как идея; для QIDI Box — отдельные модели
+
+Printables — кадры галереи моделей (папка guide/media/mods/; не og-cover 1200×630, а thumbs/inside или оригинал; лицензии авторов разные):
+  mod-poop-bin.jpg — 1458065 ArtificalSUN
+  mod-poop-chute.jpg — 1390449 Louis Hitch
+  mod-poop-drawer.jpg — 1428946 Slaw
+  mod-ptfe-saver.jpg — 1506671 サンサンの趣味
+  mod-jam-guide.jpg — 1386069 R985
+  mod-screw-cover.jpg — 1425672 tatsumi uehara
+  mod-riser-45.jpg — 1443536 Lami
+  mod-riser-50.jpg — 1520662 wanderyr
+  mod-desiccant.jpg — 1386559 R985
+  mod-desiccant-vessel.jpg — 1636883 Smoothbrain Technologies
+  mod-tpu-fixer.jpg — 1491712 DeltaDesignRus
+  mod-retract-spacer.jpg — 1654607 Lemonidas
+  mod-hub-bracket.jpg — 1494002 Stur0067
+  mod-top-spool.jpg — 1611855 jbot
+  mod-cardboard-ring.jpg — 1565304 aniva
+  mod-small-spool.jpg — 1377336 RVfan
+  mod-d2f-sensor.jpg — 1562832 SPUNGUH
+  mod-y-splitter.jpg (+ diagram/install/installed/supports) — 1413138 GoodHope · CC BY-NC-SA 4.0
+  mod-z-holecover.jpg — 1541917 Денис Петров
+  mod-dust-cover.jpg — 1447667 tatsumi uehara
+  mod-camera-hood.jpg — 1475468 weav
+  mod-led-mount.jpg — 1490849 fitandfinishlab
+  mod-box-shelf.jpg — 1464012 ccd
+  Источник файлов: media.printables.com (og:image / gallery thumbs). Перед коммерцией — страница модели.
+
+Перед коммерческой перепечаткой сверьте лицензию каждого файла. Превью OG: media/og-cover.jpg.

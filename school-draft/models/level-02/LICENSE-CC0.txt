@@ -1,0 +1,15 @@
+Creative Commons Legal Code
+
+CC0 1.0 Universal
+
+Statement of Purpose
+
+The model l2-polka-ugolok (OpenSCAD source and STL) was created for the
+non-commercial QIDI Q2 school materials in this repository.
+
+To the extent possible under law, the author has waived all copyright and
+related or neighboring rights to this work under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+You can copy, modify, distribute and perform the work, even for commercial
+purposes, all without asking permission.

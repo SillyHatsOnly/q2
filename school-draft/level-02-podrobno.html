@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+ try { document.documentElement.classList.add("js"); } catch (e) {}
+})();
+</script>
+<title>Уровень 2 подробно · школа QIDI Q2</title>
+<meta name="robots" content="noindex">
+<style>
+
+:root {
+ --bg: #f3efe6; --paper: #faf7f2; --nav: #efeae1; --ink: #1c1915; --muted: #5c564c;
+ --line: #d9d0c2; --accent: #0e5f5c; --accent-soft: #e5f1f0; --warn: #7a4e08; --warn-soft: #f8efd8;
+ --stop: #7f2430; --stop-soft: #f8e6e8; --ok: #1d5c32; --ok-soft: #e5f2ea; --img-bg: #fff;
+ color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+ margin: 0; background: var(--bg); color: var(--ink);
+ font: 17px/1.55 Georgia, "Liberation Serif", "Noto Serif", "Times New Roman", serif;
+ font-synthesis: none; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+.layout {
+ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px) minmax(0, 1fr);
+ column-gap: 0; min-height: 100vh; width: 100%; max-width: 100%; margin: 0; padding: 0 16px;
+}
+nav {
+ grid-column: 1; justify-self: end; width: 100%; max-width: 240px; box-sizing: border-box;
+ position: sticky; top: 0; height: 100vh; overflow: auto; padding: 22px 20px 40px 0;
+ border-right: 1px solid var(--line); background: var(--bg);
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; line-height: 1.35;
+}
+nav strong { display: block; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+nav a { display: block; color: var(--ink); text-decoration: none; padding: 5px 0; }
+nav a.sub { padding-left: 12px; font-size: 12.5px; color: var(--muted); }
+nav a:hover, nav a.on { color: var(--accent); }
+nav a.on { font-weight: 650; }
+nav .g { margin: 14px 0 2px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+main { grid-column: 2; max-width: none; width: 100%; min-width: 0; padding: 36px 8px 80px 28px; overflow-x: clip; }
+h1, h2, h3 { font-weight: 700; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: 26px; line-height: 1.2; margin: 48px 0 12px; padding-top: 12px; }
+h3 { font-size: 19px; margin: 26px 0 8px; }
+p, li { font-size: 17px; }
+.lede { font-size: 19px; color: var(--muted); }
+.meta { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); }
+.banner {
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px;
+ background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line);
+ padding: 10px 12px; margin: 0 0 18px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+.b { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); }
+.b.off { background: var(--accent-soft); color: var(--accent); border-color: #b7d6d4; }
+.b.ok { background: var(--ok-soft); color: var(--ok); border-color: #b7d8c4; }
+.b.chat { background: var(--warn-soft); color: var(--warn); border-color: #ead7a4; }
+.legend {
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted);
+ margin: 0 0 18px; max-width: 42rem;
+}
+.call { border: 1px solid #ead7a4; background: var(--warn-soft); padding: 12px 14px; margin: 14px 0; }
+.call.warn { background: var(--warn-soft); border-color: #ead7a4; }
+.call > :first-child { margin-top: 0; }
+.call > :last-child { margin-bottom: 0; }
+.banner { background: var(--warn-soft); color: var(--ink); border-color: #ead7a4; font-size: 15px; }
+.checkpoint { margin: 14px 0 22px; padding: 8px 12px; border-left: 3px solid var(--ok); background: var(--ok-soft); }
+figure { margin: 16px 0 20px; }
+figcaption, .cap { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
+img { max-width: 100%; height: auto; }
+main p { margin: 0 0 0.85rem; }
+ol.steps { margin: 10px 0 14px; padding-left: 1.6rem; }
+ol.steps > li { margin: 10px 0; padding-left: 0.35rem; }
+main ul { list-style: none; padding-left: 0; margin: 10px 0 14px; }
+main ul > li { position: relative; padding-left: 1.55em; margin: 8px 0; }
+main ul > li::before { content: "○"; position: absolute; left: 0.1em; top: 0; color: var(--accent); }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; }
+.facts, .grid2 {
+ display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;
+ margin: 14px 0 18px; font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.facts div, .grid2 div { border: 1px solid var(--line); background: var(--paper); padding: 10px 12px; }
+.facts b, .grid2 b { display: block; font-size: 12px; color: var(--muted); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
+.facts span, .grid2 span { display: block; font-size: 15px; line-height: 1.35; }
+figure.doc { margin: 16px 0 22px; position: relative; max-width: 100%; overflow: visible; }
+figure.doc img, .imgrow img {
+ display: block; width: 100%; max-width: 100%; height: auto;
+ border: 1px solid var(--line); background: var(--img-bg);
+ cursor: zoom-in; object-fit: contain; object-position: center;
+}
+.imgrow, .imgrow.screens {
+ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+ margin: 14px 0 18px; align-items: stretch; max-width: none;
+}
+.imgrow.one { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+.imgrow figure { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+.imgrow:not(.one) figure > img {
+ width: 100%; height: 220px; max-height: none; flex-shrink: 0;
+ object-fit: contain; object-position: center; background: var(--img-bg);
+}
+.imgrow .cap, .imgrow figcaption { font-variant-numeric: tabular-nums; margin-top: 8px; }
+#bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 9; }
+#tog { display: none; font: inherit; width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid var(--line); background: var(--paper); }
+#toTop {
+ position: fixed; right: 14px; bottom: 18px; z-index: 20; width: 48px; height: 48px; border-radius: 50%;
+ border: 1px solid var(--line); background: var(--accent-soft); color: var(--accent);
+ font: 650 22px/1 "Segoe UI", Helvetica, Arial, sans-serif; cursor: pointer;
+ opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease;
+}
+#toTop.show { opacity: 1; pointer-events: auto; transform: none; }
+#lb {
+ display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(20, 18, 14, 0.88);
+ align-items: center; justify-content: center; padding: 24px 16px 40px; box-sizing: border-box;
+}
+#lb.open { display: flex; flex-direction: column; }
+#lb[hidden] { display: none !important; }
+#lb .lb-top {
+ display: flex; justify-content: space-between; align-items: center; gap: 12px;
+ width: min(1100px, 100%); margin: 0 auto 10px;
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #f3efe6; font-size: 14px;
+}
+#lb .lb-top button, #lb .lb-nav button {
+ font: inherit; cursor: pointer; border: 1px solid #9a9080; background: #2a2620; color: #f3efe6; padding: 6px 12px;
+}
+#lb .lb-stage { display: flex; flex: 1; min-height: 0; width: min(96vw, 1400px); margin: 0 auto; overflow: auto; }
+#lb img {
+ display: block; margin: auto; width: auto; height: auto; max-width: none; max-height: none;
+ background: #fff; border: 1px solid #7a7265; cursor: default; object-fit: contain; object-position: center;
+}
+#lb img.fit { max-width: min(94vw, 1400px); max-height: min(78vh, 100%); }
+#lb img.native { max-width: none; max-height: none; }
+#lb .lb-nav { display: flex; flex-wrap: wrap; gap: 8px; width: min(1100px, 100%); margin: 10px auto 0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+#lb .lb-nav button.on { background: #4a4034; border-color: #c9b89a; }
+footer.page {
+ grid-column: 2; max-width: none; width: 100%; padding: 0 8px 48px 28px;
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted);
+ border-top: 1px solid var(--line); margin-top: 24px;
+}
+@media (max-width: 1240px) and (min-width: 901px) {
+ .layout { grid-template-columns: 240px minmax(0, 1fr); }
+ nav { justify-self: stretch; max-width: none; }
+ main, footer.page { grid-column: 2; }
+}
+@media (max-width: 900px) {
+ .layout { grid-template-columns: minmax(0, 1fr); padding: 0; }
+ nav {
+ grid-column: 1; justify-self: stretch; width: auto; max-width: none; position: relative; height: auto;
+ border-right: 0; border-bottom: 1px solid var(--line); background: var(--nav); padding: 16px;
+ }
+ main, footer.page { grid-column: 1; padding: 24px 16px 64px; }
+ #tog { display: block; }
+ html.js nav:not(.open) #toc a, html.js nav:not(.open) #toc .g { display: none; }
+ .imgrow, .imgrow.screens, .imgrow.one { grid-template-columns: minmax(0, 1fr); }
+ .imgrow:not(.one) figure > img { height: auto; max-height: min(70vw, 420px); }
+ h1 { font-size: 28px; } h2 { font-size: 22px; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+.call.stop { border-color: #e3b8be; background: var(--stop-soft); }
+.photo { margin: 14px 0; padding: 12px 14px; border: 1px dashed #c4a35a; background: #fffdf5; font-size: 15px; color: var(--muted); font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.photo b { color: var(--warn); }
+.term { margin: 12px 0 16px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--paper); font-size: 15px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.words { font-size: 16px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.words b { color: var(--accent); }
+.words p { margin: 0 0 12px; }
+ol.qlist { font-size: 16px; padding-left: 1.3rem; }
+ol.qlist li { margin: 0 0 8px; }
+ul.tight li { margin: 0 0 6px; }
+details.leader { margin: 28px 0 0; border: 1px solid var(--line); background: var(--paper); padding: 10px 14px; font-size: 14px; color: var(--muted); font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+details.leader summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+details.leader li { margin: 0 0 8px; }
+kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; border: 1px solid var(--line); background: var(--paper); padding: 0 5px; border-radius: 3px; }
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Оглавление">
+<button type="button" id="tog" aria-expanded="false">Содержание</button>
+<div id="toc">
+<strong>Уровень 2</strong>
+<a href="#words">Пять слов, остальные по ходу</a>
+<a href="#install">Ставим программу</a>
+<a href="#presets">Открываем Studio и выбираем Q2</a>
+<a href="#model">Кладём уголок на стол</a>
+<a href="#orient">Подошвой вниз</a>
+<a href="#base">База: без каймы и без лесенки</a>
+<a href="#before">Лист, дверца и первый слой</a>
+<a href="#p1">Печать 1. С чем сравнивать</a>
+<a href="#scale">Проценты, это не печать</a>
+<a href="#p2">Печать 2. Только ширина</a>
+<a href="#p3">Печать 3. Только кайма</a>
+<a href="#p4">Печать 4. Только поддержка</a>
+<a href="#end">Пять строк</a>
+<a href="#check">Если хотите проверить себя</a>
+<a href="#unsynced">Что автор ещё проверяет</a>
+</div>
+</nav>
+<main>
+<p class="meta">Школа QIDI Q2 · уровень 2 · подробный маршрут</p>
+<h1>Один параметр за печать</h1>
+<p class="lede">Сегодня вы впервые сами готовите файл к печати: от кнопки в программе до детали, снятой с листа.</p>
+
+<p>Будет четыре детали из одного уголка. Перед каждой следующей печатью меняется одна вещь, остальное возвращается как было. Тогда видно, откуда взялась разница. Если поменять пять настроек сразу, деталь тоже получится другой, только непонятно, какая кнопка это сделала.</p>
+
+<p>Четыре печати не надо умещать в один вечер. База лежит в файле, к ней можно вернуться на следующий день. Сколько идёт печать, покажет экран.</p>
+
+<p>Текст идёт по экрану так, будто кто-то сидит рядом: куда нажать, что должно появиться и зачем это этой печати. Жирным выделены надписи, которые надо найти глазами. Английское в скобках — подсказка из справки, на русской кнопке его нет.</p>
+
+<p>Имена кнопок сняты с QIDI Studio 2.07.02.73, русский интерфейс, и с экрана принтера автора. У вас слово может чуть отличаться. Ищите кнопку по месту и по смыслу. Первое расхождение запишите одной строкой: «у меня это называется …». Дальше в тексте имеется в виду то место, которое вы нашли.</p>
+
+<div class="banner">
+<p>Преподаватель — тот, кто ведёт курс и смотрит журнал. Если занимаетесь одна, это человек, который дал принтер и эту страницу.</p>
+<p>Застряли и не хотите тыкать наугад — позовите его и разберите экран вместе. Урок из-за этого не заканчивается.</p>
+<p>Если пахнет горелым, из принтера идёт дым или что-то загорелось, это уже не настройка. Нажмите Stop, руки к соплу не суйте, отойдите и позовите взрослого.</p>
+</div>
+
+<h2 id="words">Пять слов, остальные по ходу</h2>
+<p>Заучивать список не нужно. Забыли слово — вернитесь сюда или к тому шагу, где оно встретилось.</p>
+<div class="words">
+<p><b>Подошва</b> — широкая грань 22×14 мм. Сегодня модель стоит на ней. Полка смотрит вверх и висит в воздухе примерно на 6 мм. Кнопка, которая так кладёт модель, называется <strong>Поверхностью на стол</strong>.</p>
+<p><b>Превью</b> — картинка слоёв после кнопки <strong>Нарезать стол</strong>, ещё до флешки. Всё, что заметите здесь, не будет стоить ни грамма пластика. Пока не нарезали, смотреть нечего.</p>
+<p><b>Профиль</b> — готовый набор: принтер, сопло, пластик, процесс. Температура и скорость уже внутри. Сегодня их не открывают. Слева четыре списка. Со столом и катушкой должны совпасть три: Q2, сопло 0,4, PLA.</p>
+<p><b>Кайма</b> — тонкие линии первого слоя вокруг подошвы, чтобы край лучше держался. На экране это <strong>Тип каймы</strong>. В разговоре можно сказать «юбка». Строки «петли юбки» и «слои юбки» — другое, их не трогают.</p>
+<p><b>Поддержка</b> — временная лесенка под тем, что висит в воздухе. Потом её снимают. Низ полки от этого не становится таким же ровным, как верх: между лесенкой и деталью остаётся зазор, иначе опору не оторвать.</p>
+</div>
+<p>Три файла легко спутать. <strong>STL</strong> — только форма, принтеру его не отдают. <strong>Проект</strong> — файл программы на компьютере, окончание <code>.3mf</code>: в нём модель и ваши настройки. <strong>Нарезка</strong> — команды слоёв, её кладут на флешку. На этой сборке она часто тоже кончается на <code>.gcode.3mf</code>. Имя может совпасть, расширение разное. На флешку едет нарезка.</p>
+<p><strong>Стол</strong> принтера греет снизу. <strong>Лист</strong> — пластина, которую снимают и моют. <strong>Сетка</strong> — картинка стола в программе. Пруток — то, что на катушке. Нить — то, что выходит из сопла.</p>
+
+<h2 id="install">Ставим программу</h2>
+<p>Нужна QIDI Studio с официальной страницы, не старая копия с флешки из коробки. Урок написан под сборку 2.07.02.73. Если на странице уже есть более новый основной выпуск, берите его и снова установщик Windows.</p>
+<p>Откройте <a href="https://github.com/QIDITECH/QIDIStudio/releases">страницу релизов</a>. Найдите запись с зелёной меткой <strong>Latest</strong>. Пролистайте её до слова <strong>Assets</strong> и раскройте список. Скачайте файл, имя которого кончается на <code>Win64.exe</code>, например <code>QIDIStudio_Setup_02.07.02.73_Win64.exe</code>. Первую строку списка не хватайте: сверху часто лежит архив исходников или файл для Mac.</p>
+<p>Файл окажется в «Загрузках». Запустите его.</p>
+<p>Если открылся обычный мастер, жмите «Далее» и в настройках ничего не меняйте. Если Windows показала синее окно «защитила ваш компьютер», сами «выполнить в любом случае» не нажимайте. Покажите окно преподавателю или взрослому: пусть проверит, что файл со страницы QIDI.</p>
+<p>После установки запускайте ярлык программы, не установщик второй раз. Две копии Studio сразу не открывайте.</p>
+
+<h2 id="presets">Открываем Studio и выбираем Q2</h2>
+<p>Запустите программу. Если спросит язык, выберите <strong>Русский</strong>. Регион — свой. Вход в аккаунт для печати с флешки не нужен, его можно пропустить.</p>
+<p>Дальше либо кнопка <strong>Создать новый проект</strong>, либо сразу стол на вкладке <strong>Подготовка</strong>. Нужен пустой проект с вашими настройками.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-prepare.webp" alt="Вкладка Подготовка" loading="lazy">
+<figcaption>Это карта окна, не образец выбора. На кадре ещё стоит Q1 Pro и открыта вкладка «Качество» — так у вас быть не должно. Принтер смените на Q2 на следующем снимке. В «Качество» не заходите. Золотой квадрат — тип листа, он должен совпасть с вашим Textured PEI, дальше его не трогайте.</figcaption>
+</figure>
+</div>
+<p>Осмотритесь, пока ничего не меняете. Сверху меню <strong>Файл</strong>. Вкладки: <strong>Подготовка</strong> (здесь работаем), <strong>Предпросмотр нарезки</strong> (сюда программа перейдёт после нарезки), <strong>Принтер</strong> (сеть, сегодня не нужна). Слева четыре списка: принтер, сопло, прутки, процесс. Над столом кнопки поворота и размера. Справа сверху <strong>Нарезать стол</strong> и <strong>Распечатать стол</strong>. «Нарезать» считает слои. «Распечатать» отправляет по сети, сегодня её не нажимают.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-slice-buttons.webp" alt="Кнопки нарезки и печати" loading="lazy">
+<figcaption>Слева нарезка. Справа печать по сети, сегодня мимо.</figcaption>
+</figure>
+</div>
+<p>Вид крутится отдельно от модели. Щёлкните пустое место сетки. Правую кнопку зажмите и поводите — картинка сдвинется. Колёсико приближает. Левую кнопку на пустом месте зажмите и потяните — взгляд наклонится. Сам уголок при этом на месте. Так вы отличаете подошву от полки.</p>
+
+<h3>Принтер, сопло, пластик</h3>
+<p>В списке <strong>Профиль принтера</strong> выберите <strong>Q2</strong>. Q2C — другая машина, X-Max тоже. Если Q2 в списке нет, шестерёнка у списка, добавьте Q2. «Создать принтер» не открывайте.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-printer-list.webp" alt="Список принтеров" loading="lazy">
+<figcaption>Нужная строка — Q2.</figcaption>
+</figure>
+</div>
+<p>Ниже, в <strong>Сопло</strong>, диаметр <strong>0.4</strong>, поток <strong>Стандартный</strong>. Это штатное сопло Q2. Число 0,4 — ширина линии, которую считает программа. Другой диаметр она посчитает одну толщину, а ваше сопло выдавит другую.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-printer-q2.webp" alt="Карточка Q2 и сопло 0.4" loading="lazy">
+<figcaption>Так выглядит карточка, когда выбран Q2 и 0.4. Кнопку Sync info и синий выключатель справа от «Прутки» не трогайте: это сеть. Пластик на кадре может называться Rapido. Смотрите свою этикетку, шаг ниже.</figcaption>
+</figure>
+</div>
+<p>В <strong>Прутки</strong> выберите PLA с этикетки катушки. Если на катушке написано QIDI PLA Rapido, берите его. Если марка другая, берите общий PLA из списка. Rapido «потому что первый» даст чужие температуру и скорость. Не уверены — остановитесь и спросите. ABS и PETG сегодня не нужны.</p>
+<p>Внутри <strong>Процесса</strong> ничего не меняйте. В имени часто есть Q2, например <code>0.20mm Standard @Q2</code>. Это пример, не надо добиваться этих букв. Смотрите карточку: Q2, сопло 0.4, ваш PLA. Если в имени процесса нет Q2, сначала проверьте список принтеров.</p>
+<p>Запишите одну строку: «принтер Q2, сопло 0,4, PLA …, процесс как был».</p>
+<p class="checkpoint">Дальше можно, когда строка в журнале есть и в карточке стоят Q2, 0.4 и ваш PLA.</p>
+
+<h2 id="model">Кладём уголок на стол</h2>
+<p>Файл модели: <a href="models/level-02/l2-polka-ugolok.stl"><code>l2-polka-ugolok.stl</code></a>, 22×14×30 мм, его можно свободно копировать. Другие модели сегодня не открывайте.</p>
+<p>Меню <strong>Файл</strong> → <strong>Импорт</strong> → первая строка, импорт STL. То же делает кнопка <strong>Добавить</strong> над столом и клавиши Ctrl+I. В окне найдите файл и нажмите <strong>Открыть</strong> уже внутри этого окна. Так форма попадает в ваш проект с вашими настройками.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-import.webp" alt="Меню импорта" loading="lazy">
+<figcaption>Нужна первая строка. «Импорт профилей» не нужен.</figcaption>
+</figure>
+</div>
+<p>Чужой готовый проект через <strong>Файл → Открыть проект</strong> сейчас не открывайте: придут чужие температуры. Свой <code>baza-pechat-1.3mf</code>, когда вы его сохраните, оттуда открывать можно. Случайный файл с рабочего стола не перетаскивайте.</p>
+<p>На сетке появится один уголок. В карточке размер около <strong>22 × 14 × 30</strong>. Если числа другие, масштабом не подгоняйте: скорее всего, открыт не тот файл. Покажите экран, разберётесь вместе.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-model-loaded.webp" alt="Уголок на столе" loading="lazy">
+<figcaption>Размер 22 × 14 × 30. Кайма пока может стоять в «Автовыборе». Её выключим чуть позже.</figcaption>
+</figure>
+</div>
+<p>Щёлкните уголок один раз. Вокруг него появится рамка. Без рамки кнопки поворота и размера не понимают, к чему применяться.</p>
+<p><strong>Файл → Сохранить проект как…</strong> Имя латиницей: <code>baza-pechat-1</code>. Появится <code>baza-pechat-1.3mf</code>. Скачанный STL останется как был. Если копию потом испортите, STL можно открыть заново. Окно сохранения Windows отдельно не снимали: выберите папку, которую потом найдёте, и своё имя.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-file-menu.webp" alt="Меню Файл" loading="lazy">
+<figcaption>Нужен пункт «Сохранить проект как…», Shift+Ctrl+S. На фоне этого кадра может остаться чужой принтер: смотрите меню, не карточку слева.</figcaption>
+</figure>
+</div>
+
+<h2 id="orient">Подошвой вниз</h2>
+<p>Сначала картина, потом кнопки. Подошва лежит на листе. Стойка стоит сзади. Полка наверху и торчит вперёд, под ней пусто. Если полка ляжет на стол, в четвёртой печати нечего будет подпирать. Все четыре детали стоят именно так.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-pose-views.webp" alt="Три вида уголка: сверху, сбоку, спереди и как не надо после автоориентации" loading="lazy">
+<figcaption>Сверху: широкий край — это ширина X, 22 мм, узкий — глубина Y, 14 мм. Нижний край на рисунке смотрит вперёд, стойка сзади. Сбоку виден зазор под полкой, около 6 мм. Спереди стойки не видно: она прячется за полкой. Справа внизу — то, что часто делает автоориентация: деталь на боку, в размере 22 × 30 × 14, полка уже не висит.</figcaption>
+</figure>
+</div>
+<p>Выделите модель и нажмите <strong>Поверхностью на стол</strong> (клавиша F, если курсор не мигает в поле ввода). Появятся кнопка <strong>Назад</strong> и белые овалы на гранях. Каждый овал — сторона, которой модель можно положить на стол.</p>
+<p>Галочку <strong>Треугольная грань</strong> не ставьте. Она кладёт модель на случайный треугольник сетки. У уголка грани ровные, подошву выбирают овалом.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-lay-on-face.webp" alt="Белые овалы на гранях" loading="lazy">
+<figcaption>Кадр снят сверху: овалы на верхней грани, подошвы отсюда не видно. В карточке может быть старое имя файла, смотрите размер 22 × 14 × 30. Наклоните взгляд, как на схеме сбоку, и нажмите овал на широкой подошве, не на полке. Галочка «Треугольная грань» на кадре пустая — так и оставьте.</figcaption>
+</figure>
+</div>
+<p>Овалы пропадут. Подошва на сетке, полка сверху. Запишите: «на стол легла подошва 22×14, полка висит».</p>
+<p>Снова выделите модель и откройте <strong>Масштаб</strong> (клавиша S). В размере должно быть X 22, Y 14, Z 30, проценты 100. Если программа просит выбрать объект, щёлкните уголок ещё раз. Другие числа — стоп, подгонять не надо.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-scale.webp" alt="Размер 22 на 14 на 30" loading="lazy">
+<figcaption>Сто процентов и размер 22 × 14 × 30.</figcaption>
+</figure>
+</div>
+<p>Теперь нажмите <strong>Автоориентацию</strong>. Программа ищет позу, в которой печатать проще, и часто кладёт уголок на бок или на спину. Полка перестаёт висеть. Для обычной жизни это разумно. Для урока нависание пропадает, и четвёртая печать теряет смысл.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-auto-orient.webp" alt="После автоориентации полка не висит" loading="lazy">
+<figcaption>В углу карточки размер уже 22 × 30 × 14: высота уехала в глубину, полка на столе. Это тот же вид, что на схеме «так не надо». Верните подошву.</figcaption>
+</figure>
+</div>
+<p>Отмена, Ctrl+Z, или снова <strong>Поверхностью на стол</strong> и овал подошвы. Полка опять вверху. Запишите одной фразой, что сделало авто и что вы вернули.</p>
+<p>Ещё раз откройте <strong>Масштаб</strong>. В первой строке размера, это X, должно стоять 22, во второй, Y, — 14, высота Z — 30. Если 22 оказалось в Y, модель развернулась боком. Печать 2 меняет X как ширину. На развёрнутой модели это заденет глубину и вылет полки, две правки сольются. Поверните <strong>Вращением</strong> вокруг вертикали, пока X снова не станет 22, или отмените и заново выберите овал подошвы. Числа вслепую не переписывайте. Если после этого оси всё равно путаются, покажите экран и решите вместе.</p>
+<p>Почему ширина, а не соседние оси. X одинакова у подошвы, стойки и полки, линейку приложить просто. Y менять нельзя: вместе с глубиной вырастет вылет полки, и нависание станет другим. Z тоже не берём: вместе с высотой изменятся толщины подошвы и полки, правок станет больше одной.</p>
+
+<h2 id="base">База: без каймы и без лесенки</h2>
+<p>Первая деталь — чистая точка отсчёта. Кайму и поддержку выключим явно. Если оставить «Автовыбор», программа может нарисовать юбку сама, и третья печать сравнит кайму с каймой.</p>
+<p>Вкладка <strong>Прочее</strong>, блок <strong>Адгезия к столу</strong> (так программа называет прилипание к листу), строка <strong>Тип каймы</strong>, пункт <strong>Без каймы</strong>. Если блока не видно, включите <strong>Расширенный</strong>. В списке шесть пунктов: Автовыбор, Нарисовано, Кайма только снаружи, Кайма только внутри, Кайма снаружи и внутри, Без каймы. «Нарисовано» — кайма, которую рисуют руками. Сегодня не нужно.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-brim-panel.webp" alt="Тип каймы, часто Автовыбор" loading="lazy">
+<figcaption>Часто по умолчанию стоит «Автовыбор».</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-brim-list.webp" alt="Список типов каймы" loading="lazy">
+<figcaption>Список на этом кадре уже закрыт: в строке стоит «Без каймы», поверх справка программы. Шесть пунктов — в тексте выше. Для базы нужна именно «Без каймы», для печати 3 — «Кайма только снаружи».</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-brim-nobrim.webp" alt="Выбрано Без каймы" loading="lazy">
+<figcaption>В строке «Без каймы». Ширину, петли юбки и черновую башню не трогайте.</figcaption>
+</figure>
+</div>
+<p>Черновая башня — столбик, которым сопло чистится при смене цвета. Цвет один, башня не нужна.</p>
+<p>Вкладка <strong>Поддержка</strong>. Галочка <strong>Включить поддержку</strong> пустая. <strong>Поддержка только от стола</strong> тоже пустая. Угол 30 не меняйте. Полка на первой печати висит нарочно.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-support.webp" alt="Поддержка выключена" loading="lazy">
+<figcaption>Обе галочки пустые, угол 30 на месте.</figcaption>
+</figure>
+</div>
+<p><strong>Сохранить проект</strong>, Ctrl+S. Это тот же <code>baza-pechat-1</code>.</p>
+<p>База целиком: подошва вниз, полка висит, X=22, Y=14, Z=30, масштаб 100%, «Без каймы», поддержки выключены. Галочка равномерного масштабирования в базу не входит: в печатях 3 и 4 вы ничего не растягиваете, важно само число размера.</p>
+<p class="checkpoint">Дальше можно, когда в журнале есть грань, что сделало авто, и пометка «Без каймы», а в размере X снова 22.</p>
+
+<h2 id="before">Лист, дверца и первый слой</h2>
+<p>Этот порядок — перед каждой из четырёх печатей. Здесь он разобран целиком. Дальше будет короткое напоминание.</p>
+<p>Снимите остывший лист за два края, не за середину. Мойте вне принтера: тёплая вода, средство для посуды без масел и кремов, насухо, держите за края. Под светом нет жирных пятен и разводов. Середину после мойки пальцем не проверяйте: палец как раз оставляет плёнку, и первый слой на этом месте не держится.</p>
+<p>В этом уроке один способ мойки на все четыре печати, чтобы сравнивать детали, а не способ уборки. Спирт не используем. В справке QIDI для такого листа есть и вода, и спирт. Мы со справкой не спорим, просто держим один ритуал.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/39-sheet-wash.webp" alt="Мойка листа" loading="lazy">
+<figcaption>Лист моют вне принтера. Середину после мойки не трогают.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/40-sheet-dry.webp" alt="Лист вытерт" loading="lazy">
+<figcaption>Насухо с обеих сторон.</figcaption>
+</figure>
+</div>
+<p>Положите лист ровно. Откройте дверцу и снимите верхнее стекло. Так печатали лодочку: для PLA камера открыта. Сопло и стол будут горячими, голова ездит. Руки в камеру во время печати не суйте.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/33-door-open.webp" alt="Дверца открыта, стекло снято" loading="lazy">
+<figcaption>Для PLA так и оставляем.</figcaption>
+</figure>
+</div>
+<p>Если к принтеру подключён QIDI Box, трубка к внешней катушке снята, как в первом уроке. Box нет — эту фразу пропустите. Печать идёт с боковой катушки.</p>
+<p>До старта запишите две строки и потом их не переписывайте. Это точка отсчёта, не ошибка.</p>
+<p>«меняю только положение: подошва на листе, жду целую деталь»</p>
+<p>«жду: в превью под полкой пусто, деталь целая»</p>
+
+<div class="call stop">
+<p><strong>Первый слой смотрите рядом.</strong> Контур ровный, линии слипаются, край прижат.</p>
+<p>Сопло скребёт лист — это слышно, на пластине остаётся след. Нажмите <strong>Stop</strong>. Высоту сами не крутите и сопло не трогайте. Повторно не запускайте, пока не посмотрите лист вместе с преподавателем: мойка скрежет не лечит.</p>
+<p>Нить не держится и собирается комком, или вместо контура тянутся сопли. Тоже Stop. Дайте листу остыть, вымойте его ещё раз и запустите тот же файл с флешки. Если так вышло второй раз и вы уже не уверены, не геройствуйте: позовите преподавателя и решите вместе, что дальше. Урок на этом не закрывают.</p>
+<p><strong>Pause</strong> сегодня не нужна. Она оставит ту же неудачную печать на паузе.</p>
+</div>
+<p class="checkpoint">Дальше можно, когда лист чистый и лежит ровно, дверца открыта, в журнале две строки до старта.</p>
+
+<h2 id="p1">Печать 1. С чем сравнивать</h2>
+<p>Эта деталь — эталон. Вторая сравнится с ней по ширине, третья по краю, четвёртая по низу полки. Без неё не видно, что изменила правка. Встроенную модель из памяти принтера вместо эталона не подставляйте: у неё другие настройки.</p>
+<p>Полка не будет одинаково ровной со всех сторон. Так и задумано. Верх печатается на предыдущем слое и похож на стенки. Передняя кромка и низ висят в воздухе: первой нитке не за что зацепиться, она провисает и часто сворачивается в петельку. Иногда нитки свешиваются почти до подошвы. Подошва и стойка при этом целые. Гладкий низ эта печать не обещает. В печати 4 низ станет другим, но тоже не как верх.</p>
+<p>Как выглядит целая полка, ниже на фото с живой печати. Петелька и шершавый низ — это оно. Если вместо этого полка отвалилась или на листе ком, температуру и скорость сами не подкручивайте. Снимите лист и экран, покажите преподавателю и решите вместе.</p>
+<p>Справа сверху нажмите <strong>Нарезать стол</strong>. Дождитесь «нарезка завершена». Откроется <strong>Предпросмотр нарезки</strong>. Опустите ползунок слоёв к низу и наклоните взгляд сбоку, как на схеме. Нужны три вещи: низ — подошва, вокруг подошвы пусто, под полкой пусто. Запишите это одной фразой, пока печать не началась.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-overhang-compare.webp" alt="Сбоку: печать 1 без опоры и печать 4 с лесенкой" loading="lazy">
+<figcaption>Слева то, что должно быть в превью печати 1: под полкой пусто. Справа печать 4, к ней вернётесь позже: на том же месте лесенка. Если в превью печати 1 лесенка уже есть, поддержка ещё включена.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-preview.webp" alt="Предпросмотр печати 1" loading="lazy">
+<figcaption>Слева уже «Без каймы», отдельной строки поддержки в расходе нет. Сам кадр снят с середины высоты: подошву и пустоту под полкой по нему не проверить. Опустите ползунок к первому слою и наклоните взгляд, как на схеме сбоку.</figcaption>
+</figure>
+</div>
+<p>Если вокруг подошвы уже есть кайма, вы ещё в «Автовыборе». Вернитесь к типу каймы, поставьте «Без каймы» и нарежьте снова.</p>
+<p>Нарезку сохраняет синяя стрелка рядом с <strong>Распечатать стол</strong>, пункт <strong>Экспорт стола в файл проекта</strong>. Саму кнопку печати, «Отправить» и «все столы» не берите: это сеть. Имя латиницей: <code>pechat-1-orientaciya</code>. Часто файл кончается на <code>.gcode.3mf</code>. Это нарезка, не STL и не проект. Если Windows прячет расширения и видно только имя, так и надо. Кириллицу экран принтера может не показать.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-export-menu.webp" alt="Меню экспорта" loading="lazy">
+<figcaption>Стрелка у «Распечатать стол», затем «Экспорт стола в файл проекта».</figcaption>
+</figure>
+</div>
+<p>Проект <code>baza-pechat-1.3mf</code> остаётся на компьютере. На флешку кладёте нарезку. Дождитесь конца записи. В Windows сначала «извлечь», потом вынимайте флешку.</p>
+<div class="call">
+<p>На машине автора флешка в exFAT не открылась: на экране было «USB format not supported». NTFS не проверяли. Комплектная флешка чаще всего уже FAT32. Правая кнопка по флешке, <strong>Свойства</strong>, строка «Файловая система». Если там FAT32, ничего не делайте. Чужую флешку с фотографиями не форматируйте: сотрётся всё. Если Windows не предлагает FAT32, флешка обычно больше 32 ГБ. Это ограничение Windows, не принтера. Не читается — снимите экран и разберите с преподавателем, в середине урока наугад не форматируйте.</p>
+</div>
+
+<h3>На принтере</h3>
+<p>Подписи часто английские. Идите по месту. Галочку <strong>Bed Leveling</strong> не снимайте весь урок: лист каждый раз снимали и мыли, а четыре печати сравнивают между собой, проверка стола должна быть одинаковой. «Быструю» проверку только под деталью делать не будем.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/02-home-usb-inserted.webp" alt="Флешка вставлена" loading="lazy">
+<figcaption>Флешка — в порт справа от экрана. Дальше плитка Print Files.</figcaption>
+</figure>
+</div>
+<p>Откройте <strong>Print Files</strong>, вкладку <strong>USB</strong>. <strong>Internal</strong> — память самого принтера, там лодочка и чужие примеры. Печатают только с USB, иначе четыре детали не с чем сравнить.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/03-print-files-internal.webp" alt="Вкладка Internal" loading="lazy">
+<figcaption>Сейчас Internal. Рядом USB — туда.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/04-usb-format-unsupported.webp" alt="Флешка не читается" loading="lazy">
+<figcaption>Так выглядела чужая файловая система на машине автора. Это флешка, не сломанный урок.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/05-usb-file-list.webp" alt="Файл печати 1 на USB" loading="lazy">
+<figcaption>Плиток две, имя у обеих начинается одинаково. Берите ту, где написано время, на кадре около 34 минут и 2 грамма. Соседняя без минут — не она. На следующем экране полное имя кончается на .gcode.3mf.</figcaption>
+</figure>
+</div>
+<p>Откройте свой файл. На экране листа галочка <strong>Bed Leveling</strong> стоит. Нажмите <strong>Next</strong>. Проход долгий даже на маленькой детали, так и задумано.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/06-plate-pechat-1.webp" alt="Экран листа, Bed Leveling" loading="lazy">
+<figcaption>Имя файла целиком, 34 минуты, галочка Bed Leveling, справа сверху Next. Восклицательный знак на пустой картинке слева печать не отменяет: превью на этом экране часто пустое.</figcaption>
+</figure>
+</div>
+<p>Дальше сверка пластика. Справа должны быть <strong>PLA</strong> и <strong>EXT</strong>, внешний вход. Совпало — <strong>Print</strong>. Не совпало — назад и вместе посмотрите профиль, не «продолжить и поправить потом».</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/07-match-filament-pla-ext.webp" alt="PLA и EXT" loading="lazy">
+<figcaption>PLA и EXT совпали, можно печатать. Пустой квадрат слева на имя файла не влияет.</figcaption>
+</figure>
+</div>
+<p>Пойдёт нагрев. Может появиться <strong>Clean nozzle</strong>. Принтер сам готовится. Stop из-за этой надписи не жмите.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/07-heating-clean-nozzle.webp" alt="Clean nozzle" loading="lazy">
+<figcaption>Подготовка, не сбой.</figcaption>
+</figure>
+</div>
+<p>Первый слой — как выше. Петелька на передней кромке полки и нитки под ней — не повод жать Stop. Полка так и печатается. Деталь при этом целая. Stop, если полка отвалилась, стойка разваливается или вместо уголка растёт ком ниток. Сфотографируйте и решите вместе с преподавателем. Температуру, скорость и высоту сами не меняйте.</p>
+<p>Когда всплывёт <strong>Print Complete</strong>, нажмите <strong>OK</strong>. <strong>Print Again</strong> не нужен: следующие печати идут другими файлами. Лист остывает сам. Край не хватайте, пока он заметно горячий. Снимайте за края листа, скребок у кромки. Если нужно сильное усилие или нож, позовите взрослого.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/13-print-complete.webp" alt="Печать закончилась" loading="lazy">
+<figcaption>Нужна кнопка OK.</figcaption>
+</figure>
+</div>
+<p>Запишите: целая ли деталь, стоит ли на подошве, что под полкой в печати ничего не было. Отдельно три слова про полку: верх, кромка, низ. Верх ровнее. На кромке петелька или ряд ниток. Низ шершавый. Это и есть эталон.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/p1-side.webp" alt="Эталон сбоку: петелька на кромке полки" loading="lazy">
+<figcaption>Куда смотреть: подошва на столе, под полкой пусто, на передней кромке одна петелька. Стойка ровная. Это печать без каймы и без опоры, эталон. Её печатали, чтобы было с чем сравнивать ширину, край подошвы и низ полки. Петелька здесь на своём месте: первой нитке кромки не на что лечь.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/p1-lip.webp" alt="Кромка полки: нитки только на одном ребре" loading="lazy">
+<figcaption>Деталь лежит на боку. Большая гладкая грань — стенка, с ней всё в порядке. Куда смотреть: куча ниток только на одном ребре. Это передний край полки, та же петелька, если идти вдоль кромки. Кадр показывает, что без опоры портится висящий край, а не вся деталь.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/foot-strings.webp" alt="Нитки с кромки лежат у подошвы, верх полки ровный" loading="lazy">
+<figcaption>Верх полки ровный, стенка ровная. Нитки собрались внизу, у подошвы. Подошва под ними целая: это не испорченный первый слой. Нитки спустились с передней кромки. Так бывает, когда вылет висит без опоры. Деталь для урока годится.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/top-face.webp" alt="Верх полки: ровные линии и хвостик на углу" loading="lazy">
+<figcaption>Это верх полки, та сторона, которая печатается ровно. Косые линии — обычный рисунок верхнего слоя. Хвостик на углу — та же кромка, она торчит вбок. Низа полки в кадре нет, он будет другим. В журнал верх, кромку и низ пишут по отдельности.</figcaption>
+</figure>
+</div>
+<p class="checkpoint">Дальше можно, когда эталон лежит рядом и в журнале есть обе фразы про превью, и отдельно верх, кромка и низ полки.</p>
+
+<h2 id="scale">Проценты, это не печать</h2>
+<p>Один раз надо увидеть, чем процент отличается от миллиметров, и убрать его. Пятой детали не будет.</p>
+<p>Откройте <strong>Подготовку</strong>, выделите модель, <strong>Масштаб</strong>. Проценты 100, размер 22×14×30. Галочка <strong>Равномерное масштабирование</strong> связывает три оси. Пока она стоит, процент меняет модель целиком, а миллиметры едут следом. Процент — во сколько раз. Миллиметры — конкретная длина. Это соседние строки, не одно и то же.</p>
+<p>Поставьте 110 и Enter. Замок не снимайте. Модель вырастет вся. Это показ, не печать 2.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-scale-110.webp" alt="Масштаб 110 процентов" loading="lazy">
+<figcaption>Все три оси стали 110. Дальше верните 100.</figcaption>
+</figure>
+</div>
+<p>Верните 100 и Enter, либо отмена. Поверх <code>baza-pechat-1</code> это не сохраняйте. Запишите: «показала 110%, вернула 100%. В печать 2 процент не входит».</p>
+<p class="checkpoint">Дальше можно, когда в журнале есть и 110, и слова «вернула 100%».</p>
+
+<h2 id="p2">Печать 2. Только ширина</h2>
+<p>Одна цифра в программе станет другой длиной в руках. Рядом с эталоном ширина другая, высота и глубина те же.</p>
+<p>До старта: «меняю только X, 22 на 30 мм; жду деталь шире эталона».</p>
+<p>Лист, дверца и первый слой — как перед первой печатью. Файл этой печати называется <code>pechat-2-razmer</code>. Скрежет — вместе с преподавателем, без нового старта. Не держится — мойка и тот же файл. Второй раз и не уверены — зовите, урок не закрывают.</p>
+<p><strong>Файл → Открыть проект</strong>, свой <code>baza-pechat-1.3mf</code>. Пробные 110% сохранять не надо. На столе снова подошва, 22×14×30, без каймы.</p>
+<p><strong>Масштаб</strong>. Снимите <strong>Равномерное масштабирование</strong>. В первой строке размера, X, сейчас 22. Во второй, Y, стоит 14. Вместо 22 напишите 30 и Enter. Y не трогайте. Модель станет шире, Y=14 и Z=30 останутся. Полка тоже станет шире по ширине. Это едет следом за X, не вторая правка.</p>
+<p>Если 22 оказалось во второй строке, остановитесь и проверьте поворот, как после автоориентации. Замок снимают затем, чтобы X не потянул глубину и высоту. Иначе изменятся три размера, а в журнале будет «меняла одну ось».</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-scale-x30.webp" alt="Ширина 30 мм" loading="lazy">
+<figcaption>Связь осей снята. X=30, Y=14, Z=30. Процент по X сам станет около 136%. Это следствие миллиметров, руками его не крутите.</figcaption>
+</figure>
+</div>
+<p>Запишите: «ось X, было 22, стало 30».</p>
+<p><strong>Сохранить проект как</strong> <code>pechat-2-razmer</code>. Базу не перезаписывайте. Кайма по-прежнему «Без каймы», поддержка выключена. Нарежьте. В превью то же, что в печати 1, только шире. Если модель уехала со стола или повисла, сами её не двигайте. Снимите экран и посмотрите вместе: сдвиг был бы второй правкой. Если преподаватель рядом и подтвердит, в панели <strong>Перемещение</strong> поле Z положения ставят в 0 и нарезают снова.</p>
+<p>Экспорт тем же путём, имя <code>pechat-2-razmer</code>, на флешку. На принтере тот же маршрут: файлы, USB, этот файл, Bed Leveling не снимать, далее, PLA и EXT, печать.</p>
+<p>Когда остынет, линейку приложите к той ширине, которую меняли. Запишите: «в модели 30, на детали …, разница …». Порога «сдалась / не сдалась» нет. Полмиллиметра — это деление линейки. Если разница несколько миллиметров, проверьте по журналу: ту ли ось мерили и вернули ли 100% после показа. Положите рядом с печатью 1. Ширина другая, высота и глубина те же. Петелька на полке будет такой же, как у эталона: ширина на кромку не влияет. На кадре ниже три детали уже лежат рядом. Середина — эта печать. Кайма слева появится на следующем шаге.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/row-three.webp" alt="Три детали: кайма, ширина 30 мм и узкая полка" loading="lazy">
+<figcaption>Слева направо. Слева тонкий лист внизу, в сторону от стенки — кайма печати 3, на кадре её ещё не сняли. Посередине стенка шире: это печать 2, подошва 30 мм вместо 22. Справа узкая деталь без каймы. Нитки на верхней кромке есть у всех трёх. Ширина и кайма эту кромку не чинят. Числа в журнал пишите с линейки: фотография для глаз.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/three.webp" alt="Три детали другим ракурсом: кайма, широкая и узкая" loading="lazy">
+<figcaption>Тот же набор чуть другим углом. Снова видно: у одной детали внизу торчит кайма, у средней стенка шире, нитки на кромке есть у всех. Это не брак урока — так выглядит висящая кромка без опоры.</figcaption>
+</figure>
+</div>
+<p class="checkpoint">Дальше можно, когда деталь целая и в журнале есть «22 на 30», три числа и короткий вывод.</p>
+
+<h2 id="p3">Печать 3. Только кайма</h2>
+<p>Нужно увидеть кайму вокруг низа и сравнить край с печатью 1, где каймы не было. На чистом листе край и так мог держаться. Разницы может не быть. Это тоже результат.</p>
+<p>До старта: «меняю только кайму, только снаружи; жду кольцо вокруг подошвы на первом слое».</p>
+<p>Снова откройте <code>baza-pechat-1.3mf</code>. Поверх базы не сохраняйте то, что осталось от печати 2. Размер снова 22×14×30, масштаб 100%.</p>
+<p>Сначала нарежьте и посмотрите превью ещё без правки. Вокруг подошвы пусто, под полкой пусто. Если кайма уже есть, вернитесь к «Без каймы» и нарежьте снова.</p>
+<p>Теперь <strong>Прочее → Тип каймы → Кайма только снаружи</strong>. Ширину и петли не меняйте. Черновую башню не трогайте. Правка одна: тип. Ширина была бы второй.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-brim-outer.webp" alt="Кайма только снаружи" loading="lazy">
+<figcaption>Тип сменили. Ширина осталась как была, обычно 5 мм.</figcaption>
+</figure>
+</div>
+<p>Сохраните как <code>pechat-3-brim</code> и нарежьте снова. На первом слое тонкое кольцо вокруг подошвы. Под полкой по-прежнему пусто.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-preview-brim.webp" alt="Превью с каймой" loading="lazy">
+<figcaption>На этом кадре ползунок не на первом слое, кольца не видно. В строке типа каймы уже «Кайма только…». Опустите ползунок к слою 1: вокруг подошвы должно появиться тонкое кольцо. Сбоку под полкой по-прежнему пусто, как на левой схеме выше.</figcaption>
+</figure>
+</div>
+<p>Экспорт <code>pechat-3-brim</code>, флешка, тот же путь на принтере. Кольцо печатается первым, его видно уже у машины.</p>
+<p>После остывания отделите кайму пальцами от угла подошвы. Сильное усилие или нож — к взрослому. Не отошла — запишите «не отошла пальцами» и не гните стойку. Две фразы: «край рядом с эталоном: …» и «кайма снялась: …». Петелька на полке к этим фразам не относится: кайма до полки не достаёт.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/p3-brim.webp" alt="Кайма вокруг подошвы, петелька на полке осталась" loading="lazy">
+<figcaption>Куда смотреть: тонкий лист вокруг подошвы. Это кайма, ради неё печать 3. Петелька на полке на месте, как у эталона. Кайма держит край подошвы. До полки она не достаёт. На кадре кайму ещё не сняли. Потом её отделяют пальцами от угла.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/p3-brim-top.webp" alt="Кайма сверху: кольцо вокруг подошвы" loading="lazy">
+<figcaption>Сверху. Прямоугольник посередине — подошва, вокруг него кайма первого слоя, углы скруглены. Так выглядит «кайма только снаружи». Полка в глубине кадра не в фокусе. Эта печать про кольцо у низа и про край подошвы рядом с эталоном, где каймы не было.</figcaption>
+</figure>
+</div>
+<p class="checkpoint">Дальше можно, когда кайма отделена или записано, как именно не отделялась, и размер снова 22×14×30.</p>
+
+<h2 id="p4">Печать 4. Только поддержка</h2>
+<p>Та же полка, что висела в печати 1, теперь печатается с лесенкой. Потом лесенку снимают и сравнивают низ полки с эталоном.</p>
+<p>Лесенка не выравнивает полку по всей площади. Верх и так печатается на предыдущем слое, опора ему не нужна. Низ ложится на лесенку не вплотную: между ними зазор примерно в слой, иначе её не снять. От передней кромки опора ещё чуть отступает, чтобы не привариться к стенке. Петелька на кромке может остаться почти как у эталона. Другим станет низ: вместо бахромы от пустоты останется след опоры, полоски и шершавость. След на подошве, куда лесенка опиралась, тоже обычный.</p>
+<p>Полка почти горизонтальная, около 0°. Порог поддержки 30°. При включённой поддержке и типе «Обычная (авто)» лесенку под полкой в превью ждём. Короткий вылет программа иногда считает мостом и опору не ставит. Если лесенки нет, это не значит, что вы сломали урок. Сначала одна проверка, потом вместе с преподавателем.</p>
+<p>До старта: «меняю только поддержку, обычная авто; жду опору под полкой. После снятия верх как был, на кромке может остаться петелька, низ со следом».</p>
+<p>Откройте базу. Размер 22×14×30, масштаб 100%, «Без каймы», поддержка выключена. Нарежьте и посмотрите: вокруг подошвы пусто, под полкой пусто, низ — подошва. Без этой проверки не видно, что изменила опора, а не остаток третьей печати.</p>
+<p>Вкладка <strong>Поддержка</strong>, поставьте <strong>Включить поддержку</strong>. Порог 30 не трогайте. Кто сдвинул порог, сдвинул вторую вещь.</p>
+<p>Запишите две мысли своими словами, по отдельности.</p>
+<p>Программа смотрит, насколько поверхность близка к горизонтали. Почти потолок в воздухе — около 0°, стена — около 90°. Всё, что положе порога, при автоматическом типе получает подпорку.</p>
+<p>Порог по умолчанию 30°. С такого угла многие пластики ещё печатают без опоры.</p>
+<p>Не склеивайте это в один закон «если меньше 30, печатают без опоры». У полки около 0°, опору как раз ждём.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-support-on.webp" alt="Поддержка включена" loading="lazy">
+<figcaption>Галочка стоит. Тип — обычная автоматическая. «Только от стола» пустая.</figcaption>
+</figure>
+</div>
+<p>Тип выберите <strong>Обычная (авто)</strong>. Древовидный пункт посмотрите и не оставляйте: это другая печать. Стиль и «пруток для поддержки» не трогайте. <strong>Поддержка только от стола</strong> пустая. Под полкой внизу лежит подошва самой детали, а не голый стол. Галочка запрещает опоре начинаться на поверхности модели, поэтому здесь она снята.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-support-type-list.webp" alt="Список типов поддержки" loading="lazy">
+<figcaption>На кадре галочка стоит на «Древовидная (авто)». Это как раз не оставляйте. Нужная строка на одну выше: «Обычная (авто)».</figcaption>
+</figure>
+</div>
+<p>Сохраните как <code>pechat-4-support</code> и нарежьте. Под полкой лесенка, вокруг подошвы пусто. Под стойкой опоры нет: стойка и так стоит на подошве.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-preview-support.webp" alt="Превью с лесенкой" loading="lazy">
+<figcaption>Кадр снят слишком близко, всю лесенку по нему не собрать. Смотрите схему сбоку для печати 4 и правый блок: модель и поддержка посчитаны отдельными строками. Если строки поддержки нет, лесенки не будет.</figcaption>
+</figure>
+</div>
+<p>Если лесенки нет, другие галочки не щёлкайте. На экране должно быть: «Обычная (авто)», угол 30, «Поддержка только от стола» не отмечена. Если эта галочка случайно стоит, снимите её и нарежьте снова. Это убрать лишнее. Если всё совпадает, а лесенки нет, снимок превью и к преподавателю, вместе.</p>
+<p>Экспорт и печать тем же путём, файл <code>pechat-4-support</code>.</p>
+<p>Снимайте после полного остывания, не «тёплое на ощупь». Одной рукой держите подошву, другой отделяйте лесенку пальцами. Полку рычагом против стойки не тяните. Лицо чуть отведите, кусочки отлетают. Сильное усилие — взрослый.</p>
+<p>Запишите: отделилась ли опора, остались ли следы на низе полки и на подошве, осталась ли петелька на кромке, чем низ отличается от печати 1. Верх в это сравнение не входит: он и был ровным.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/p4-gap.webp" alt="В щели под полкой два ребра лесенки" loading="lazy">
+<figcaption>Смотрите в щель. Два ребра внутри — лесенка. В печати 1 здесь было пусто. Нитки у нижнего края — где опора встречается с подошвой. Стенка сбоку — сама деталь, она целая. Печать 4 для того, чтобы лесенка появилась и после остывания снялась. Пока она стоит, низ полки не разглядеть.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/p4-lines.webp" alt="Лесенка спереди: полоски между полкой и подошвой" loading="lazy">
+<figcaption>Та же лесенка с другого бока. Толстые полоски — опора. Сплошные пластины сверху и снизу — полка и подошва. Хвостики на концах обычны: опора чуть не доходит до кромки, иначе приварится к стенке. После снятия низ останется шершавым, со следом, и петелька на переднем крае может остаться. Верх не изменится. Рядом с эталоном сравнивают низ.</figcaption>
+</figure>
+</div>
+<p>В справке QIDI опоры советуют снимать в течение пары часов: речь про влажные, размякшие опоры. Для PLA срок не критичен. Горячую деталь ради этого окна не снимайте. Прошло больше — запишите время. На результат урока это не влияет.</p>
+<p class="checkpoint">Дальше можно, когда опора снята или записано, как она себя вела, и в журнале есть сравнение с печатью 1.</p>
+
+<h2 id="end">Пять строк</h2>
+<p>В конце журнала пять строк отдельно. В каждой: что меняли, зачем, что вышло. Перед этим положите четыре детали кромкой к себе, как на кадре.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/results/all-four.webp" alt="Четыре детали: нитки на кромке есть у каждой" loading="lazy">
+<figcaption>Все четыре печати. Вторая слева шире по самой стенке: печать 2, 30 мм. У крайней слева стенка узкая, а внизу в сторону торчит тонкий лист каймы, это печать 3, на кадре её ещё не сняли. Из-за листа деталь кажется шире, чем она есть. Две узкие без листа — эталон и печать 4. Спереди они похожи: разница у них под полкой, не в ширине. Нитки на кромке есть у каждой, в том числе у той, что печаталась с опорой. Урок про одну правку за раз. Гладкой полки со всех сторон он не обещает.</figcaption>
+</figure>
+</div>
+<ol>
+<li>Положение. Печать 1. Подошву выбрали руками, что сделало авто и почему вернули. Что было в превью. Деталь целая. Верх полки, кромка и низ — по отдельности.</li>
+<li>Проценты. Какое число показали и что вернули 100%. Без печати.</li>
+<li>Ширина. Печать 2. Ось X, 22 и 30, три числа с линейки и вывод. Петелька на полке та же, что у эталона.</li>
+<li>Кайма. Печать 3. Край подошвы рядом с эталоном и как снялась кайма. Кромка полки в эту строку не входит.</li>
+<li>Поддержка. Печать 4. Где была лесенка, отделилась ли, какие следы на низе и на подошве, осталась ли петелька на кромке, чем низ отличается от эталона. Время, если два часа прошли.</li>
+</ol>
+<p>Уровень закрыт, когда четыре целые детали стоят перед вами и вы можете сказать, чем каждая была: эталон, ширина, кайма, опора. Скачанный STL не перезаписан, сопло руками не трогали, на листе нет новой царапины. Принтер выключите, как в первом уроке.</p>
+<p>Короткая страница того же урока: <a href="level-02-preview.html">level-02-preview.html</a>.</p>
+
+<h2 id="check">Если хотите проверить себя</h2>
+<p>Это не вход и не оценка. После сводки, своими словами. Застряли — откройте шаг выше и перескажите.</p>
+<ol class="qlist">
+<li>Какой гранью стоит модель и что сломается в печати 4, если положить иначе?</li>
+<li>Когда появляется превью и зачем фразу про него пишут до печати?</li>
+<li>Чем процент отличается от миллиметра? Что делают с процентом и что меняют в печати 2?</li>
+<li>Почему ширина, а не глубина и не высота?</li>
+<li>Когда замок оставляют и когда снимают?</li>
+<li>Где тип каймы, какой у базы, какой у печати 3, почему не трогают ширину?</li>
+<li>Откуда печатают, USB или Internal, и что делать, если флешка пишет про format?</li>
+<li>Чем скрежет отличается от «нить не держится»? Когда зовут преподавателя, а урок при этом не закрывают?</li>
+<li>Где Bed Leveling и зачем он одинаковый четыре раза?</li>
+<li>Что пишут до старта и можно ли это потом переписать?</li>
+<li>Почему верх полки, передняя кромка и низ выглядят по-разному? Что из этого меняет печать 4?</li>
+</ol>
+
+<h2 id="unsynced">Что автор ещё проверяет</h2>
+<p>Это не ваши ошибки. Если слово на экране чуть не то, сборки расходятся.</p>
+<ul class="tight">
+<li>На живой печати полка вышла целой: верх ровный, на передней кромке петелька или ряд ниток, низ шершавый. С опорой кромка тоже не стала гладкой, под полкой была лесенка. Если у вас полка отвалилась или вместо детали ком, покажите преподавателю, настройки не подкручивайте.</li>
+<li>Свои фото на каждом шаге не обязательны. Снимите экран, если он не похож на текст или преподаватель попросил показать результат. На странице уже есть кадры программы и принтера. На части кадров Studio в углу ещё чужой принтер. Ориентир — кнопка и ваш Q2 в карточке.</li>
+<li>Окно «сохранить как» в Windows отдельно не снимали.</li>
+<li>FAT32 и ошибка exFAT проверены на машине автора. NTFS не проверяли.</li>
+<li>Экспорт на сборке 2.07 называется «Экспорт стола в файл проекта» и часто даёт <code>.gcode.3mf</code>. В справке иногда пишут просто «файл G-code».</li>
+<li>Короткий вылет программа иногда считает мостом и лесенку не ставит. На прогоне, с которого сняты фото, лесенка была. Если в вашем превью её нет, снимок и вместе с преподавателем. Другие галочки не щёлкать.</li>
+</ul>
+<p>В урок не входят температура, скорость, заполнение, высота слоя как настройка, сдвиг сопла, ручные поддержки, второй пластик, Box как отдельная тема и печать по сети вместо флешки.</p>
+
+<details class="leader">
+<summary>Для преподавателя, не для выдачи</summary>
+<ol>
+<li>Подошва 22×14 вниз, полка висит. Иначе печати 4 нечего подпирать.</li>
+<li>Превью после «Нарезать стол». Фраза до печати, чтобы не подогнать ожидание задним числом.</li>
+<li>Процент — во сколько раз. Миллиметры — длина. 110 показывают и возвращают. Печать 2 меняет X, 22 на 30.</li>
+<li>Y растит вылет полки. Z меняет ещё и толщины.</li>
+<li>Замок — «Равномерное масштабирование». В показе процентов включён. В печати 2 снят.</li>
+<li>Прочее → Адгезия к столу → Тип каймы. Шесть пунктов. База «Без каймы», печать 3 «только снаружи».</li>
+<li>Только USB. Ошибка формата — флешка, не форматировать чужие файлы. exFAT видели на машине автора.</li>
+<li>Скрежет: Stop, без повтора, вместе. Не держится: мойка и тот же файл. Второй раз и сомнение: вместе, урок не закрывают. Дым и горелый запах: Stop, отойти, взрослый.</li>
+<li>Installed Plate, галочку не снимают: лист мыли, четыре печати сравнивают.</li>
+<li>До старта «меняю / жду», после «вышло». Строки до старта не переписывают. Пять строк сводки в конце.</li>
+<li>Петелька на кромке и шершавый низ — норма эталона. У печати 4 кромка часто остаётся, низ меняется на след опоры. Температурой это не «дожимают». В журнале сравнивают низ полки с эталоном.</li>
+</ol>
+</details>
+</main>
+<footer class="page">
+<p>Медиа: <code>school-draft/media/lesson-02-odin-parametr/</code>. Модель: <code>school-draft/models/level-02/</code>.</p>
+<p>Живой учебник: <a href="https://sillyhatsonly.github.io/q2/">sillyhatsonly.github.io/q2</a>. Эта страница: <a href="https://sillyhatsonly.github.io/q2/school-draft/level-02-podrobno.html">school-draft/level-02-podrobno.html</a>.</p>
+</footer>
+</div>
+<div id="bar"></div>
+<button type="button" id="toTop" aria-label="В начало страницы" title="В начало">↑</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Просмотр изображения" hidden>
+ <div class="lb-top">
+ <span id="lb-cap"></span>
+ <button type="button" id="lb-close">Закрыть · Esc</button>
+ </div>
+ <div class="lb-stage"><img id="lb-img" class="fit" alt=""></div>
+ <div class="lb-nav">
+ <button type="button" id="lb-prev">← Предыдущая</button>
+ <button type="button" id="lb-next">Следующая →</button>
+ <button type="button" id="lb-fit" class="on">Вписать в экран</button>
+ <button type="button" id="lb-native">Размер 1:1 (пиксели)</button>
+ <button type="button" id="lb-open">Открыть файл отдельно</button>
+ </div>
+</div>
+<script>
+(() => {
+ const btn = document.getElementById("toTop");
+ if (!btn) return;
+ const threshold = () => Math.max(420, Math.round(window.innerHeight * 0.7));
+ function sync() { btn.classList.toggle("show", window.scrollY > threshold()); }
+ btn.addEventListener("click", () => {
+ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+ });
+ addEventListener("scroll", sync, { passive: true });
+ addEventListener("resize", sync, { passive: true });
+ sync();
+})();
+</script>
+<script>
+(() => {
+ const nav = document.querySelector("nav");
+ const tog = document.getElementById("tog");
+ if (tog) {
+ function setNavOpen(open) {
+ nav.classList.toggle("open", open);
+ tog.setAttribute("aria-expanded", open ? "true" : "false");
+ }
+ tog.onclick = () => setNavOpen(!nav.classList.contains("open"));
+ nav.addEventListener("click", e => { if (e.target.closest("a")) setNavOpen(false); });
+ }
+ const links = [...nav.querySelectorAll("#toc a")];
+ const heads = links.map(a => document.getElementById(a.hash.slice(1)));
+ const bar = document.getElementById("bar");
+ function onScroll() {
+ const h = document.documentElement;
+ if (bar) bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%";
+ let cur = 0;
+ heads.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 120) cur = i; });
+ links.forEach((a, i) => {
+ const on = i === cur;
+ a.classList.toggle("on", on);
+ if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+ });
+ }
+ addEventListener("scroll", onScroll, { passive: true });
+ onScroll();
+})();
+</script>
+<script>
+(() => {
+ const imgs = [...document.querySelectorAll("main figure.doc img")];
+ if (!imgs.length) return;
+ const lb = document.getElementById("lb");
+ const lbImg = document.getElementById("lb-img");
+ const lbCap = document.getElementById("lb-cap");
+ const btnClose = document.getElementById("lb-close");
+ const btnPrev = document.getElementById("lb-prev");
+ const btnNext = document.getElementById("lb-next");
+ const btnFit = document.getElementById("lb-fit");
+ const btnNative = document.getElementById("lb-native");
+ const btnOpen = document.getElementById("lb-open");
+ let i = 0; let mode = "fit"; let lastTrigger = null;
+ function setMode(m) {
+ mode = m;
+ lbImg.classList.toggle("fit", m === "fit");
+ lbImg.classList.toggle("native", m === "native");
+ btnFit.classList.toggle("on", m === "fit");
+ btnNative.classList.toggle("on", m === "native");
+ }
+ function focusables() { return [...lb.querySelectorAll("button")].filter(el => !el.disabled); }
+ imgs.forEach((img, idx) => {
+ img.setAttribute("tabindex", "0");
+ img.setAttribute("role", "button");
+ img.title = "Нажмите, чтобы увеличить";
+ const open = () => show(idx, img);
+ img.addEventListener("click", open);
+ img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+ });
+ function captionFor(img) {
+ const fig = img.closest("figure");
+ const cap = fig && fig.querySelector("figcaption");
+ if (!cap) return img.alt || "";
+ return (cap.innerText || "").trim();
+ }
+ function show(idx, trigger) {
+ if (trigger) lastTrigger = trigger;
+ i = (idx + imgs.length) % imgs.length;
+ const img = imgs[i];
+ if (!trigger) lastTrigger = lastTrigger || img;
+ lbImg.src = img.currentSrc || img.src;
+ lbImg.alt = img.alt || "";
+ lbCap.textContent = (i + 1) + " / " + imgs.length + " — " + captionFor(img);
+ setMode(mode);
+ lb.removeAttribute("hidden");
+ lb.classList.add("open");
+ document.body.style.overflow = "hidden";
+ btnClose.focus();
+ }
+ function hide() {
+ lb.classList.remove("open");
+ lb.setAttribute("hidden", "");
+ lbImg.removeAttribute("src");
+ document.body.style.overflow = "";
+ if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+ }
+ btnClose.addEventListener("click", hide);
+ btnPrev.addEventListener("click", () => show(i - 1));
+ btnNext.addEventListener("click", () => show(i + 1));
+ btnFit.addEventListener("click", () => setMode("fit"));
+ btnNative.addEventListener("click", () => setMode("native"));
+ btnOpen.addEventListener("click", () => { if (lbImg.src) window.open(lbImg.src, "_blank"); });
+ lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-stage")) hide(); });
+ addEventListener("keydown", e => {
+ if (!lb.classList.contains("open")) return;
+ if (e.key === "Escape") { e.preventDefault(); hide(); return; }
+ if (e.key === "ArrowLeft") show(i - 1);
+ if (e.key === "ArrowRight") show(i + 1);
+ if (e.key === "1") setMode("native");
+ if (e.key === "0") setMode("fit");
+ if (e.key === "Tab") {
+ const list = focusables();
+ if (!list.length) return;
+ const first = list[0], last = list[list.length - 1];
+ if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+ else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+ }
+ });
+})();
+</script>
+</body>
+</html>
+

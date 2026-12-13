@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+ try { document.documentElement.classList.add("js"); } catch (e) {}
+})();
+</script>
+<title>Уровень 3 подробно · школа QIDI Q2</title>
+<meta name="robots" content="noindex">
+<style>
+
+:root {
+ --bg: #f3efe6; --paper: #faf7f2; --nav: #efeae1; --ink: #1c1915; --muted: #5c564c;
+ --line: #d9d0c2; --accent: #0e5f5c; --accent-soft: #e5f1f0; --warn: #7a4e08; --warn-soft: #f8efd8;
+ --stop: #7f2430; --stop-soft: #f8e6e8; --ok: #1d5c32; --ok-soft: #e5f2ea; --img-bg: #fff;
+ color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+ margin: 0; background: var(--bg); color: var(--ink);
+ font: 17px/1.55 Georgia, "Liberation Serif", "Noto Serif", "Times New Roman", serif;
+ font-synthesis: none; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+.layout {
+ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px) minmax(0, 1fr);
+ column-gap: 0; min-height: 100vh; width: 100%; max-width: 100%; margin: 0; padding: 0 16px;
+}
+nav {
+ grid-column: 1; justify-self: end; width: 100%; max-width: 240px; box-sizing: border-box;
+ position: sticky; top: 0; height: 100vh; overflow: auto; padding: 22px 20px 40px 0;
+ border-right: 1px solid var(--line); background: var(--bg);
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; line-height: 1.35;
+}
+nav strong { display: block; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+nav a { display: block; color: var(--ink); text-decoration: none; padding: 5px 0; }
+nav a.sub { padding-left: 12px; font-size: 12.5px; color: var(--muted); }
+nav a:hover, nav a.on { color: var(--accent); }
+nav a.on { font-weight: 650; }
+nav .g { margin: 14px 0 2px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+main { grid-column: 2; max-width: none; width: 100%; min-width: 0; padding: 36px 8px 80px 28px; overflow-x: clip; }
+h1, h2, h3 { font-weight: 700; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: 26px; line-height: 1.2; margin: 48px 0 12px; padding-top: 12px; }
+h3 { font-size: 19px; margin: 26px 0 8px; }
+p, li { font-size: 17px; }
+.lede { font-size: 19px; color: var(--muted); }
+.meta { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); }
+.banner {
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px;
+ background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line);
+ padding: 10px 12px; margin: 0 0 18px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+.b { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); }
+.b.off { background: var(--accent-soft); color: var(--accent); border-color: #b7d6d4; }
+.b.ok { background: var(--ok-soft); color: var(--ok); border-color: #b7d8c4; }
+.b.chat { background: var(--warn-soft); color: var(--warn); border-color: #ead7a4; }
+.legend {
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted);
+ margin: 0 0 18px; max-width: 42rem;
+}
+.call { border: 1px solid #ead7a4; background: var(--warn-soft); padding: 12px 14px; margin: 14px 0; }
+.call.warn { background: var(--warn-soft); border-color: #ead7a4; }
+.call > :first-child { margin-top: 0; }
+.call > :last-child { margin-bottom: 0; }
+.banner { background: var(--warn-soft); color: var(--ink); border-color: #ead7a4; font-size: 15px; }
+.checkpoint { margin: 14px 0 22px; padding: 8px 12px; border-left: 3px solid var(--ok); background: var(--ok-soft); }
+figure { margin: 16px 0 20px; }
+figcaption, .cap { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
+img { max-width: 100%; height: auto; }
+main p { margin: 0 0 0.85rem; }
+ol.steps { margin: 10px 0 14px; padding-left: 1.6rem; }
+ol.steps > li { margin: 10px 0; padding-left: 0.35rem; }
+main ul { list-style: none; padding-left: 0; margin: 10px 0 14px; }
+main ul > li { position: relative; padding-left: 1.55em; margin: 8px 0; }
+main ul > li::before { content: "○"; position: absolute; left: 0.1em; top: 0; color: var(--accent); }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; }
+.facts, .grid2 {
+ display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;
+ margin: 14px 0 18px; font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.facts div, .grid2 div { border: 1px solid var(--line); background: var(--paper); padding: 10px 12px; }
+.facts b, .grid2 b { display: block; font-size: 12px; color: var(--muted); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
+.facts span, .grid2 span { display: block; font-size: 15px; line-height: 1.35; }
+figure.doc { margin: 16px 0 22px; position: relative; max-width: 100%; overflow: visible; }
+figure.doc img, .imgrow img {
+ display: block; width: 100%; max-width: 100%; height: auto;
+ border: 1px solid var(--line); background: var(--img-bg);
+ cursor: zoom-in; object-fit: contain; object-position: center;
+}
+.imgrow, .imgrow.screens {
+ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+ margin: 14px 0 18px; align-items: stretch; max-width: none;
+}
+.imgrow.one { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+.imgrow figure { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+.imgrow:not(.one) figure > img {
+ width: 100%; height: 220px; max-height: none; flex-shrink: 0;
+ object-fit: contain; object-position: center; background: var(--img-bg);
+}
+.imgrow .cap, .imgrow figcaption { font-variant-numeric: tabular-nums; margin-top: 8px; }
+#bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 9; }
+#tog { display: none; font: inherit; width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid var(--line); background: var(--paper); }
+#toTop {
+ position: fixed; right: 14px; bottom: 18px; z-index: 20; width: 48px; height: 48px; border-radius: 50%;
+ border: 1px solid var(--line); background: var(--accent-soft); color: var(--accent);
+ font: 650 22px/1 "Segoe UI", Helvetica, Arial, sans-serif; cursor: pointer;
+ opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease;
+}
+#toTop.show { opacity: 1; pointer-events: auto; transform: none; }
+#lb {
+ display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(20, 18, 14, 0.88);
+ align-items: center; justify-content: center; padding: 24px 16px 40px; box-sizing: border-box;
+}
+#lb.open { display: flex; flex-direction: column; }
+#lb[hidden] { display: none !important; }
+#lb .lb-top {
+ display: flex; justify-content: space-between; align-items: center; gap: 12px;
+ width: min(1100px, 100%); margin: 0 auto 10px;
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #f3efe6; font-size: 14px;
+}
+#lb .lb-top button, #lb .lb-nav button {
+ font: inherit; cursor: pointer; border: 1px solid #9a9080; background: #2a2620; color: #f3efe6; padding: 6px 12px;
+}
+#lb .lb-stage { display: flex; flex: 1; min-height: 0; width: min(96vw, 1400px); margin: 0 auto; overflow: auto; }
+#lb img {
+ display: block; margin: auto; width: auto; height: auto; max-width: none; max-height: none;
+ background: #fff; border: 1px solid #7a7265; cursor: default; object-fit: contain; object-position: center;
+}
+#lb img.fit { max-width: min(94vw, 1400px); max-height: min(78vh, 100%); }
+#lb img.native { max-width: none; max-height: none; }
+#lb .lb-nav { display: flex; flex-wrap: wrap; gap: 8px; width: min(1100px, 100%); margin: 10px auto 0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+#lb .lb-nav button.on { background: #4a4034; border-color: #c9b89a; }
+footer.page {
+ grid-column: 2; max-width: none; width: 100%; padding: 0 8px 48px 28px;
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted);
+ border-top: 1px solid var(--line); margin-top: 24px;
+}
+@media (max-width: 1240px) and (min-width: 901px) {
+ .layout { grid-template-columns: 240px minmax(0, 1fr); }
+ nav { justify-self: stretch; max-width: none; }
+ main, footer.page { grid-column: 2; }
+}
+@media (max-width: 900px) {
+ .layout { grid-template-columns: minmax(0, 1fr); padding: 0; }
+ nav {
+ grid-column: 1; justify-self: stretch; width: auto; max-width: none; position: relative; height: auto;
+ border-right: 0; border-bottom: 1px solid var(--line); background: var(--nav); padding: 16px;
+ }
+ main, footer.page { grid-column: 1; padding: 24px 16px 64px; }
+ #tog { display: block; }
+ html.js nav:not(.open) #toc a, html.js nav:not(.open) #toc .g { display: none; }
+ .imgrow, .imgrow.screens, .imgrow.one { grid-template-columns: minmax(0, 1fr); }
+ .imgrow:not(.one) figure > img { height: auto; max-height: min(70vw, 420px); }
+ h1 { font-size: 28px; } h2 { font-size: 22px; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+.call.stop { border-color: #e3b8be; background: var(--stop-soft); }
+.photo { margin: 14px 0; padding: 12px 14px; border: 1px dashed #c4a35a; background: #fffdf5; font-size: 15px; color: var(--muted); font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.photo b { color: var(--warn); }
+.term { margin: 12px 0 16px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--paper); font-size: 15px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.words { font-size: 16px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.words b { color: var(--accent); }
+.words p { margin: 0 0 12px; }
+ol.qlist { font-size: 16px; padding-left: 1.3rem; }
+ol.qlist li { margin: 0 0 8px; }
+ul.tight li { margin: 0 0 6px; }
+details.leader { margin: 28px 0 0; border: 1px solid var(--line); background: var(--paper); padding: 10px 14px; font-size: 14px; color: var(--muted); font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+details.leader summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+details.leader li { margin: 0 0 8px; }
+kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; border: 1px solid var(--line); background: var(--paper); padding: 0 5px; border-radius: 3px; }
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Оглавление">
+<button type="button" id="tog" aria-expanded="false">Содержание</button>
+<div id="toc">
+<strong>Уровень 3</strong>
+<a href="#words">Пять слов в начале, остальные по ходу</a>
+<a href="#map">Карта печатей</a>
+<a href="#sites">Два сайта, не серфинг</a>
+<a href="#dl1">Скачиваем клипсу с Printables</a>
+<a href="#studio">Открываем в Studio</a>
+<a href="#p1">Печать 1. Одна клипса, PLA</a>
+<a href="#p2">Печать 2. Четыре клипсы и весы</a>
+<a href="#petg">Готовим PETG</a>
+<a href="#p3">Печать 3. Та же клипса, PETG</a>
+<a href="#store">Пакет, силикагель</a>
+<a href="#cards">Карточки мелочей — минимум две</a>
+<a href="#free">Своя мелочь</a>
+<a href="#end">Сводка в журнале</a>
+<a href="#check">Если хотите проверить себя</a>
+</div>
+</nav>
+<main>
+<p class="meta">Школа QIDI Q2 · уровень 3 · подробный маршрут · черновик после консилиума · не для выдачи до прогона</p>
+<h1>Чужой файл, положение и второй пластик</h1>
+<p class="lede">На прошлом уровне вы печатали модель, которую школа подготовила заранее. Сегодня файл чужой: сами зайдёте на сайт, прочитаете лицензию, скачаете STL и положите деталь так, чтобы опоры не понадобились.</p>
+
+<p>Сначала напечатаете клипсу из привычного PLA. Потом ту же модель — из PETG: положение то же, меняются катушка и профиль. Не потому что «сложнее круто», а чтобы увидеть другой пластик глазами и руками. В конце — пакет с силикагелем, весы и одна мелочь, которую выберете сами.</p>
+
+<p>Это не один вечер. Можно разнести на три захода: скачивание и PLA, потом PETG и хранение, потом карточки мелочей и свой выбор. Fusion сегодня не открываем. Он следующий уровень.</p>
+
+<p>Текст снова идёт рядом с экраном. Жирным — то, что надо найти глазами. Кнопки Studio — как на уровне 2, сборка 2.07. На сайтах часто английский: <strong>Download</strong> — скачать, <strong>License</strong> — лицензия, <strong>Files</strong> — файлы, <strong>STL</strong> — форма. У вас слово на кнопке может чуть отличаться — запишите «у меня это называется …» и ищите по месту.</p>
+
+<div class="banner">
+<p>Преподаватель — кто ведёт курс или дал принтер и эту страницу.</p>
+<p>Застряли — покажите экран, разберите вместе. Урок из-за этого не закрывают.</p>
+<p>Дым, горелый запах или огонь — нажмите Stop, к соплу не лезьте, отойдите и сразу скажите преподавателю.</p>
+</div>
+
+<div class="call">
+<p><b>Статус.</b> Studio и катушка PETG (озёрно-синяя) на странице есть. Ученику ещё не отдаём: нужны прогон печатей 1 и 3, фраза про дверцу и кадры с принтера / готовых деталей. Сводка: <code>lessons/03-html-consilium-reply.md</code>.</p>
+</div>
+
+<h2 id="words">Пять слов в начале, остальные по ходу</h2>
+<p>Заучивать список не нужно. Забыли слово — вернитесь сюда или к врезке у того шага.</p>
+<div class="words">
+<p><b>Лицензия</b> — что автор разрешил делать с <em>этой</em> моделью. Смотрите блок License на странице модели, не «на сайте вообще». Три вопроса в журнал: можно ли печатать дома не на продажу; нужно ли писать имя автора; можно ли переслать другу именно STL-файл. Блока License нет или ответ неясен — файл не качаем, зовите преподавателя.</p>
+<p><b>STL</b> — только форма. Его качаете с сайта. Принтеру отдаёте нарезку, как на уровне 2. Чужой <b>3MF</b> сегодня не берём: в контейнере могут лежать чужие настройки проекта.</p>
+<p><b>Положение без опор</b> — деталь лежит на широкой грани, в превью под ней пусто, поддержка выключена. На уровне 2 полку нарочно вешали. Здесь наоборот: грань выбирают так, чтобы лесенка не понадобилась.</p>
+<p><b>PETG</b> — второй пластик. В Studio берёте профиль PETG под вашу катушку (смотрите этикетку). Температуры руками не открываете — их подставит пресет. Чинить в этом уровне нечем: что заметили — записали и сказали преподавателю. Сушка нагревом — не тема этого уровня.</p>
+<p><b>Силикагель</b> — осушитель в пакетике или банке. Кладёте в пакет к катушке, не россыпью в моток. Насос откачивает воздух, но мокрую катушку не сушит.</p>
+</div>
+<p>Три роли файлов, как на уровне 2. <strong>STL</strong> — форма с сайта. <strong>Проект</strong> — ваш <code>.3mf</code> в Studio. <strong>Нарезка</strong> — то, что едет на флешку. На принтере вкладка <strong>USB</strong>, не Internal.</p>
+<p class="term"><b>Public Domain</b> и <b>CC0</b> связаны, но это не всегда одна и та же надпись — смотрите отметку на странице. <b>CC-BY</b> — печатать можно, имя автора и источник надо указывать; на этом уровне имя, название модели, ссылка и лицензия идут в журнал (и едут с файлом, если STL кому-то отдаёте).</p>
+
+<h2 id="map">Карта печатей</h2>
+<p>Ядро обязательное. Карточки мелочей — выбор, не конвейер.</p>
+<ol class="qlist">
+<li><b>Обязательно.</b> Одна клипса прутка, PLA — чужой файл и положение без опор.</li>
+<li><b>Обязательно.</b> Та же клипса ×4 на столе, PLA — копии и весы.</li>
+<li><b>Обязательно.</b> Та же клипса, PETG — материал и профиль.</li>
+<li><b>Хранение.</b> Катушка в пакет с силикагелем (печать не нужна, но пакет обязателен).</li>
+<li><b>Карточки.</b> Минимум <strong>две</strong> из четырёх ниже — хотя бы одна про хранение (А или В).</li>
+<li><b>Обязательно.</b> Одна своя мелочь — сами нашли или из запасного списка преподавателя.</li>
+</ol>
+<p><b>Карточки на выбор (минимум две):</b></p>
+<ul class="tight">
+<li><b>А.</b> Клипса без острых кромок под вакуум-пакет, PLA.</li>
+<li><b>Б.</b> Зажим вакуумного пакета, PLA — CC-BY, в журнале автор <strong>InnesPort</strong>.</li>
+<li><b>В.</b> Держатель силикагеля из двух частей, PLA.</li>
+<li><b>Г.</b> Клипса на PTFE-трубку 4 мм, PETG — удобно сразу после печати 3, пока PETG ещё в принтере.</li>
+</ul>
+<p>Ссылки — в шагах ниже. Файлы в репозиторий школы не кладём: вы качаете сами.</p>
+<p class="checkpoint">Можно дальше, если поняли: ядро 1–3 + пакет + две карточки + своя.</p>
+
+<h2 id="sites">Два сайта, не серфинг</h2>
+<p>Сегодня работаем только с <a href="https://www.printables.com/">Printables</a> и <a href="https://www.thingiverse.com/">Thingiverse</a>. Сначала две учебные страницы, потом — по списку урока. Свободный поиск — только в своей мелочи в конце.</p>
+<div class="call">
+<p><b>Аккаунт.</b> На некоторых сайтах модель скачивается и без учётки — если Download открылся, регистрироваться не обязательно. Где просят вход: бесплатный аккаунт (email и пароль) создайте <strong>вместе с преподавателем до урока</strong>. Чужой аккаунт не берите. EasyPrint не нажимайте.</p>
+</div>
+
+<h3>Printables: клипса и лицензия</h3>
+<p>Откройте страницу:</p>
+<p><a href="https://www.printables.com/model/1334888-universal-filament-clip-no-support-needed"><code>printables.com/model/1334888-universal-filament-clip-no-support-needed</code></a></p>
+<p>Это Universal Filament Clip. Автор на странице пишет, что опоры не нужны и клипса подходит под большинство катушек 1,75 мм — посадку на <em>вашу</em> катушку всё равно проверите после печати.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/web/printables-m1-top.webp" alt="Страница клипсы на Printables, кнопка Download" loading="lazy">
+<figcaption>Сначала найдите три вещи: название модели, имя автора справа от него и оранжевую кнопку Download. Фото слева — клипса на катушке. Реклама принтера под кнопкой к уроку не относится.</figcaption>
+</figure>
+</div>
+<p>Пролистайте вниз до блока <strong>License</strong>.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/web/printables-m1-license.webp" alt="Блок License Public Domain на Printables" loading="lazy">
+<figcaption>Нужна строка лицензии на <em>этой</em> странице в ваш день. Sharing without ATTRIBUTION — автора указывать по лицензии не обязаны, но в журнал имя всё равно запишите: так привычка сохранится для CC-BY.</figcaption>
+</figure>
+</div>
+<p>В журнал три ответа своими словами. Смотрите именно эту страницу сегодня: сайты иногда меняют отметку.</p>
+
+<h3>Thingiverse: другая вёрстка, тот же смысл</h3>
+<p>Откройте:</p>
+<p><a href="https://www.thingiverse.com/thing:2204571"><code>thingiverse.com/thing:2204571</code></a></p>
+<p>Filament Clip V2, автор CyberCyclist. Сейчас страницу только смотрим: другой макет, те же задачи — Download и License. В запасной список для печати этот файл <strong>не берём</strong>: автор и комментарии часто советуют менять масштаб, а масштаб сегодня не крутим без преподавателя.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/web/thingiverse-clip-v2-top.webp" alt="Thingiverse: Filament Clip V2 и Download all files" loading="lazy">
+<figcaption>Синяя Download all files справа. Автор и дата под заголовком. Макет другой, задача та же.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/web/thingiverse-clip-v2-license.webp" alt="Лицензия CC0 на Thingiverse" loading="lazy">
+<figcaption>Пролистайте описание. Ищите слово License. Три ответа в журнал — как на Printables. Блока нет — не качаем.</figcaption>
+</figure>
+</div>
+<p>Вкладку <strong>Files</strong> / <strong>Thing Files</strong> на Thingiverse сегодня только гляньте для сравнения с Printables. В печать этот файл не берём. На диск с Thingiverse ничего не качаем.</p>
+<p class="checkpoint">Можно дальше, если в журнале две страницы и по три ответа на каждой.</p>
+
+<h2 id="dl1">Скачиваем клипсу с Printables</h2>
+<p>Вернитесь на страницу 1334888. Откройте вкладку <strong>Files</strong>.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/web/printables-m1-files.webp" alt="Вкладка Files, файл STL" loading="lazy">
+<figcaption>Нужен файл со словом STL. Не EasyPrint и не чужой G-code. Download у строки файла или общая Download сверху — оба пути нормальны, если на диск попал именно STL (не zip без STL внутри, не 3mf «со всем»).</figcaption>
+</figure>
+</div>
+<p>После Download в папке ищите имя с расширением <code>.stl</code> (не <code>.3mf</code>, не <code>.gcode</code>). Если скачался zip — раскройте и возьмите STL изнутри.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/clip/thunar-stl-web.webp" alt="Папка с файлом clip-for-filament44.stl" loading="lazy">
+<figcaption>Ориентир: на диске лежит STL. У автора файл называется <code>clip-for-filament44.stl</code>. У вас имя может быть с Printables — главное расширение <code>.stl</code>.</figcaption>
+</figure>
+</div>
+<p>Сохраните в папку, которую потом найдёте. Имя можно оставить или переименовать латиницей: <code>clip-filament.stl</code>.</p>
+<p>Запишите: откуда скачали, имя файла на диске, какая лицензия на странице сегодня, автор как на странице (ник рядом с названием).</p>
+<p class="checkpoint">Можно дальше, если STL лежит на диске и строка в журнале есть.</p>
+
+<h2 id="studio">Открываем в Studio</h2>
+<p>Запустите QIDI Studio, как на уровне 2. Новый проект или пустой стол. Принтер <strong>Q2</strong>, сопло <strong>0.4</strong>, пруток <strong>PLA</strong> с этикетки вашей катушки. Список процесса не открывайте внутрь — берите готовый пресет.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-prepare.webp" alt="Вкладка Подготовка в Studio" loading="lazy">
+<figcaption>Карта окна с уровня 2. Принтер на кадре может быть другим — у вас нужен Q2. В «Качество» не заходите.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-printer-q2.webp" alt="Карточка Q2 в Studio" loading="lazy">
+<figcaption>В карточке Q2 и 0.4. Пластик — ваш PLA с этикетки. Sync и сеть справа не трогайте.</figcaption>
+</figure>
+</div>
+<p><strong>Файл → Импорт</strong> или <strong>Добавить</strong> / Ctrl+I. Выберите скачанный STL, в окне — <strong>Открыть</strong>.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-import.webp" alt="Импорт модели" loading="lazy">
+<figcaption>Первая строка импорта. «Импорт профилей» не нужен.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/studio/ru-clip-on-plate-size-web.webp" alt="Клипса clip-for-filament44 на столе Q2, карточка размера" loading="lazy">
+<figcaption>Клипса на сетке Q2 после импорта. Внизу справа карточка: имя файла и <strong>Размер</strong> в миллиметрах.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/studio/ru-clip-size-card-web.webp" alt="Карточка Размер около 9.9 × 17.5 × 8 мм" loading="lazy">
+<figcaption>Ориентир автора: <strong>примерно 9,9 × 17,5 × 8 мм</strong>. У вас после Download числа должны быть того же порядка. Если десятки сантиметров или доли миллиметра — стоп, покажите экран.</figcaption>
+</figure>
+</div>
+<p>Откройте <strong>Масштаб</strong>. Запишите Size в миллиметрах. Клипса мелкая: если вдруг десятки сантиметров или доли миллиметра — стоп. Часто так выглядит файл в дюймах. Процент на глаз не крутите: покажите экран преподавателю.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/wiki-ref/object-manipulation.webp" alt="Справка QIDI: Object manipulation, Size в мм" loading="lazy">
+<figcaption>Из справки QIDI Studio (wiki-ref): Position / Rotate / Size. Замок связывает оси. Сегодня Size только читаете, процент на глаз не крутите.</figcaption>
+</figure>
+</div>
+<p class="term"><b>Размер (Size)</b> — поле на карточке объекта в миллиметрах. В русской Studio кнопка панели — <strong>Масштаб</strong>, сами цифры подписаны <strong>Размер</strong>. Ориентир автора для этой клипсы: <strong>примерно 9,9 × 17,5 × 8 мм</strong>.</p>
+<p>Выделите модель. <strong>Поверхностью на стол</strong> — широкая устойчивая грань. Клипса должна лечь так, чтобы печататься без лесенки. Поддержку не включайте.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-lay-on-face.webp" alt="Поверхностью на стол, белые овалы" loading="lazy">
+<figcaption>Кнопка и овалы граней — с уровня 2. На клипсе овалы лягут иначе: жмите широкую устойчивую грань, не «красивый» бок.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/studio/ru-clip-zoomed-web.webp" alt="Клипса крупно на столе" loading="lazy">
+<figcaption>Клипса крупно на столе. Под деталью до нарезки должно быть пусто — опору не зовите.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-support.webp" alt="Поддержка выключена" loading="lazy">
+<figcaption>Галочки поддержки пустые, угол 30 не трогайте. Сегодня лесенку не зовём.</figcaption>
+</figure>
+</div>
+<p>Обрезку сегодня не делаем: клипса должна лечь целиком. Кажется, что торчит лишнее — не режьте, покажите экран преподавателю.</p>
+<p>Тип каймы: <em>после прогона автора здесь будет одна точная строка</em>. Варианты, которые умеете с уровня 2:</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-brim-list.webp" alt="Список типов каймы" loading="lazy">
+<figcaption>Список каймы с уровня 2. Для клипсы преподаватель назовёт одну строку: <strong>Без каймы</strong> или <strong>Кайма только снаружи</strong>.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-brim-nobrim.webp" alt="Выбрано Без каймы" loading="lazy">
+<figcaption>Так выглядит «Без каймы».</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-brim-outer.webp" alt="Кайма только снаружи" loading="lazy">
+<figcaption>Так выглядит «Кайма только снаружи».</figcaption>
+</figure>
+</div>
+<p>Сами развилку не выбирайте: спросите, что стоит на стенде. Решение одно на все PLA-печати этой клипсы — запишите.</p>
+<p><strong>Нарезать стол</strong> (кнопка справа, как на уровне 2). В превью: деталь на подошве, под ней пусто, строки поддержки в расходе нет. В журнал до печати: «жду целую клипсу без опор».</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-slice-buttons.webp" alt="Кнопки Нарезать стол и Распечатать стол" loading="lazy">
+<figcaption>Слева нарезка. Справа сеть — сегодня мимо.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/studio/ru-clip-prepare-detail-web.webp" alt="Клипса на столе перед нарезкой" loading="lazy">
+<figcaption>Клипса на столе до нарезки. После <strong>Нарезать стол</strong> откроется превью.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-preview.webp" alt="Как выглядит превью нарезки" loading="lazy">
+<figcaption>Так выглядит вкладка превью (кадр с уровня 2). У клипсы опустите ползунок к первому слою: под деталью пусто, строки поддержки в расходе нет.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/ru/ru-export-menu.webp" alt="Экспорт стола в файл" loading="lazy">
+<figcaption>Экспорт нарезки на диск / флешку — тот же пункт, что на уровне 2.</figcaption>
+</figure>
+</div>
+<p class="checkpoint">Можно дальше, если Size записан, положение выбрано, в превью под деталью пусто.</p>
+
+<h2 id="p1">Печать 1. Одна клипса, PLA</h2>
+<p><b>Зачем.</b> Это эталон: печать 3 сравнит с ней ту же геометрию другим пластиком. На уровне 2 опору звали нарочно — здесь грань выбрали, чтобы опору не звать.</p>
+<p>До старта: лист вымыть как на <a href="level-02-podrobno.html#before">уровне 2, раздел про лист</a>. Для PLA дверца и верх — как у лодочки (стекло снято, дверца открыта). Катушку PLA снимите с принтера, взвесьте, запишите граммы с десятыми.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/39-sheet-wash.webp" alt="Мойка листа" loading="lazy">
+<figcaption>Лист моют вне принтера. Середину после мойки не трогают.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/40-sheet-dry.webp" alt="Лист вытерт" loading="lazy">
+<figcaption>Насухо с обеих сторон.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/33-door-open.webp" alt="Дверца открыта" loading="lazy">
+<figcaption>Для PLA — дверца открыта.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/32-hatch-open.webp" alt="Верхнее стекло снято" loading="lazy">
+<figcaption>Для PLA верхнее стекло снято — как на лодочке и уровне 2.</figcaption>
+</figure>
+</div>
+<p class="term"><b>Весы</b> — прибор с шагом отображения 0,1 г на школьном стенде. Учитесь читать десятые, не «сдавать норму». Катушку — целиком и снятой с принтера; одну деталь — отдельно, после остывания.</p>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. Катушка на весах до печати, крупные цифры с десятыми.</div>
+
+<div class="call stop">
+<p><b>Stop — как на уровне 2, один раз полностью.</b> Первый слой не держится, соплит, едет — Stop. Высоту стола и температуру не крутите. Лист при необходимости вымойте снова. Запускайте <strong>тот же</strong> файл с USB (<code>pechat-1-clip-pla</code>), не новую нарезку «наугад» и не Internal. Два Stop подряд — стоп этой печати, запись в журнал, преподаватель. Сопло руками не трогайте.</p>
+</div>
+
+<p>Сохраните нарезку на флешку латиницей, например <code>pechat-1-clip-pla</code>. Дальше путь как на уровне 2.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/02-home-usb-inserted.webp" alt="Флешка вставлена" loading="lazy">
+<figcaption>Флешка в порт справа от экрана. Дальше Print Files.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/03-print-files-internal.webp" alt="Вкладка Internal" loading="lazy">
+<figcaption>Сейчас Internal. Рядом USB — туда. С Internal сегодня не печатаем.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/05-usb-file-list.webp" alt="Список файлов на USB" loading="lazy">
+<figcaption>Открывайте файл с именем вашей нарезки и с пометкой времени (минуты). Соседние без минут — не она. На кадре имя с уровня 2 — у вас будет pechat-1-clip-pla.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/06-plate-pechat-1.webp" alt="Экран листа, Bed Leveling" loading="lazy">
+<figcaption>Bed Leveling не снимайте. Next справа сверху.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/07-match-filament-pla-ext.webp" alt="Match filament PLA и EXT" loading="lazy">
+<figcaption>Для печати 1: PLA и EXT. Позже для PETG этот же экран должен показать PETG — отдельный кадр снимете на прогоне.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/07-heating-clean-nozzle.webp" alt="Clean nozzle" loading="lazy">
+<figcaption>Подготовка сопла — не сбой.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/09-first-layer.webp" alt="Первый слой" loading="lazy">
+<figcaption>Первый слой смотрите рядом. Кадр с лодочки — принцип тот же.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/13-print-complete.webp" alt="Печать закончилась" loading="lazy">
+<figcaption>Нужна кнопка OK.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/14-remove-plate.webp" alt="Снятие листа" loading="lazy">
+<figcaption>Лист снимают за края после остывания.</figcaption>
+</figure>
+</div>
+<p>После остывания снимите клипсу. Если клипса уже сидит на катушке в принтере — <strong>снимите её перед следующей печатью</strong>, иначе конец прутка может заклинить подачу. Наденьте на катушку: конец должен держаться. Если слетает — запишите; температуру не крутите.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/web/printables-m1-top.webp" alt="Клипса на катушке на странице Printables" loading="lazy">
+<figcaption>Пока нет вашего кадра: ориентир с Printables — клипса держит конец прутка на шпуле. Свой кадр на вашу катушку — в слот ниже.</figcaption>
+</figure>
+</div>
+<p>В журнал: целая ли, опор не было, села ли на катушку. Если что-то пошло не так — одним словом: <b>положение</b> / <b>пруток</b> / <b>лист или настройки</b> / <b>не знаю</b>.</p>
+<p>Вышло не так, как в строке «жду» — стоп, запись, преподаватель. Модель и пресеты «чтобы получилось» сами не правите.</p>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. Готовая клипса на вашей катушке крупно.</div>
+<p class="checkpoint">Можно дальше, если клипса в руках и катушка взвешена до печати.</p>
+
+<h2 id="p2">Печать 2. Четыре клипсы и весы</h2>
+<p><b>Зачем.</b> Меняется только число деталей на столе — не размер, не положение, не пластик. Копии — это стол, не «вторая правка профиля».</p>
+<p>Откройте тот же проект. На столе одна клипса. Нужны <strong>четыре</strong> одинаковые. Выделите клипсу и нажмите <kbd>Ctrl</kbd>+<kbd>K</kbd> (то же самое — правый клик по модели → <strong>Сделать копию</strong>). Откроется окно <strong>Количество копий</strong>: в поле рядом с «Сделать копию» поставьте <strong>3</strong> и нажмите <strong>OK</strong> — к одной исходной добавятся три, на сетке станет четыре. Пункт <strong>Заполнить весь стол копиями</strong> сегодня не берите: нам ровно четыре и с зазором. Если копии легли друг на друга — правый клик по пустому месту стола → <strong>Расставить</strong>. Расставьте так, чтобы кайма не слиплась, если кайма включена.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/studio/ru-clip-clone-menu-web.webp" alt="Окно Количество копий: Сделать копию" loading="lazy">
+<figcaption>На столе пока одна клипса. <kbd>Ctrl</kbd>+<kbd>K</kbd> → окно <strong>Количество копий</strong> → <strong>3</strong> → <strong>OK</strong>. «Заполнить стол» не жмите.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/studio/ru-clip-x4-web.webp" alt="Четыре клипсы на столе Q2" loading="lazy">
+<figcaption>Ориентир автора: четыре одинаковые клипсы на сетке. У вас зазор может быть шире — главное, чтобы детали не слиплись каймой.</figcaption>
+</figure>
+</div>
+<p>Нарежьте. В превью четыре детали, под ними пусто. Запишите расход пластика в граммах из блока нарезки.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/20-prime-line.webp" alt="Линия прочистки на листе" loading="lazy">
+<figcaption>Линия прочистки перед печатью тоже берёт пластик с катушки — поэтому «до − после» на весах будет чуть больше четырёх клипс. Это нормально.</figcaption>
+</figure>
+</div>
+<p>Перед этой печатью взвесьте катушку <strong>ещё раз</strong> — это число «до». После печати и остывания — снова. Одну клипсу (без каймы, если кайму отделили) положите на весы и сравните примерно с «расход на четыре ÷ 4». Порога «сдалась» нет.</p>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. Одна клипса на весах; катушка после печати с новым числом.</div>
+<p>Экспорт <code>pechat-2-clip-x4</code>, тот же путь USB / Bed Leveling / Match PLA. Stop — как в печати 1.</p>
+<p class="checkpoint">Можно дальше, если четыре клипсы и числа весов в журнале.</p>
+
+<h2 id="petg">Готовим PETG</h2>
+<p>Дальше та же геометрия и то же положение. Меняются пластик и профиль. Studio подставит другие температуры — руками их не открываете.</p>
+<p class="term"><b>Unload / Load</b> — выгрузка и загрузка с экрана принтера. Сначала вынимаете PLA, потом заправляете PETG и гоните нить, пока цвет не станет чистым. Холодную нить силой не тяните — грейте и выгружайте по экрану. Смесь в сопле — ещё не «новый пластик».</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/37-filament-menu-load-unload.webp" alt="Меню Filament: Load и Unload" loading="lazy">
+<figcaption>Экран прутка: Edit / Load / Unload. Сначала Unload PLA, потом Load PETG. На кадре тип ещё PLA — после смены должен быть ваш PETG.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/04-load-filament.webp" alt="Load/Unload Filament, шаг продувки" loading="lazy">
+<figcaption>Мастер загрузки: греет, подаёт, продувает. Дождитесь чистого цвета нити. Stop / Retry — если что-то пошло не так, с преподавателем.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/qidi/load-filament-confirm.webp" alt="Подтверждение подачи прутка в голову" loading="lazy">
+<figcaption>Кадр из материалов QIDI: подтвердите, что пруток вошёл в голову, потом Next step. Подписи на экране могут быть на английском — ищите по смыслу.</figcaption>
+</figure>
+</div>
+<p>С катушки PETG спишите этикетку. В Studio слева откройте <strong>Прутки</strong> и выберите строку PETG. На стенде автора катушка безбрендовая: на этикетке просто <strong>PETG</strong>, цвет <strong>湖蓝色 / Lake Blue</strong>, диаметр 1,75&nbsp;мм, температура на этикетке 230–250&nbsp;°C. В списке берите <strong>Generic PETG</strong> (под Q2 и сопло 0.4). Если у вас на этикетке другая марка — ближайший пресет PETG под эту марку или снова Generic PETG. Температуры руками не открывайте: их подставит пресет.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/petg/petg-lake-blue-pack-web.webp" alt="Катушка PETG озёрно-синяя в вакуумной упаковке" loading="lazy">
+<figcaption>Катушка урока: PETG, озёрно-синяя, 1&nbsp;кг, ещё в упаковке. С этикетки спишите материал, цвет, диаметр и диапазон температур.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/petg/petg-lake-blue-label-web.webp" alt="Этикетка PETG Lake Blue 230–250°C" loading="lazy">
+<figcaption>Крупно этикетка: <strong>PETG</strong>, 1&nbsp;kg, 1.75±0.03&nbsp;mm, 湖蓝色, 230–250&nbsp;°C. В Studio — <strong>Generic PETG</strong>, не цифры с этикетки руками.</figcaption>
+</figure>
+</div>
+<p>Камера не как у PLA с лодочки. Смотрите таблицу справки QIDI:</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-03-chuzhoj-fail/wiki/print-with-door-open-table.webp" alt="Таблица QIDI Wiki: PETG Upper Glass Removed No" loading="lazy">
+<figcaption>Wiki «Print with door open»: строка PETG/PETG-Tough — Upper Glass Cover Plate Removed? <strong>No</strong> (верх не снимают как у PLA). Температуру стола в таблице ученику крутить не надо — её подставит пресет. Переднюю дверцу с лодочки не копируйте; точная фраза «как на стенде» — после прогона автора.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/34-hatch-closed-top.webp" alt="Верхнее стекло на месте" loading="lazy">
+<figcaption>Ориентир «верх на месте» (стекло лежит). Для PETG верх не снимают «как для PLA». Сравните с кадром открытого верха выше, в печати 1.</figcaption>
+</figure>
+</div>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/31-door-hatch-closed.webp" alt="Дверца и верх закрыты" loading="lazy">
+<figcaption>Закрытая камера на кадре — не приказ «так печатать PETG». Дверцу ставит преподаватель / прогон. Помещение проветривайте. Подогрев камеры «как для ABS» не включайте.</figcaption>
+</figure>
+</div>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. Камера перед вашей печатью PETG: верх и дверца как решили на стенде.</div>
+<p>Unload PLA. Загрузите PETG. Прогоните нить до чистого цвета. Match filament потом должен показать <strong>PETG</strong>, не PLA.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/38-filament-loading.webp" alt="Идёт загрузка прутка" loading="lazy">
+<figcaption>Идёт Load — дождитесь конца, не тяните холодную нить руками.</figcaption>
+</figure>
+</div>
+
+<h2 id="p3">Печать 3. Та же клипса, PETG</h2>
+<p><b>Зачем.</b> То же положение и тот же файл — другой пластик. Иначе сравнение врёт.</p>
+<p>Одна штука на столе, положение как в печати 1, масштаб тот же. Пруток — PETG. Нарежьте. Под деталью снова пусто.</p>
+<p>До старта в журнале: «то же положение, другой пластик; жду целую клипсу».</p>
+<p>Сохраните нарезку как <code>pechat-3-clip-petg</code>. USB, Bed Leveling, Match filament <strong>PETG</strong>. Первый слой — рядом с преподавателем. Stop — как в печати 1.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-02-odin-parametr/printer/07-match-filament-pla-ext.webp" alt="Экран Match filament, на кадре ещё PLA" loading="lazy">
+<figcaption>Тот же экран Match filament. На кадре PLA — для печати 3 справа должен гореть <strong>PETG</strong>. Свой кадр с PETG — в слот ниже.</figcaption>
+</figure>
+</div>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. Match filament с PETG.</div>
+<p>После печати дождитесь <strong>полного</strong> остывания листа. PETG часто держится за покрытие крепче PLA: тёплую деталь не дёргайте. Если не отходит обычным способом — стоп, к преподавателю.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/15-flex-release.webp" alt="Сгиб листа для снятия детали" loading="lazy">
+<figcaption>Ориентир с лодочки: лист гнут за края после остывания. Для PETG не копируйте силовое снятие тёплой детали — сначала полное остывание, иначе к преподавателю.</figcaption>
+</figure>
+</div>
+<p>Положите PLA-клипсу и PETG-клипсу рядом. Запишите, чем отличаются на вид и на ощупь. Щелчки, пузыри, нитки — наблюдения. Нитки сами по себе у PETG ещё не значат «катушка мокрая»; процент влажности не пишите. Запах или звук, которых не было на печати 1 — записать и показать преподавателю, не «лечить» нагревом.</p>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. Две клипсы рядом: PLA и PETG.</div>
+<p>Если следующая работа снова PLA — Unload на режиме PETG, загрузка PLA, продувка до чистого PLA. Если берёте карточку Г (PTFE) — удобнее сделать её сейчас, пока PETG ещё заправлен.</p>
+<p class="checkpoint">Можно дальше, если обе клипсы сравнены в журнале.</p>
+
+<h2 id="store">Пакет, силикагель</h2>
+<p>Катушку, которая сейчас не на принтере, уберите в вакуумный или силиконовый пакет. На дно — готовый пакетик силикагеля или одна завязанная органза из банки. Не сыпьте шарики в моток. Конец прутка — в бортик катушки (внутренний край, куда обычно прячут конец) или клипсой: остриё рвёт пакет при откачке.</p>
+<p class="term"><b>Органза</b> — мелкий сетчатый мешочек: влага проходит к силикагелю, шарики не рассыпаются. Индикаторный (цветной) силикагель не мните без нужды голыми руками — после пересыпания вымойте руки; банку держите дальше от детей и животных. Без инструкции на упаковке силикагель «оживлять» нагревом не пробуйте.</p>
+<p><strong>Сначала подпишите пакет</strong> (пластик, цвет или марка, дата), потом откачайте воздух насосом. Позже гляньте: застёжка и вакуум на месте. В журнал: «насос воздух убрал, мокрую катушку не высушил».</p>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. Пакет после насоса, дата, силикагель видно.</div>
+<p>Если катушку PETG ещё не взвешивали — взвесьте снятой и запишите «сейчас … г».</p>
+
+<h2 id="cards">Карточки мелочей — минимум две</h2>
+<p>Ритуал тот же: License → STL → Size → положение плашмя → опоры выкл → нарезка → USB. Ниже — только то, чем карточка отличается. Хотя бы одна из А или В.</p>
+
+<h3>А. Клипса под вакуум-пакет</h3>
+<p><b>Зачем.</b> Края без острых углов — меньше риск проколоть пакет.</p>
+<p><a href="https://www.printables.com/model/1425173-vacuum-bag-safe-filament-clip"><code>printables.com/model/1425173-vacuum-bag-safe-filament-clip</code></a></p>
+<p>Снова License и STL. PLA, плашмя, несколько штук по числу пакетов. Экспорт <code>pechat-card-vac-clip</code>.</p>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. Клипса на конце прутка в пакете без дырки в плёнке.</div>
+
+<h3>Б. Зажим пакета (CC-BY)</h3>
+<p><b>Зачем.</b> Живой случай, где имя автора обязательно.</p>
+<p><a href="https://www.printables.com/model/483623-vacuum-bag-sealing-clip"><code>printables.com/model/483623-vacuum-bag-sealing-clip</code></a></p>
+<p>Лицензия <strong>CC-BY</strong>: в журнале автор <strong>InnesPort</strong>, название модели, ссылка, лицензия. На странице может лежать чужой G-code — берите <strong>STL</strong> и копируйте на столе сами. PLA, две или больше. Экспорт <code>pechat-card-bag-seal</code>.</p>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. License CC-BY + зажим на пакете.</div>
+
+<h3>В. Держатель силикагеля</h3>
+<p><b>Зачем.</b> Два тела в одном скачивании, сборка, силикагель не россыпью.</p>
+<p><a href="https://www.printables.com/model/507015-desiccant-holder-silica-gel-slim-cylindrical"><code>printables.com/model/507015-desiccant-holder-silica-gel-slim-cylindrical</code></a></p>
+<p>Public Domain. Обычно две части, свинчиваются. Импортируйте обе, каждую устойчивой гранью. Автор писал про сопло 0,8 мм — на вашем 0,4 сначала проверьте с преподавателем, что резьба сходится и шарики не сыплются сквозь щели (иначе внутрь — органза). PLA. Экспорт <code>pechat-card-desiccant</code>.</p>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. Два тела на столе + собранный держатель.</div>
+
+<h3>Г. Клипса на PTFE 4 мм (по желанию, удобно после печати 3)</h3>
+<p><b>Зачем.</b> Упругость PETG на трубке; Box сегодня не подключаем.</p>
+<p><a href="https://www.printables.com/model/167847-ptfe-tube-clip"><code>printables.com/model/167847-ptfe-tube-clip</code></a></p>
+<p class="term"><b>PTFE</b> — белая или полупрозрачная трубка, по которой пруток идёт к месту нагрева. Нужен файл под наружный диаметр <strong>4 мм</strong>. В наборе бывают модели «на 2–8 трубок» — это число трубок рядом, не диаметр. Если слабо сидит — у автора есть более тугой вариант отверстия; температуру не крутите. Надевайте на <strong>свободный</strong> кусок трубки, не на ту, по которой сейчас идёт печать.</p>
+<div class="imgrow one">
+<figure class="doc">
+<img src="media/lesson-01-benchy/35-spool-holder-tube.webp" alt="Держатель катушки и трубка" loading="lazy">
+<figcaption>Трубка у держателя катушки — ориентир, где вообще бывает PTFE на Q2. Клипсу карточки Г надевайте на свободный кусок, не на рабочую подачу во время печати.</figcaption>
+</figure>
+</div>
+<p>Автор советует PETG — так и сделайте. Плашмя, опоры выкл. Экспорт <code>pechat-card-ptfe</code>.</p>
+<div class="photo"><b>Фото на этом шаге</b> — жёлтый слот. Клипса на вашей трубке 4 мм, крупно посадка.</div>
+<p class="checkpoint">Можно дальше, если пакет подписан и две карточки сделаны или уже в работе.</p>
+
+<h2 id="free">Своя мелочь</h2>
+<p><b>Зачем.</b> Тот же ритуал без учебной ссылки: сами нашли или взяли запасной файл у преподавателя.</p>
+<p>Рамка: одна мелочь для дома или принтера; без оружия, замков, медицины, еды, электричества, чужих персонажей и брендов. Лицензию прочитайте, три ответа в журнал, только STL. Если назначение неочевидно — покажите преподавателю до печати.</p>
+<p>Если за разумное время ничего не выбрали — преподаватель даёт файл из запасного списка материалов урока (не из выдачи Google). Карточку источника заполняете на выданный файл.</p>
+<p>Запасные ориентиры для преподавателя (ученик не серфит «на удачу»): Thingiverse <a href="https://www.thingiverse.com/thing:1450330">1450330</a>; Printables <a href="https://www.printables.com/model/753945-bowden-ptfe-tube-clip-spacer">753945</a> (spacer, печать плашмя). Thingiverse 2204571 в запас <strong>не кладём</strong> без разрешения масштаба.</p>
+<p>После импорта — Size, положение без опор если получается. Если без опор никак — запишите какой участок висит и спросите до печати. PLA или PETG с этикетки. Экспорт <code>pechat-8-svoe</code>.</p>
+
+<h2 id="end">Сводка в журнале</h2>
+<ol>
+<li>Две площадки: Printables и Thingiverse, по три ответа про лицензию; если сайт просит вход — аккаунт с преподавателем.</li>
+<li>Первая клипса: скачал, положение, печати 1–3 (PLA, ×4, PETG).</li>
+<li>Весы: числа катушки до/после и одной детали; расхождение с превью понято.</li>
+<li>Хранение: пакет подписан до насоса, силикагель или органза, дата; насос не сушилка.</li>
+<li>Две карточки из А–Г; если была Б — InnesPort и ссылка в журнале.</li>
+<li>Своя мелочь: ссылка или «выдал преподаватель», лицензия, грань, пластик.</li>
+</ol>
+<p>Уровень закрыт, когда ядро 1–3, хранение, две карточки и своя сделаны (или сбой разобран с преподавателем). Скачанные STL чужие страницы не переписывают. Сопло руками не трогали. Принтер выключите так же, как на уровне 2.</p>
+<p>Уровень 2: <a href="level-02-podrobno.html">level-02-podrobno.html</a>. Fusion — следующий номер, не сегодня.</p>
+
+<h2 id="check">Если хотите проверить себя</h2>
+<ol class="qlist">
+<li>Чем Printables отличается от Thingiverse на взгляд и где искать лицензию?</li>
+<li>Какие три вопроса задаёте файлу до скачивания? Что делать, если блока License нет?</li>
+<li>Почему сегодня качаете STL, а не чужой 3MF «со всем внутри»?</li>
+<li>Чем положение детали на этом уровне отличается от полки уровня 2?</li>
+<li>Что именно меняется между печатью 1 и 3, если положение то же?</li>
+<li>Почему конфигурацию камеры с лодочки (PLA) не копируют на PETG?</li>
+<li>Что делает насос с пакетом и чего он не делает с мокрой катушкой?</li>
+<li>Зачем на весах десятые грамма, и почему разница катушки может быть больше веса деталей?</li>
+</ol>
+
+<details class="leader">
+<summary>Для преподавателя, не для выдачи</summary>
+<ol>
+<li>Ученик качает сам. Где без учётки не пускает — аккаунт до урока вместе с преподавателем.</li>
+<li>Свободный поиск только в своей мелочи; запасной список выдаёте вы, не Google.</li>
+<li>Печати 1 и 3 — одна геометрия. Карточки — минимум две, одна из А/В.</li>
+<li>PETG: верх по таблице wiki «Removed? No»; дверца — фраза с прогона; первый запуск рядом; снятие после полного остывания; без «духовки» в тексте ученика.</li>
+<li>CC-BY у карточки Б — InnesPort + ссылка + лицензия. Чужой G-code не брать.</li>
+<li>507015 проверить на сопле 0,4. 167847: 4 мм диаметр ≠ «на 4 трубки». 2204571 в запас без rescale не давать.</li>
+<li>Весы на стенде — карточка обязательна; без кадра с десятыми страницу ученику не отдавать.</li>
+<li>До выдачи: копии сверены (<strong>Сделать копию</strong> / <kbd>Ctrl</kbd>+<kbd>K</kbd>); кайма одной строкой; кадры по оставшимся слотам (принтер / готовые). Fusion не открывать «заодно».</li>
+<li>Сводка консилиума: <code>lessons/03-html-consilium-reply.md</code>.</li>
+</ol>
+<p><b>Ключи к «Проверьте себя»</b></p>
+<ol>
+<li>Разный макет; License на странице модели.</li>
+<li>Печать дома не на продажу; имя автора; пересылка STL. Нет License — не качаем.</li>
+<li>STL — форма; 3MF может принести чужие настройки.</li>
+<li>На L2 нависание звали; здесь широкая грань, в превью пусто.</li>
+<li>Только материал и профиль.</li>
+<li>PLA-камера с лодочки — не шаблон для PETG; положение верха/дверцы — по прогону/преподавателю.</li>
+<li>Воздух убрал; мокрую катушку не высушил.</li>
+<li>Десятые видны на лёгкой детали; кайма и прочистка дают лишний расход на катушке — это нормально.</li>
+</ol>
+</details>
+</main>
+<footer class="page">
+<p>Медиа: <code>school-draft/media/lesson-03-chuzhoj-fail/</code>. STL: <code>school-draft/models/level-03/</code>.</p>
+<p>Живой учебник: <a href="https://sillyhatsonly.github.io/q2/">sillyhatsonly.github.io/q2</a>. Эта страница: <a href="https://sillyhatsonly.github.io/q2/school-draft/level-03-podrobno.html">school-draft/level-03-podrobno.html</a>.</p>
+</footer>
+</div>
+<div id="bar"></div>
+<button type="button" id="toTop" aria-label="В начало страницы" title="В начало">↑</button>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Просмотр изображения" hidden>
+ <div class="lb-top">
+ <span id="lb-cap"></span>
+ <button type="button" id="lb-close">Закрыть · Esc</button>
+ </div>
+ <div class="lb-stage"><img id="lb-img" class="fit" alt=""></div>
+ <div class="lb-nav">
+ <button type="button" id="lb-prev">← Предыдущая</button>
+ <button type="button" id="lb-next">Следующая →</button>
+ <button type="button" id="lb-fit" class="on">Вписать в экран</button>
+ <button type="button" id="lb-native">Размер 1:1 (пиксели)</button>
+ <button type="button" id="lb-open">Открыть файл отдельно</button>
+ </div>
+</div>
+<script>
+(() => {
+ const btn = document.getElementById("toTop");
+ if (!btn) return;
+ const threshold = () => Math.max(420, Math.round(window.innerHeight * 0.7));
+ function sync() { btn.classList.toggle("show", window.scrollY > threshold()); }
+ btn.addEventListener("click", () => {
+ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+ });
+ addEventListener("scroll", sync, { passive: true });
+ addEventListener("resize", sync, { passive: true });
+ sync();
+})();
+</script>
+<script>
+(() => {
+ const nav = document.querySelector("nav");
+ const tog = document.getElementById("tog");
+ if (tog) {
+ function setNavOpen(open) {
+ nav.classList.toggle("open", open);
+ tog.setAttribute("aria-expanded", open ? "true" : "false");
+ }
+ tog.onclick = () => setNavOpen(!nav.classList.contains("open"));
+ nav.addEventListener("click", e => { if (e.target.closest("a")) setNavOpen(false); });
+ }
+ const links = [...nav.querySelectorAll("#toc a")];
+ const heads = links.map(a => document.getElementById(a.hash.slice(1)));
+ const bar = document.getElementById("bar");
+ function onScroll() {
+ const h = document.documentElement;
+ if (bar) bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%";
+ let cur = 0;
+ heads.forEach((el, i) => { if (el && el.getBoundingClientRect().top < 120) cur = i; });
+ links.forEach((a, i) => {
+ const on = i === cur;
+ a.classList.toggle("on", on);
+ if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+ });
+ }
+ addEventListener("scroll", onScroll, { passive: true });
+ onScroll();
+})();
+</script>
+<script>
+(() => {
+ const imgs = [...document.querySelectorAll("main figure.doc img")];
+ if (!imgs.length) return;
+ const lb = document.getElementById("lb");
+ const lbImg = document.getElementById("lb-img");
+ const lbCap = document.getElementById("lb-cap");
+ const btnClose = document.getElementById("lb-close");
+ const btnPrev = document.getElementById("lb-prev");
+ const btnNext = document.getElementById("lb-next");
+ const btnFit = document.getElementById("lb-fit");
+ const btnNative = document.getElementById("lb-native");
+ const btnOpen = document.getElementById("lb-open");
+ let i = 0; let mode = "fit"; let lastTrigger = null;
+ function setMode(m) {
+ mode = m;
+ lbImg.classList.toggle("fit", m === "fit");
+ lbImg.classList.toggle("native", m === "native");
+ btnFit.classList.toggle("on", m === "fit");
+ btnNative.classList.toggle("on", m === "native");
+ }
+ function focusables() { return [...lb.querySelectorAll("button")].filter(el => !el.disabled); }
+ imgs.forEach((img, idx) => {
+ img.setAttribute("tabindex", "0");
+ img.setAttribute("role", "button");
+ img.title = "Нажмите, чтобы увеличить";
+ const open = () => show(idx, img);
+ img.addEventListener("click", open);
+ img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+ });
+ function captionFor(img) {
+ const fig = img.closest("figure");
+ const cap = fig && fig.querySelector("figcaption");
+ if (!cap) return img.alt || "";
+ return (cap.innerText || "").trim();
+ }
+ function show(idx, trigger) {
+ if (trigger) lastTrigger = trigger;
+ i = (idx + imgs.length) % imgs.length;
+ const img = imgs[i];
+ if (!trigger) lastTrigger = lastTrigger || img;
+ lbImg.src = img.currentSrc || img.src;
+ lbImg.alt = img.alt || "";
+ lbCap.textContent = (i + 1) + " / " + imgs.length + " — " + captionFor(img);
+ setMode(mode);
+ lb.removeAttribute("hidden");
+ lb.classList.add("open");
+ document.body.style.overflow = "hidden";
+ btnClose.focus();
+ }
+ function hide() {
+ lb.classList.remove("open");
+ lb.setAttribute("hidden", "");
+ lbImg.removeAttribute("src");
+ document.body.style.overflow = "";
+ if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+ }
+ btnClose.addEventListener("click", hide);
+ btnPrev.addEventListener("click", () => show(i - 1));
+ btnNext.addEventListener("click", () => show(i + 1));
+ btnFit.addEventListener("click", () => setMode("fit"));
+ btnNative.addEventListener("click", () => setMode("native"));
+ btnOpen.addEventListener("click", () => { if (lbImg.src) window.open(lbImg.src, "_blank"); });
+ lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-stage")) hide(); });
+ addEventListener("keydown", e => {
+ if (!lb.classList.contains("open")) return;
+ if (e.key === "Escape") { e.preventDefault(); hide(); return; }
+ if (e.key === "ArrowLeft") show(i - 1);
+ if (e.key === "ArrowRight") show(i + 1);
+ if (e.key === "1") setMode("native");
+ if (e.key === "0") setMode("fit");
+ if (e.key === "Tab") {
+ const list = focusables();
+ if (!list.length) return;
+ const first = list[0], last = list[list.length - 1];
+ if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+ else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+ }
+ });
+})();
+</script>
+</body>
+</html>
+

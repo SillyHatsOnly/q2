@@ -1,0 +1,30 @@
+{
+  "job_id": "000026",
+  "filename": "3DBenchy.gcode.3mf",
+  "status": "completed",
+  "print_duration_s": 1447.0,
+  "total_duration_s": 1521.0,
+  "print_duration_min": 24.1,
+  "filament_used_mm": 3616.4,
+  "metadata": {
+    "filament_name": "QIDI PLA Rapido @Qidi Q2 0.4 nozzle",
+    "filament_type": "PLA",
+    "estimated_time_s": 1049,
+    "filament_weight_g": 10.55,
+    "layer_height": "0.25",
+    "nozzle_diameter": 0.4,
+    "slicer": "QIDIStudio",
+    "slicer_version": "02.00.03.56"
+  },
+  "temps_from_file_and_screens": {
+    "nozzle_C": 210,
+    "bed_C": 60,
+    "source": "gcode M104/M140 + printer screen + Fluidd"
+  },
+  "author_spool": {
+    "brand": "eSUN",
+    "type": "PLA-Basic",
+    "color": "WHITE",
+    "label_print_temp_C": "210-230"
+  }
+}
