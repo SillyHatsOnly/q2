@@ -212,7 +212,9 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <h1>QIDI Q2 + Box: слоты, сушка, многоцвет, сеть</h1>
 <p class="lede">На прошлом уровне вы печатали с внешней катушки и убирали её в пакет. Сегодня Box становится частью вечера: слоты, цвет на экране принтера, сушка, разноцветный PETG, отправка по сети и две детали под Combo. Fusion сегодня не открываем — он уровень 5.</p>
 <div class="badges">
-<span class="b chat">Черновик · кадры с Box ещё сверяем</span>
+<span class="b ok">Кадры Box и экрана сняты</span>
+<span class="b ok">Studio: Local + слоты Box на Принтере</span>
+<span class="b ok">Sync info на Подготовке снят</span>
 </div>
 <div class="call warn">
 <p><b>Преподаватель</b> — кто ведёт курс или дал принтер и эту страницу.</p>
@@ -261,17 +263,57 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <li>Картонные катушки в этом уроке не ставим. Ширина и диаметр — по заметкам QIDI Box (сверить на стенде). Не подходит — не силовать, взять другую с преподавателем.</li>
 <li>Физическое подключение кабеля и трубок делает преподаватель. Вы смотрите и записываете: «Box на месте».</li>
 </ol>
+<div class="imgrow">
+<figure class="doc">
+<img src="media/lesson-04-box/box/box-rear-connected.webp" alt="QIDI Box сверху на Q2: трубки к хабу, питание включено">
+<figcaption class="cap">Box на принтере: четыре трубки к хабу, кабель связи, красный выключатель питания включён. Красных аварийных индикаторов на этом кадре нет.</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/box/box-interior-slots-empty.webp" alt="Открытый Box: четыре гнезда и ролики">
+<figcaption class="cap">Внутри Box: четыре гнезда под катушки, ролики сзади, четыре выходных отверстия спереди.</figcaption>
+</figure>
+</div>
 <p class="checkpoint"><strong>Можно дальше, если</strong> красных ламп нет, Box стоит, в журнале есть строка про проверки.</p>
 
 <h3 id="evening-a-slot">Слот и цвет на экране</h3>
 <p><strong>Цепочка из четырёх звеньев.</strong> Печать не стартует, пока они не совпали.</p>
 <ol class="steps">
-<li><strong>Этикетка</strong> катушки: материал, цвет словами (например «озёрно-синий»).</li>
+<li><strong>Этикетка</strong> катушки: материал, цвет словами (например «озёрно-синий» / «lake blue»).</li>
 <li><strong>Физический слот</strong> на Box: куда поставили катушку (1–4).</li>
-<li><strong>Экран Q2</strong>: тот же номер слота, тип и цвет-подпись. [кадр — не сверено]</li>
+<li><strong>Экран Q2</strong>: тот же номер слота (на экране часто <strong>1A–1D</strong> = слоты Box), тип и цвет-подпись.</li>
 <li><strong>Studio</strong>: строка прутка для этого слота. Цвет кружка в программе — не замена номеру слота.</li>
 </ol>
-<p>В журнал одной строкой: «этикетка …, гнездо N, на экране …, в Studio …». Пока четыре звена не совпали — <strong>Print</strong> не нажимаем.</p>
+<div class="imgrow">
+<figure class="doc">
+<img src="media/lesson-04-box/box/label-petg-lake-blue.webp" alt="Этикетка катушки PETG, цвет озёрно-синий">
+<figcaption class="cap">Звено 1 — этикетка: PETG, цвет «озёрно-синий» / 湖蓝色, 1,75&nbsp;мм.</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/box/slot-blue-petg-loaded.webp" alt="Синяя катушка PETG в слоте Box, нить в отверстие">
+<figcaption class="cap">Звено 2 — физический слот: катушка стоит, нить заправлена в выходное отверстие слота.</figcaption>
+</figure>
+</div>
+<div class="imgrow">
+<figure class="doc">
+<img src="media/lesson-04-box/printer/screen-box1-four-slots.webp" alt="Экран Q2: BOX-1 со слотами 1A–1D PETG разных цветов">
+<figcaption class="cap">Звено 3 — экран: <strong>BOX-1</strong>, слоты 1A–1D с типом PETG и цветами; справа отдельно <strong>Ext</strong>. Влажность на экране — воздух в модуле (здесь ~31%), не «% воды в прутке».</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/box/slot-feed-port-led.webp" alt="Отверстие подачи слота и белый индикатор">
+<figcaption class="cap">У заправленного слота у отверстия виден индикатор (на стенде — белый). Красный — Stop, к преподавателю.</figcaption>
+</figure>
+</div>
+<div class="imgrow">
+<figure class="doc">
+<img src="media/lesson-04-box/studio/ru-device-box-humidity-slots.webp" alt="Studio, вкладка Принтер: слоты Box 1A–1D PETG и Ext">
+<figcaption class="cap">Звено 4 — Studio, вкладка <strong>Принтер</strong>: те же <strong>1A–1D</strong> и <strong>Ext</strong>, тип PETG (цвета слотов совпадают с катушками). Это живой статус Box после подключения по сети, не панель «Прутки» на Подготовке.</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/studio/ru-device-q2-connected.webp" alt="Studio: Local, QIDI Q2 с зелёной точкой">
+<figcaption class="cap">Слева в <strong>Local</strong> — <strong>QIDI Q2</strong> с зелёной точкой: принтер на связи. Плюс сверху — добавить устройство; карандаш — править IP/имя.</figcaption>
+</figure>
+</div>
+<p>В журнал одной строкой: «этикетка …, гнездо N / 1A…, на экране …, в Studio …». Пока четыре звена не совпали — <strong>Print</strong> не нажимаем.</p>
 <div class="call warn"><p><b>RFID.</b> Автозаполнение по чипу (RFID, не NFC) — только если подтверждено на ваших катушках. Иначе цвет и тип задаёте вручную — это нормально, не поломка.</p></div>
 <p class="checkpoint"><strong>Можно дальше, если</strong> в журнале заполнены четыре колонки и на экране видно слот, а не только EXT.</p>
 
@@ -282,18 +324,36 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <figcaption class="cap">Studio 2.07 RU, вкладка Подготовка: бирка на столе Q2, размер около 40×25×2. На кадре пока один пруток и без синхронизации Box — слоты Box появятся после Sync с подключённым Box.</figcaption>
 </figure>
 <figure class="doc">
-<img src="media/lesson-04-box/studio/ru-filament-panel-no-box.webp" alt="Панель прутков без синхронизации Box">
-<figcaption class="cap">Панель «Прутки» до Sync с Box: одна строка. После подключения Box и Sync info здесь должны появиться слоты 1–4. Кадр со слотами — после подключения Box.</figcaption>
+<img src="media/lesson-04-box/studio/ru-prepare-sync-info.webp" alt="Подготовка: Q2, текстурный стол и кнопка Sync info">
+<figcaption class="cap">На <strong>Подготовке</strong> у профиля принтера — кнопка <strong>Sync info</strong>. Её жмут, когда Q2 уже в Local с зелёной точкой: Studio подтягивает данные Box в панель «Прутки».</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/studio/ru-filament-panel-no-box.webp" alt="Панель прутков до Sync: одна строка">
+<figcaption class="cap">Панель «Прутки» <em>до</em> Sync: часто одна строка. После Sync info здесь должны появиться слоты под Box. Если панель не развернулась — слоты вручную через «+»; сверка с вкладкой <strong>Принтер</strong> (кадр выше) и с экраном Q2.</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/printer/screen-box-slot-load-menu.webp" alt="Экран: меню Load у слота BOX">
+<figcaption class="cap">Загрузка прутка через Box: на экране у слота меню <strong>Edit</strong> / <strong>Load</strong>. Холодную нить силой не тяните.</figcaption>
 </figure>
 <ol class="steps">
 <li>Импорт: <strong>Файл</strong> → <strong>Импорт</strong> → <code>l4-tag-1color.stl</code>. Принтер <strong>Q2</strong>, сопло <strong>0.4</strong>, пластик с этикетки катушки в слоте.</li>
 <li>Загрузка прутка <strong>через Box</strong> по экрану принтера. Холодную нить силой не тяните.</li>
 <li>Сеть для Sync настраивает преподаватель (это ещё не «печать по сети» из вечера Г1). Если Sync недоступен — слоты задаёте вручную через «+»; преподаватель подскажет, куда нажать.</li>
 <li>В Studio сверьте цвет/тип слота с этикеткой (после Sync или вручную). Нарежьте стол. Экспорт на флешку латиницей, например <code>pechat-1-box-slot</code> (флешка на этом вечере ок).</li>
-<li>На <strong>Match filament</strong> должен быть <strong>слот</strong>, не EXT. Сфотографируйте экран. [кадр принтера — после подключения Box]</li>
+<li>На <strong>Match filament</strong> должен быть <strong>слот Box</strong> (1A–1D), не Ext. Сверьте с этикеткой и Studio.</li>
 <li>Перед стартом — привычный <strong>Bed Leveling</strong>, как на уровнях 1–3. Сеть и Box его не отменяют.</li>
 <li>Первый слой смотрите рядом. Stop — как на уровнях 2–3: высоту не крутить, сопло не трогать, тот же файл; второй Stop — к преподавателю.</li>
 </ol>
+<div class="imgrow">
+<figure class="doc">
+<img src="media/lesson-04-box/printer/screen-match-filament-petg.webp" alt="Экран Match filament с PETG">
+<figcaption class="cap"><strong>Match filament</strong>: слева превью стола, справа назначение прутка (здесь PETG). Нужен слот Box, не Ext.</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/printer/screen-installed-plate-bed-leveling.webp" alt="Экран Installed Plate: Bed Leveling включён">
+<figcaption class="cap">Перед печатью: <strong>Bed Leveling</strong> отмечен. Timelapse — по желанию преподавателя.</figcaption>
+</figure>
+</div>
 <p class="checkpoint"><strong>Можно дальше, если</strong> деталь целая и в журнале «печатала со слота N».</p>
 </section>
 
@@ -310,6 +370,20 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <li>Число влажности на экране Box пишите как «показал экран», не как «в прутке N%».</li>
 <li>Теория: два PETG разных цветов — это <strong>цвета</strong>. PETG и PLA — уже <strong>типы</strong>. Многоцвет вечером В ≠ смесь типов вечером Г2.</li>
 </ol>
+<div class="imgrow">
+<figure class="doc">
+<img src="media/lesson-04-box/printer/screen-filament-drying-select.webp" alt="Экран Filament Drying: выбор типа прутка">
+<figcaption class="cap">Меню <strong>Filament Drying</strong>: влажность и температура воздуха в модуле слева; тип прутка выбирают из списка (здесь PLA / цель 55&nbsp;°C на экране стенда). Первую сушку включает преподаватель.</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/printer/screen-filament-drying-time.webp" alt="Экран сушки: ввод времени в часах">
+<figcaption class="cap">Задать время сушки (часы) на экране. Не подставляйте «свои °C» мимо процедуры стенда. Руки в горячий Box — нельзя.</figcaption>
+</figure>
+</div>
+<figure class="doc">
+<img src="media/lesson-04-box/box/slot-spool-desiccant.webp" alt="Катушка в Box и отсек с пакетиком силикагеля">
+<figcaption class="cap">Пакетик силикагеля — в своём отсеке внутри Box (на кадре справа сзади). Цвета индикатора — только с вашей упаковки.</figcaption>
+</figure>
 <p class="checkpoint"><strong>Можно дальше, если</strong> лоток на месте (или сбой записан), в журнале есть сушка/индикатор и своими словами «цвет ≠ тип».</p>
 </section>
 
@@ -320,9 +394,19 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <li>До старта поставьте лоток/место под отходы сзади/у жёлоба. Куда падает сброс на <em>этой</em> машине — [не сверено]. Горячие куски не трогать.</li>
 <li>Первая модель школы: <a href="models/level-04/l4-bicolor-base.stl"><code>l4-bicolor-base.stl</code></a> + <a href="models/level-04/l4-bicolor-top.stl"><code>l4-bicolor-top.stl</code></a> — низ одним PETG, верх другим (<strong>мало смен</strong>). Импортируйте оба; на вопрос Studio «единую модель из нескольких частей» отвечайте <strong>Да</strong>. Назначьте разные слоты/цвета. Модель «цвет каждый слой» в первый раз не брать.</li>
 </ol>
+<div class="imgrow">
 <figure class="doc">
-<img src="media/lesson-04-box/studio/ru-bicolor-two-bodies.webp" alt="Диалог: модель из нескольких частей">
-<figcaption class="cap">При импорте двух STL Studio спрашивает: загрузить как единую модель из нескольких частей. Для двухцветной детали отвечайте «Да». Кадр слотов после Sync с Box — после подключения Box.</figcaption>
+<img src="media/lesson-04-box/studio/ru-multipart-yes-no.webp" alt="Диалог Studio: единая модель из нескольких частей — Да или Нет">
+<figcaption class="cap">При импорте двух STL: «Загрузить эти файлы как единую модель…?» — отвечайте <strong>Да</strong>.</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/studio/ru-prepare-bicolor-on-plate.webp" alt="Подготовка: l4-bicolor на столе Q2">
+<figcaption class="cap">После «Да»: модель на столе Q2 (здесь база bicolor). Разным частям назначьте разные слоты/цвета PETG.</figcaption>
+</figure>
+</div>
+<figure class="doc">
+<img src="media/lesson-04-box/printer/screen-box1-slot-1a-petg.webp" alt="Экран BOX-1: слот 1A PETG">
+<figcaption class="cap">Перед многоцветом снова цепочка: на экране видны слоты BOX и отдельно Ext. Печать — только когда слоты совпали со Studio.</figcaption>
 </figure>
 <ol class="steps" start="3">
 <li>В Studio до старта запишите оценку расхода модели и отходов смены (как показывает программа) — без выдуманных «норм» из чата.</li>
@@ -393,12 +477,12 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <section id="unsynced">
 <h2>Что не сверено</h2>
 <ul>
-<li><strong>А:</strong> подписи экрана Q2 (слот, цвет, Match); кадр Sync info со слотами 1–4; красные LED.</li>
-<li><strong>Б:</strong> температура/время сушки — только wiki + экран стенда; посадка лотка силикагеля.</li>
-<li><strong>В:</strong> куда падает purge; нужен ли печатный лоток; кадр смены цвета.</li>
-<li><strong>Г1:</strong> карта веб-UI стенда; путь к камере/таймлапсу одним нажатием.</li>
-<li><strong>Г2:</strong> готовый проект Studio для бутерброда; одна фраза камеры; поведение стыка на вашей машине.</li>
-<li><strong>Г3:</strong> посадка Combo/Y; Bed Leveling после Combo; автоподмена катушки; RFID на ваших катушках.</li>
+<li><strong>А:</strong> кнопка Sync info и живые слоты Box на вкладке Принтер сняты; кадр панели «Прутки» <em>после</em> успешного Sync (строки 1–4) — ещё желателен, если на стенде Sync разворачивает панель. Подписи экрана слотов/Match/сушки — сняты.</li>
+<li><strong>Б:</strong> полный цикл сушки «до конца» на стенде; посадка печатного лотка силикагеля на ваш Box.</li>
+<li><strong>В:</strong> куда падает purge на этой машине; кадр живой смены цвета во время печати.</li>
+<li><strong>Г1:</strong> отправка нарезки по сети (Распечатать стол) без IP/пароля в кадре; карта веб-UI/камеры стенда.</li>
+<li><strong>Г2:</strong> готовый проект Studio для бутерброда; одна фраза камеры; поведение стыка.</li>
+<li><strong>Г3:</strong> посадка Combo/Y на живом принтере; Bed Leveling после Combo; автоподмена катушки; RFID на ваших катушках.</li>
 </ul>
 </section>
 
@@ -407,7 +491,7 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <p>Сводки: <code>lessons/04-box-consilium-reply.md</code>, <code>lessons/04-page-consilium-reply.md</code>. План: <code>school-plan-level-04-box.md</code>.</p>
 <ul>
 <li>До выдачи: закрыть «не сверено», прогон А и В, одна фраза камеры для Г2, посадка Combo/Y, фитинги PC4-M6 под Y.</li>
-<li>Сеть для Sync можно дать уже в А; печать по сети — только Г1.</li>
+<li>Сеть для Sync можно дать уже в А; печать по сети — только Г1. Ноутбук и принтер должны быть в одной подсети — иначе Sync info слоты не подтянет (слоты вручную через «+»).</li>
 <li>Осмотр стыка смеси — вместе с ученицей; самостоятельный разлом не просим.</li>
 <li>Дым/огонь: ученица не ищет Stop у горящего принтера — отойти и позвать взрослого (то же правило позже выровнять в L1–L3).</li>
 <li>Перед выдачей этот блок со страницы ученика убрать или свернуть.</li>
@@ -416,7 +500,7 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 
 </main>
 <footer class="page">
-<p>Медиа: <code>school-draft/media/lesson-04-box/</code> (кадры Studio есть; кадры с Box — после подключения). План и консилиум в <code>school-draft/</code>.</p>
+<p>Медиа: <code>school-draft/media/lesson-04-box/</code> (Box, экран Q2, Studio). План и консилиум в <code>school-draft/</code>.</p>
 <p>Живой учебник: <a href="https://sillyhatsonly.github.io/q2/">sillyhatsonly.github.io/q2</a>. Эта страница: <a href="https://sillyhatsonly.github.io/q2/school-draft/level-04-podrobno.html">school-draft/level-04-podrobno.html</a>.</p>
 </footer>
 </div>
