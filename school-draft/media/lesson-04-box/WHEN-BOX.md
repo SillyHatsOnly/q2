@@ -15,7 +15,7 @@ Studio: Local, слоты, Box-sync, multipart, bicolor ready, отправка 
 |---|-------------------|-----------|-------------|
 | 1 | `printer/screen-box-slot-unload.webp` | Полный экран слота с **Unload** (кроп кнопок уже есть) | А, выгрузка |
 | 2 | `box/purge-bin-in-place.webp` | Лоток отходов на **вашем** месте сброса + стрелка/палец «сюда падает» | В, до старта |
-| 3 | `studio/ru-slice-prime-tower.webp` | Предпросмотр нарезки: видна **черновая башня** + справа граммы/время | В, после «Нарезать стол» |
+| 3 | ~~`studio/ru-slice-prime-tower.webp`~~ | **Есть:** `ru-slice-bicolor-prime-tower.webp` (нарезка пары, башня, граммы/1 смена) | В |
 | 4 | `studio/ru-sandwich-30x20x6.webp` | Г2 после «Да»: карточка размера **~30×20×6** (не 30×20×3) | Г2, плитка 1 |
 | 5 | `box/sandwich-joint-cooled.webp` | Остывшая плитка-стык (PETG↓/PLA↑) | Г2, журнал |
 | 6 | `web/ru-status-or-camera-no-ip.webp` | Fluidd/веб: статус **или** камера; **без** адресной строки, IP, пароля, лиц | Г1 |
