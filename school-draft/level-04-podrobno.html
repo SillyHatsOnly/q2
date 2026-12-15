@@ -263,28 +263,32 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <h2>Вечер А. Box и один цвет</h2>
 <p>До Box вы печатали с внешней катушки (EXT). Сегодня впервые — со слота. Новая сложность одна: слот и цвет на экране.</p>
 
+<figure class="doc">
+<img src="media/lesson-04-box/box/box-interior-slots-empty.webp" alt="Открытый Box: четыре слота и ролики">
+<figcaption class="cap">Внутри Box: четыре <strong>слота</strong> (пустые гнёзда), ролики сзади, четыре выходных отверстия спереди — сюда потом войдёт нить.</figcaption>
+</figure>
 <div class="imgrow">
 <figure class="doc">
 <img src="media/lesson-04-box/box/box-on-printer-side.webp" alt="Хаб Box на задней стенке Q2">
-<figcaption class="cap">Где стыкуется Box с принтером: хаб на задней стенке. Ставит и проверяет преподаватель.</figcaption>
+<figcaption class="cap">Хаб на задней стенке принтера. Ставит и проверяет преподаватель — одной по фото не собирать: трубки легко перепутать.</figcaption>
 </figure>
 <figure class="doc">
-<img src="media/lesson-04-box/box/box-interior-slots-empty.webp" alt="Открытый Box: четыре слота и ролики">
-<figcaption class="cap">Внутри Box: четыре <strong>слота</strong> под катушки, ролики сзади, четыре выходных отверстия спереди — сюда потом войдёт нить.</figcaption>
+<img src="media/lesson-04-box/box/tube-hub-routing.webp" alt="Трубки PTFE к хабу">
+<figcaption class="cap">Трубки к хабу. Правило курса: до упора, потом лёгкая обратная тяга — не выходит; не давить и не подпиливать.</figcaption>
 </figure>
 </div>
 <div class="imgrow">
 <figure class="doc">
-<img src="media/lesson-04-box/box/tube-hub-routing.webp" alt="Трубки PTFE к хабу">
-<figcaption class="cap">Как идут трубки к хабу. Правило курса: до упора, потом лёгкая обратная тяга — не выходит; не давить и не подпиливать.</figcaption>
+<img src="media/lesson-04-box/box/slot-closeup-feed.webp" alt="Трубка в фитинге с синим кольцом">
+<figcaption class="cap">Трубка в фитинге до упора. На горячем принтере и во время печати трубки не трогаем.</figcaption>
 </figure>
 <figure class="doc">
-<img src="media/lesson-04-box/box/slot-closeup-feed.webp" alt="Трубка в фитинге с синим кольцом">
-<figcaption class="cap">Трубка в фитинге до упора (синее кольцо). На горячем принтере и во время печати трубки не трогаем.</figcaption>
+<img src="media/lesson-04-box/box/pc4-blue-clip.webp" alt="Синий клипс PC4 на фитинге">
+<figcaption class="cap">Синее кольцо / клипс на фитинге — не снимать «для удобства»; иначе трубка может выскочить.</figcaption>
 </figure>
 </div>
 
-<p><strong>Сборка.</strong> Кабель связи и первое включение питания — только рядом с преподавателем (кабель хаба у Plus4 и у Q2 разный — чужой не «такой же»). Посадку Box и трубки до упора ученица повторяет под его взглядом по уже проверенной схеме; самостоятельно «дощёлкивать» до проверки нельзя. Любой красный после включения — Stop. Порядок подключения диктует преподаватель.</p>
+<p><strong>Сборка.</strong> Первый раз трубки, кабель хаба и питание она делает руками, преподаватель рядом (кабель Plus4 ≠ Q2 — чужой не «такой же»; четыре трубки легко перепутать). Питание — в ту же проверенную розетку, что на уровнях 1–3, не в новый удлинитель. Самостоятельно «дощёлкивать» до его проверки нельзя. Любой красный после включения — Stop. После одной сборки вместе катушку в гнездо и Load по шагам ниже можно самой.</p>
 
 <figure class="doc">
 <img src="media/lesson-04-box/box/box-rear-connected.webp" alt="QIDI Box сверху на Q2: трубки к хабу, питание включено">
@@ -309,10 +313,6 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <li><strong>Задать тип и цвет на экране</strong> (исключение этого урока: в L1–L3 Edit у принтера не трогали). Катушка без чипа цвет сама не сообщает. Откройте слот BOX (<strong>1A–1D</strong>), нажмите <strong>Edit</strong>, выберите тип (например PETG) и цвет, ближе всего похожий на катушку, подтвердите. На экране у слота должен появиться тот же тип/цвет, что вы выбрали. Сегодня <strong>Edit</strong> у слотов Box можно трогать только для этой сверки (и Load/Unload — по шагам ниже). Если пункты меню названы иначе — Stop, к преподавателю: названия сверяют в мастерской.</li>
 <li><strong>Studio</strong>: строка прутка для этого слота. Цвет кружка в программе — не замена номеру слота.</li>
 </ol>
-<figure class="doc">
-<img src="media/lesson-04-box/printer/screen-edit-filament-petg.webp" alt="Экран Edit Filament: Generic PETG и цвет">
-<figcaption class="cap">Проверка 3+ — экран <strong>Edit Filament</strong>: бренд (здесь Generic), тип <strong>PETG</strong>, цвет (синий квадрат + карандаш). Подтвердите — и у слота на BOX-1 появится тот же тип/цвет. Кадр со стенда; у вас пункты меню могут чуть отличаться.</figcaption>
-</figure>
 <div class="imgrow">
 <figure class="doc">
 <img src="media/lesson-04-box/box/label-petg-lake-blue.webp" alt="Этикетка катушки PETG, цвет озёрно-синий">
@@ -320,17 +320,27 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 </figure>
 <figure class="doc">
 <img src="media/lesson-04-box/box/slot-blue-petg-loaded.webp" alt="Синяя катушка PETG в слоте Box, нить в отверстие">
-<figcaption class="cap">Проверка 2 — физический слот: катушка стоит, нить заправлена в выходное отверстие слота.</figcaption>
+<figcaption class="cap">Проверка 2 — физический слот: катушка стоит, кончик нити уже в отверстии слота.</figcaption>
+</figure>
+</div>
+<div class="imgrow">
+<figure class="doc">
+<img src="media/lesson-04-box/printer/screen-edit-filament-petg.webp" alt="Экран Edit Filament: Generic PETG и цвет">
+<figcaption class="cap">Экран <strong>Edit Filament</strong>: тот же тип и цвет, что на этикетке (здесь Generic PETG). Load до Edit не жмите, если в слоте ещё висит прошлый тип. Кадр со стенда; у вас пункты меню могут чуть отличаться.</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/printer/screen-box-slot-load-menu.webp" alt="Экран: меню Load у слота BOX">
+<figcaption class="cap">Меню слота: <strong>Edit</strong> / <strong>Load</strong>. Сначала тип/цвет, потом Load.</figcaption>
 </figure>
 </div>
 <div class="imgrow">
 <figure class="doc">
 <img src="media/lesson-04-box/box/slot-feed-port-led.webp" alt="Отверстие подачи слота и белый индикатор">
-<figcaption class="cap">Индикатор у отверстия слота (звено «слот», wiki QIDI Box). <strong>Белое мигает</strong> — пруток не загружен. <strong>Белое горит ровно</strong> — загружен и ждёт. <strong>Белое медленно «дышит»</strong> — пруток пошёл в принтер. <strong>Красное</strong> — ошибка: Stop и преподаватель. На этом кадре — белое ровное.</figcaption>
+<figcaption class="cap">Индикатор у отверстия после заправки (wiki). <strong>Белое ровное</strong> на этом кадре — загружен и ждёт. Мигает — не загружен; «дышит» — идёт с принтером. <strong>Красное</strong> — не «тоже загружено», а Stop и преподаватель.</figcaption>
 </figure>
 <figure class="doc">
 <img src="media/lesson-04-box/printer/screen-box1-four-slots.webp" alt="Экран Q2: BOX-1 со слотами 1A–1D PETG разных цветов">
-<figcaption class="cap">Проверка 3 — экран: <strong>BOX-1</strong>, слоты 1A–1D с типом PETG и цветами; справа отдельно <strong>EXT</strong> (на экране часто Ext). Влажность — воздух в модуле, не «% воды в прутке». На этом кадре ~31% — так вышло у нас; у вас будет своё число.</figcaption>
+<figcaption class="cap">Проверка 3 — экран: <strong>BOX-1</strong>, слоты 1A–1D с типом PETG и цветами; справа отдельно <strong>EXT</strong>. Влажность — воздух в модуле. На этом кадре ~31% — так вышло у нас; у вас будет своё число.</figcaption>
 </figure>
 </div>
 <div class="imgrow">
@@ -349,18 +359,14 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 
 <h3 id="evening-a-print">Печать 1. Одна мелочь со слота</h3>
 <p>Слот — не EXT. Модель школы: <a href="models/level-04/l4-tag-1color.stl"><code>l4-tag-1color.stl</code></a> — бирка 40×25×2 мм, один цвет, без поддержек (CC0).</p>
-<figure class="doc">
-<img src="media/lesson-04-box/studio/ru-prepare-tag-1color.webp" alt="Бирка l4-tag-1color на столе Q2 в Studio">
-<figcaption class="cap">Studio 2.07 RU, вкладка Подготовка: бирка на столе Q2, размер около 40×25×2. На кадре пока один пруток и без синхронизации Box — слоты Box появятся после Sync с подключённым Box.</figcaption>
-</figure>
 <div class="imgrow">
 <figure class="doc">
 <img src="media/lesson-04-box/studio/ru-box-sync-filaments-tooltip.webp" alt="Подсказка: Синхронизировать список филаментов из BOX">
-<figcaption class="cap">На <strong>Подготовке</strong> у панели «Прутки» — иконка синхронизации с Box. Подсказка: <strong>«Синхронизировать список филаментов из BOX»</strong>. На этом уроке жмёте <strong>только её</strong>.</figcaption>
+<figcaption class="cap">Сюда: на <strong>Подготовке</strong> у «Прутки» — иконка с подсказкой <strong>«Синхронизировать список филаментов из BOX»</strong>. Жмёте <strong>только её</strong>.</figcaption>
 </figure>
 <figure class="doc">
-<img src="media/lesson-04-box/studio/ru-prepare-left-q2-sync-area.webp" alt="Профиль принтера Q2 и синяя кнопка Sync справа">
-<figcaption class="cap">Слева профиль <strong>Q2</strong> — ок. Синяя кнопка <strong>Sync</strong> справа (Sync info) — <strong>не жмите</strong>: на стенде 2.07 иногда закрывает программу. Нужна иконка у «Прутки», кадр слева.</figcaption>
+<img src="media/lesson-04-box/studio/ru-prepare-left-q2-sync-area.webp" alt="Профиль Q2 и синяя Sync info — не сюда">
+<figcaption class="cap"><strong>Не сюда:</strong> синяя <strong>Sync info</strong> справа на стенде 2.07 иногда закрывает программу. Профиль Q2 слева — ок; синхронизация слотов — кадр слева.</figcaption>
 </figure>
 </div>
 <figure class="doc">
@@ -369,22 +375,20 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 </figure>
 <figure class="doc">
 <img src="media/lesson-04-box/studio/ru-filament-panel-after-box-sync.webp" alt="Панель прутков после Sync: PETG в слотах Box">
-<figcaption class="cap">После успешного Sync: в «Прутках» видны цвета Box (здесь Generic PETG синий / фиолетовый / зелёный / красный). Строки слотов Box сами не трогаем и «−» не жмём. Лишнюю <em>ручную</em> строку убирает только преподаватель.</figcaption>
+<figcaption class="cap">После Sync: в «Прутках» цвета Box (здесь ≥2 разных). Строки слотов Box сами не трогаем и «−» не жмём. Лишнюю <em>ручную</em> строку убирает только преподаватель.</figcaption>
 </figure>
-<div class="imgrow">
 <figure class="doc">
-<img src="media/lesson-04-box/printer/screen-box-slot-load-menu.webp" alt="Экран: меню Load у слота BOX">
-<figcaption class="cap">На экране у слота: <strong>Edit</strong> / <strong>Load</strong>. Порядок wiki: нить в отверстие → Edit (тип/цвет) → Load. Холодную нить силой не тяните. Из сопла — чистый цвет этой катушки.</figcaption>
+<img src="media/lesson-04-box/studio/ru-prepare-tag-1color.webp" alt="Бирка l4-tag-1color на столе Q2 в Studio">
+<figcaption class="cap">После Sync — модель на столе: бирка около 40×25×2. Импорт этой STL — в шагах ниже.</figcaption>
 </figure>
 <figure class="doc">
 <img src="media/lesson-04-box/studio/ru-device-box-slots.webp" alt="Кнопки Извлечь, Unload и Load у слота">
-<figcaption class="cap">Те же действия в Studio/устройстве: <strong>Unload</strong> (выгрузка) и <strong>Load</strong>. «Извлечь» — соседний пункт; если неясно — к преподавателю. Холодную нить не тяните.</figcaption>
+<figcaption class="cap">В Studio/устройстве: <strong>Unload</strong> и <strong>Load</strong>. «Извлечь» — соседний пункт; если неясно — к преподавателю. Холодную нить не тяните. Кадр «чистый цвет из сопла» после Load в архиве нет — критерий текстовый: из сопла выходит цвет новой катушки без смеси со старым.</figcaption>
 </figure>
-</div>
 <ol class="steps">
 <li>Импорт: <strong>Файл</strong> → <strong>Импорт</strong> → <code>l4-tag-1color.stl</code>. Принтер <strong>Q2</strong>, сопло <strong>0,4</strong>, пластик с этикетки катушки в слоте.</li>
 <li><strong>Где стоит Box и дверца.</strong> Если Box стоит сверху на крышке — верхнее стекло снять нельзя. Тогда <strong>PLA со слота</strong> в этом положении не печатаем, пока преподаватель не решит иначе (переставить Box рядом или взять PETG со слота на этот заход). <strong>PETG</strong> — стекло обычно на месте; дверцу «как на лодочке» сами не копируете. Дверцу и стекло не угадывайте — диктует преподаватель для вашей машины.</li>
-<li>Загрузка прутка через Box (порядок wiki, сверить названия на вашем экране): вставьте ровный конец нити в выходное отверстие слота <em>вне печати</em> — податчик часто <strong>сам</strong> подхватывает нить и доводит до хаба; это нормально, Load ещё не нажат. Затем <strong>Edit</strong> — тип и цвет по этикетке (кадр Edit выше, в проверках слота). Потом <strong>Load</strong> — подача дальше к соплу. Холодную нить силой не тяните: не пошла — Stop, преподаватель. Индикатор у отверстия: белый ровный — загружен и ждёт; «дышит» — идёт с принтером; красный — Stop. Из сопла чистый цвет этой катушки — слот готов. Выгрузка / смена катушки: на экране могут быть <strong>Unload</strong> и отдельно выход из Box (часто «Извлечь») — кнопки не выдумывать, полный цикл дождаться, холодную не тянуть; хвост после выхода из Box аккуратно уложить. Первую смену типа (PETG→PLA) и сушку — рядом с преподавателем. Смена катушки одного типа — не «смесь типов» (смесь — Г2).</li>
+<li>Загрузка прутка через Box (порядок wiki, сверить названия на экране): вставьте ровный конец в отверстие слота <em>вне печати</em> — податчик часто сам доводит до хаба (Load ещё не нажат). Затем <strong>Edit</strong> под этикетку — <strong>Load до Edit не жмите</strong>, если в слоте ещё прошлый тип. Потом <strong>Load</strong> до сопла. Холодную не тяните; не пошла — Stop. Белый индикатор — ждёт; красный — Stop. Готовность: из сопла цвет этой катушки без смеси (кадра сопла в архиве нет — смотрите глазами). Смена типа на знакомых PLA/PETG с этикетки: <strong>Unload</strong> до конца → <strong>Edit</strong> → <strong>Load</strong> до чистого цвета — делает она, преподаватель <em>рядом, не вместо</em> в первый раз. Только преподаватель: любые свои °C, сушка, застревание, CF / Glow / Silk. Смена катушки одного типа — не «смесь типов» (смесь — Г2).</li>
 <li>Сохраните проект <em>до</em> синхронизации. Принтер в <strong>Local</strong> с зелёной точкой (кадр выше). После включения Box 1–2 минуты может опрашивать слоты — это штатно (wiki: подождите), не лезьте в Sync info. <strong>Sync info на этом уроке не трогаем</strong> — только иконка у «Прутки». Если Studio вылетела — откройте снова. Запасной путь: «+» с преподавателем — и тогда на <strong>Match filament</strong> проверьте, что строка = слот Box, не Ext.</li>
 <li>В Studio сверьте цвет/тип слота с этикеткой (после Sync или вручную). <strong>Нарезать стол</strong>. Нарезку на флешку — синяя стрелка рядом с <strong>Распечатать стол</strong> → <strong>Экспорт стола в файл проекта</strong>, имя латиницей, например <code>pechat-1-box-slot</code>. Флешка — навык L1–L3; в Г1 добавите отправку по сети (не путать с подключением Studio, которое уже сделал преподаватель).</li>
 <li>На <strong>Match filament</strong> должен быть <strong>слот Box</strong> (1A–1D), не EXT. Сверьте с этикеткой и Studio.</li>
@@ -527,15 +531,16 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <ul>
 <li>В списке <strong>Модели</strong> одна строка, части не внутри → раскрыть объект (5.2): две части <code>…-base</code> / <code>…-top</code>.</li>
 <li>Части рядом врозь / размер не 40×30×2,4 / «висит» → Ctrl+Z или удалить, импортировать оба → <strong>Да</strong> (врезка выше + шаг 4).</li>
-<li>Назначили цвета, а в предпросмотре нарезки править нельзя / цвет не меняется → вернитесь на <strong>Подготовку</strong>, поправьте «Прут.», нарежьте снова (не в предпросмотре).</li>
-<li>Номер прутка не меняется → выделен объект, а не часть: раскройте сборку, щёлкните вложенную строку.</li>
-<li>В «Прутках» нет нужных цветов → Sync из <a href="#evening-a-print">вечера А</a> или «+» только с преподавателем; на Match filament строка должна быть слотом Box.</li>
-<li>На столе / в нарезке оба одного цвета → пруток у частей 1 и 2 (5.3–5.4), потом нарезать снова.</li>
-<li><strong>Match filament</strong> показывает Ext → слоты 1A–1D и <a href="#evening-a-slot">четыре проверки</a> <em>для каждого</em> цвета.</li>
-<li>Studio закрылась при синхронизации → Sync вечера А, не импорт пары.</li>
-<li>Времени в нарезке больше, чем готовы ждать → не стартовать (шаг 8).</li>
+<li>Назначили цвета, а в предпросмотре править нельзя / цвет не меняется → <strong>Подготовка</strong>, «Прут.», нарезать снова.</li>
+<li>В «Прут.» разные номера, а смен в нарезке 0 → назначение не применилось: снова части 1 и 2, нарезать.</li>
+<li>Башню сдвинули / деталь «не на столе» → башню не двигаем; вернитесь к шагу 6.</li>
+<li>Номер прутка не меняется → выделен объект, не часть: раскройте сборку.</li>
+<li>В «Прутках» нет нужных цветов → Sync из <a href="#evening-a-print">вечера А</a> или «+» с преподавателем; Match filament = слот Box.</li>
+<li>На столе / в нарезке оба одного цвета → прутки 1 и 2 (5.3–5.4), нарезать снова.</li>
+<li><strong>Match filament</strong> = Ext → слоты и <a href="#evening-a-slot">четыре проверки</a> <em>для каждого</em> цвета.</li>
+<li>Studio закрылась при Sync → вечер А, не импорт пары.</li>
 </ul>
-<p>Скрин ошибки целиком → Stop → преподаватель. Башню, температуру и purge наугад не крутите.</p>
+<p><b>Короткий сброс:</b> удалите объекты → импортируйте оба файла разом → <strong>Да</strong> → низ на 1, верх на 2 → нарежьте снова. Температуру и башню не трогайте. Высота не около 2,4&nbsp;мм — Stop, преподаватель. Скрин целиком, если не ясно.</p>
 </div>
 
 <ol class="steps" start="9">
