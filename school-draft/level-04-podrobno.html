@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+ try { document.documentElement.classList.add("js"); } catch (e) {}
+})();
+</script>
+<title>Уровень 4 подробно · школа QIDI Q2</title>
+<meta name="robots" content="noindex">
+<style>
+
+:root {
+ --bg: #f3efe6; --paper: #faf7f2; --nav: #efeae1; --ink: #1c1915; --muted: #5c564c;
+ --line: #d9d0c2; --accent: #0e5f5c; --accent-soft: #e5f1f0; --warn: #7a4e08; --warn-soft: #f8efd8;
+ --stop: #7f2430; --stop-soft: #f8e6e8; --ok: #1d5c32; --ok-soft: #e5f2ea; --img-bg: #fff;
+ color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+ margin: 0; background: var(--bg); color: var(--ink);
+ font: 17px/1.55 Georgia, "Liberation Serif", "Noto Serif", "Times New Roman", serif;
+ font-synthesis: none; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+.layout {
+ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px) minmax(0, 1fr);
+ column-gap: 0; min-height: 100vh; width: 100%; max-width: 100%; margin: 0; padding: 0 16px;
+}
+nav {
+ grid-column: 1; justify-self: end; width: 100%; max-width: 240px; box-sizing: border-box;
+ position: sticky; top: 0; height: 100vh; overflow: auto; padding: 22px 20px 40px 0;
+ border-right: 1px solid var(--line); background: var(--bg);
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; line-height: 1.35;
+}
+nav strong { display: block; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+nav a { display: block; color: var(--ink); text-decoration: none; padding: 5px 0; }
+nav a.sub { padding-left: 12px; font-size: 12.5px; color: var(--muted); }
+nav a:hover, nav a.on { color: var(--accent); }
+nav a.on { font-weight: 650; }
+nav .g { margin: 14px 0 2px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+main { grid-column: 2; max-width: none; width: 100%; min-width: 0; padding: 36px 8px 80px 28px; overflow-x: clip; }
+h1, h2, h3 { font-weight: 700; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: 26px; line-height: 1.2; margin: 48px 0 12px; padding-top: 12px; }
+h3 { font-size: 19px; margin: 26px 0 8px; }
+p, li { font-size: 17px; }
+.lede { font-size: 19px; color: var(--muted); }
+.meta { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); }
+.banner {
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px;
+ background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line);
+ padding: 10px 12px; margin: 0 0 18px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+.b { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); }
+.b.off { background: var(--accent-soft); color: var(--accent); border-color: #b7d6d4; }
+.b.ok { background: var(--ok-soft); color: var(--ok); border-color: #b7d8c4; }
+.b.chat { background: var(--warn-soft); color: var(--warn); border-color: #ead7a4; }
+.legend {
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted);
+ margin: 0 0 18px; max-width: 42rem;
+}
+.call { border: 1px solid #ead7a4; background: var(--warn-soft); padding: 12px 14px; margin: 14px 0; }
+.call.warn { background: var(--warn-soft); border-color: #ead7a4; }
+.call > :first-child { margin-top: 0; }
+.call > :last-child { margin-bottom: 0; }
+.banner { background: var(--warn-soft); color: var(--ink); border-color: #ead7a4; font-size: 15px; }
+.checkpoint { margin: 14px 0 22px; padding: 8px 12px; border-left: 3px solid var(--ok); background: var(--ok-soft); }
+figure { margin: 16px 0 20px; }
+figcaption, .cap { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
+img { max-width: 100%; height: auto; }
+main p { margin: 0 0 0.85rem; }
+ol.steps { margin: 10px 0 14px; padding-left: 1.6rem; }
+ol.steps > li { margin: 10px 0; padding-left: 0.35rem; }
+main ul { list-style: none; padding-left: 0; margin: 10px 0 14px; }
+main ul > li { position: relative; padding-left: 1.55em; margin: 8px 0; }
+main ul > li::before { content: "○"; position: absolute; left: 0.1em; top: 0; color: var(--accent); }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em; }
+.facts, .grid2 {
+ display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;
+ margin: 14px 0 18px; font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.facts div, .grid2 div { border: 1px solid var(--line); background: var(--paper); padding: 10px 12px; }
+.facts b, .grid2 b { display: block; font-size: 12px; color: var(--muted); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
+.facts span, .grid2 span { display: block; font-size: 15px; line-height: 1.35; }
+figure.doc { margin: 16px 0 22px; position: relative; max-width: 100%; overflow: visible; }
+figure.doc img, .imgrow img {
+ display: block; width: 100%; max-width: 100%; height: auto;
+ border: 1px solid var(--line); background: var(--img-bg);
+ cursor: zoom-in; object-fit: contain; object-position: center;
+}
+.imgrow, .imgrow.screens {
+ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+ margin: 14px 0 18px; align-items: stretch; max-width: none;
+}
+.imgrow.one { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+.imgrow figure { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+.imgrow:not(.one) figure > img {
+ width: 100%; height: 220px; max-height: none; flex-shrink: 0;
+ object-fit: contain; object-position: center; background: var(--img-bg);
+}
+.imgrow .cap, .imgrow figcaption { font-variant-numeric: tabular-nums; margin-top: 8px; }
+#bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 9; }
+#tog { display: none; font: inherit; width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid var(--line); background: var(--paper); }
+#toTop {
+ position: fixed; right: 14px; bottom: 18px; z-index: 20; width: 48px; height: 48px; border-radius: 50%;
+ border: 1px solid var(--line); background: var(--accent-soft); color: var(--accent);
+ font: 650 22px/1 "Segoe UI", Helvetica, Arial, sans-serif; cursor: pointer;
+ opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease;
+}
+#toTop.show { opacity: 1; pointer-events: auto; transform: none; }
+#lb {
+ display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(20, 18, 14, 0.88);
+ align-items: center; justify-content: center; padding: 24px 16px 40px; box-sizing: border-box;
+}
+#lb.open { display: flex; flex-direction: column; }
+#lb[hidden] { display: none !important; }
+#lb .lb-top {
+ display: flex; justify-content: space-between; align-items: center; gap: 12px;
+ width: min(1100px, 100%); margin: 0 auto 10px;
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #f3efe6; font-size: 14px;
+}
+#lb .lb-top button, #lb .lb-nav button {
+ font: inherit; cursor: pointer; border: 1px solid #9a9080; background: #2a2620; color: #f3efe6; padding: 6px 12px;
+}
+#lb .lb-stage { display: flex; flex: 1; min-height: 0; width: min(96vw, 1400px); margin: 0 auto; overflow: auto; }
+#lb img {
+ display: block; margin: auto; width: auto; height: auto; max-width: none; max-height: none;
+ background: #fff; border: 1px solid #7a7265; cursor: default; object-fit: contain; object-position: center;
+}
+#lb img.fit { max-width: min(94vw, 1400px); max-height: min(78vh, 100%); }
+#lb img.native { max-width: none; max-height: none; }
+#lb .lb-nav { display: flex; flex-wrap: wrap; gap: 8px; width: min(1100px, 100%); margin: 10px auto 0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+#lb .lb-nav button.on { background: #4a4034; border-color: #c9b89a; }
+footer.page {
+ grid-column: 2; max-width: none; width: 100%; padding: 0 8px 48px 28px;
+ font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted);
+ border-top: 1px solid var(--line); margin-top: 24px;
+}
+@media (max-width: 1240px) and (min-width: 901px) {
+ .layout { grid-template-columns: 240px minmax(0, 1fr); }
+ nav { justify-self: stretch; max-width: none; }
+ main, footer.page { grid-column: 2; }
+}
+@media (max-width: 900px) {
+ .layout { grid-template-columns: minmax(0, 1fr); padding: 0; }
+ nav {
+ grid-column: 1; justify-self: stretch; width: auto; max-width: none; position: relative; height: auto;
+ border-right: 0; border-bottom: 1px solid var(--line); background: var(--nav); padding: 16px;
+ }
+ main, footer.page { grid-column: 1; padding: 24px 16px 64px; }
+ #tog { display: block; }
+ html.js nav:not(.open) #toc a, html.js nav:not(.open) #toc .g { display: none; }
+ .imgrow, .imgrow.screens, .imgrow.one { grid-template-columns: minmax(0, 1fr); }
+ .imgrow:not(.one) figure > img { height: auto; max-height: min(70vw, 420px); }
+ h1 { font-size: 28px; } h2 { font-size: 22px; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+.call.stop { border-color: #e3b8be; background: var(--stop-soft); }
+.photo { margin: 14px 0; padding: 12px 14px; border: 1px dashed #c4a35a; background: #fffdf5; font-size: 15px; color: var(--muted); font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.photo b { color: var(--warn); }
+.term { margin: 12px 0 16px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--paper); font-size: 15px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.words { font-size: 16px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+.words b { color: var(--accent); }
+.words p { margin: 0 0 12px; }
+ol.qlist { font-size: 16px; padding-left: 1.3rem; }
+ol.qlist li { margin: 0 0 8px; }
+ul.tight li { margin: 0 0 6px; }
+details.leader { margin: 28px 0 0; border: 1px solid var(--line); background: var(--paper); padding: 10px 14px; font-size: 14px; color: var(--muted); font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+details.leader summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+details.leader li { margin: 0 0 8px; }
+kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; border: 1px solid var(--line); background: var(--paper); padding: 0 5px; border-radius: 3px; }
+
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<button type="button" id="toTop" aria-label="В начало страницы" title="В начало">↑</button>
+<div class="layout">
+<nav id="nav">
+<button type="button" id="tog">Содержание</button>
+<div class="nav-inner">
+<strong>Уровень 4 · Box</strong>
+<a href="#top">Старт</a>
+<a href="#words">Слова урока</a>
+<a href="#need">Что понадобится</a>
+<div class="g">Вечера</div>
+<a href="#evening-a">А. Box и один цвет</a>
+<a class="sub" href="#evening-a-gates">Gates</a>
+<a class="sub" href="#evening-a-slot">Слот и цвет</a>
+<a class="sub" href="#evening-a-print">Печать 1</a>
+<a href="#evening-b">Б. Сушка и силикагель</a>
+<a href="#evening-v">В. Многоцвет PETG</a>
+<a href="#evening-g1">Г1. Сеть и веб</a>
+<a href="#evening-g2">Г2. PETG + PLA</a>
+<a href="#evening-g3">Г3. Combo и Y</a>
+<a href="#journal">Журнал и зачёт</a>
+<a href="#unsynced">Что не сверено</a>
+<a href="#teacher">Для преподавателя</a>
+</div>
+</nav>
+<main id="top">
+<div class="banner">Черновик школы · страница не входит в живой учебник. Живой сайт учебника этой страницей не правят. Каркас после консилиума Box; кадры и точные подписи кнопок — после съёмки.</div>
+<p class="meta">Школа QIDI Q2 · уровень 4 · QIDI Box · подробный маршрут</p>
+<h1>QIDI Q2 + Box: слоты, сушка, многоцвет, сеть</h1>
+<p class="lede">На прошлом уровне вы печатали с внешней катушки и убирали её в пакет. Сегодня Box становится частью вечера: слоты, цвет на экране принтера, сушка, разноцветный PETG, отправка по сети и две детали под Combo. Fusion сегодня не открываем — он уровень 5.</p>
+<div class="badges">
+<span class="b ok">План после консилиума B</span>
+<span class="b ok">Учебные STL А/В/Г2 готовы</span>
+<span class="b chat">Кадры с Box на принтере — ждут подключения</span>
+<span class="b chat">Объём не ужимаем</span>
+</div>
+<div class="call warn">
+<p><b>Преподаватель</b> — кто ведёт курс или дал принтер и эту страницу.</p>
+<p>Застряли — покажите экран, разберите вместе. Урок из-за этого не закрывают.</p>
+<p>Дым, горелый запах или огонь — нажмите <strong>Stop</strong>, к соплу не лезьте, отойдите и сразу скажите преподавателю.</p>
+</div>
+<p>Текст идёт рядом с экраном: куда нажать, что должно появиться и зачем. Жирным — то, что надо найти глазами. Подписи Studio и экрана Q2+Box мы ещё сверяем на стенде: если у вас слово другое, запишите «у меня это называется …» и ищите по месту.</p>
+<p>Это не один вечер. Удобная раскладка: <strong>А</strong> (Box и один цвет) → <strong>Б</strong> (сушка и силикагель) → <strong>В</strong> (многоцвет PETG) → <strong>Г1</strong> сеть → <strong>Г2</strong> смесь типов → <strong>Г3</strong> кронштейн и Y. Заходы можно растягивать на несколько дней. Блоки не выкидываем.</p>
+
+<h2 id="words">Слова урока</h2>
+<ul>
+<li><strong>Слот Box</strong> — физическое гнездо 1–4 на коробке, куда стоит катушка.</li>
+<li><strong>EXT</strong> — внешняя катушка, не через слот Box.</li>
+<li><strong>Слот на экране</strong> — номер на дисплее Q2; цвет на экране — только подпись к слоту, не «магия Studio».</li>
+<li><strong>Отходы смены</strong> (на экране может быть purge) — пластик, который принтер выплёвывает при смене цвета. Это ожидаемый расход, не поломка.</li>
+<li><strong>Сушка в Box</strong> — нагрев воздуха в коробке по процедуре на экране. Число влажности на экране — про воздух в модуле, не «% воды в прутке».</li>
+<li><strong>Match filament</strong> — экран перед печатью: откуда реально кормить (слот или EXT).</li>
+<li><strong>Кронштейн Combo</strong> и <strong>Y-обход</strong> — детали для одновременной установки Box и внешней катушки / обхода хаба. Ставит преподаватель.</li>
+</ul>
+<p><strong>Шаблон журнала:</strong> дата · слот / этикетка / Studio · что печатала · что увидела.</p>
+
+<h2 id="need">Что понадобится</h2>
+<ul>
+<li>Q2 с QIDI Box; PLA и несколько цветов PETG ученицы (габариты катушек — в gates А);</li>
+<li>компьютер с Studio 2.07 RU и домашняя сеть (настраивает преподаватель);</li>
+<li>флешка FAT32 — навык из L1–L3 остаётся;</li>
+<li>журнал; лоток или место под отходы смены <em>до</em> многоцвета;</li>
+<li>индикаторный силикагель <strong>без кобальта</strong> (не токсичный синий «классический»), по вашей упаковке;</li>
+<li>учебные STL школы для А/В/Г2 — в <a href="models/level-04/">models/level-04/</a>; чужие модели (лоток силикагеля, Combo, Y) качаете сами со ссылок ниже (STL в репозиторий школы не кладём).</li>
+</ul>
+<p>Список и лицензии: <a href="models/level-04/README.md">models/level-04/README.md</a>.</p>
+
+<section id="evening-a">
+<h2>Вечер А. Box и один цвет</h2>
+<p>Зачем: впервые печать со слота, не с EXT. Новая сложность одна — слот и цвет на экране.</p>
+
+<h3 id="evening-a-gates">Gates до печати</h3>
+<ol class="steps">
+<li>Прошивку принтера и готовность Box к работе проверяет <strong>преподаватель</strong> (актуальная прошивка до Box — требование QIDI).</li>
+<li>На корпусе Box <strong>не должно быть красных индикаторов</strong>. Хоть один красный — Stop, не печатаем, зовём преподавателя.</li>
+<li>Катушка: не голый картон без адаптера; ширина и диаметр — по заметкам QIDI Box (сверить на стенде). Не подходит — не силовать, взять другую или адаптер с преподавателем.</li>
+<li>Физическое подключение кабеля и трубок делает преподаватель. Ученица смотрит и записывает: «Box на месте».</li>
+</ol>
+<p class="checkpoint"><strong>Можно дальше, если</strong> красных ламп нет, Box стоит, в журнале есть строка про gates.</p>
+
+<h3 id="evening-a-slot">Слот и цвет на экране</h3>
+<p>Три места — три разных слова. Печать не стартует, пока номер слота не совпал.</p>
+<ol class="steps">
+<li><strong>Этикетка</strong> катушки: материал, цвет словами (например «озёрно-синий»).</li>
+<li><strong>Физический слот</strong> на Box: куда поставили катушку (1–4).</li>
+<li><strong>Экран Q2</strong>: тот же номер слота, тип и цвет-подпись. [кадр — не сверено]</li>
+<li><strong>Studio</strong>: строка прутка для этого слота. Цвет кружка в программе — не замена номеру слота.</li>
+</ol>
+<p>В журнал одной строкой: «гнездо N, на экране …, в Studio …». Пока три не совпали — <strong>Print</strong> не нажимаем.</p>
+<div class="call warn"><p><b>Не сверено.</b> Автозаполнение по чипу/NFC — только если подтверждено на ваших катушках. Иначе цвет и тип задаёте вручную — это нормально, не поломка.</p></div>
+<p class="checkpoint"><strong>Можно дальше, если</strong> в журнале заполнены три колонки и на экране видно слот, а не только EXT.</p>
+
+<h3 id="evening-a-print">Печать 1. Одна мелочь со слота</h3>
+<p>Зачем: слот ≠ EXT. Модель школы: <a href="models/level-04/l4-tag-1color.stl"><code>l4-tag-1color.stl</code></a> — бирка 40×25×2 мм, один цвет, без поддержек.</p>
+<figure class="doc">
+<img src="media/lesson-04-box/studio/ru-prepare-tag-1color.webp" alt="Бирка l4-tag-1color на столе Q2 в Studio">
+<figcaption class="cap">Studio 2.07 RU, вкладка Подготовка: бирка на столе Q2, размер около 40×25×2. На кадре пока один пруток и без синхронизации Box — слоты Box появятся после Sync с подключённым Box.</figcaption>
+</figure>
+<figure class="doc">
+<img src="media/lesson-04-box/studio/ru-filament-panel-no-box.webp" alt="Панель прутков без синхронизации Box">
+<figcaption class="cap">Панель «Прутки» до Sync с Box: одна строка. После подключения Box и Sync info здесь должны появиться слоты 1–4 — этот кадр снимем снова.</figcaption>
+</figure>
+<ol class="steps">
+<li>Импорт: <strong>Файл</strong> → <strong>Импорт</strong> → <code>l4-tag-1color.stl</code>. Принтер <strong>Q2</strong>, сопло <strong>0.4</strong>, пластик с этикетки катушки в слоте (на учебной съёмке часто PLA/PETG Generic).</li>
+<li>Загрузка прутка <strong>через Box</strong> по экрану принтера. Холодную нить силой не тяните.</li>
+<li>В Studio после Sync info сверьте цвет/тип слота с этикеткой. Нарежьте стол. Экспорт на флешку латиницей, например <code>pechat-1-box-slot</code> (флешка на этом вечере ок).</li>
+<li>На <strong>Match filament</strong> должен быть <strong>слот</strong>, не EXT. Сфотографируйте экран. [кадр принтера — после подключения Box]</li>
+<li>Первый слой смотрите рядом. Stop — как на уровнях 2–3: высоту не крутить, сопло не трогать, тот же файл; второй Stop — к преподавателю.</li>
+</ol>
+<p class="checkpoint"><strong>Можно дальше, если</strong> деталь целая и в журнале «печатала со слота N».</p>
+</section>
+
+<section id="evening-b">
+<h2>Вечер Б. Сушка, силикагель, теория типов</h2>
+<p>Зачем: долгий многоцвет на сырой катушке свалит вину на «многоцвет», хотя дело в воде. Сначала хранение и сушка.</p>
+<ol class="steps">
+<li>Напечатайте лоток силикагеля под Box. Ученик качает сам: <a href="https://www.printables.com/model/1386559-high-capacity-desiccant-bin-for-qidi-box-updated">Printables 1386559</a> (R985) — два комплекта; запас <a href="https://www.printables.com/model/1388421-qidi-box-desiccant-container">1388421</a> (Valentin). License на странице в день скачивания. Материал — по автору (часто не PLA: Box греется). Посадка на вашем Box — с преподавателем; не давится — не подпиливать.</li>
+<li><strong>Хранение</strong> и <strong>активная сушка</strong> — разные вещи. Силикагель поддерживает суше внутри; сушка Box греет воздух по процедуре на экране.</li>
+<li>Перед сушкой: выгрузить прутки из податчиков, как требует экран/wiki. PLA не оставлять в Box на цикле сушки PETG. Крышку — по процедуре стенда; заднее отверстие влаги — только как в инструкции после сверки.</li>
+<li>Первую сушку включает <strong>преподаватель</strong>. Ручной набор «своих °C» — не этот урок. Руки в горячий Box до остывания по таймеру — нельзя.</li>
+<li>Индикаторный силикагель: цвета <strong>с вашей упаковки</strong> (фото этикетки в журнал). Не писать универсальное «синий сухой». Кобальтовый токсичный синий не берём. Регенерацию, если на упаковке духовка/печь, <strong>в этом курсе не делаем — меняем пакетик</strong>. Иначе — только преподаватель по упаковке.</li>
+<li>Число влажности на экране Box пишите как «показал экран», не как «в прутке N%».</li>
+<li>Теория: два PETG разных цветов — это <strong>цвета</strong>. PETG и PLA — уже <strong>типы</strong>. Многоцвет вечером В ≠ смесь типов вечером Г2.</li>
+</ol>
+<p class="checkpoint"><strong>Можно дальше, если</strong> лоток на месте (или сбой записан), в журнале есть сушка/индикатор и своими словами «цвет ≠ тип».</p>
+</section>
+
+<section id="evening-v">
+<h2>Вечер В. Разноцветный PETG</h2>
+<p>Зачем: смена цвета и отходы смены на практике. Только PETG разных цветов — не смесь с PLA.</p>
+<ol class="steps">
+<li>До старта поставьте лоток/место под отходы сзади/у жёлоба. Куда падает сброс на <em>этой</em> машине — [не сверено]. Горячие куски не трогать.</li>
+<li>Первая модель школы: <a href="models/level-04/l4-bicolor-base.stl"><code>l4-bicolor-base.stl</code></a> + <a href="models/level-04/l4-bicolor-top.stl"><code>l4-bicolor-top.stl</code></a> — низ одним PETG, верх другим (<strong>мало смен</strong>). Импортируйте оба; если Studio спросит «единую модель из нескольких частей» — обычно <strong>Да</strong>. Назначьте разные слоты/цвета. Модель «цвет каждый слой» в первый раз не брать.</li>
+</ol>
+<figure class="doc">
+<img src="media/lesson-04-box/studio/ru-bicolor-two-bodies.webp" alt="Диалог: модель из нескольких частей">
+<figcaption class="cap">При импорте двух STL Studio спрашивает: загрузить как единую модель из нескольких частей. Для bicоlor обычно «Да». Кадр слотов после Sync с Box снимем отдельно.</figcaption>
+</figure>
+<ol class="steps" start="3">
+<li>В Studio до старта запишите оценку расхода модели и отходов смены (как показывает программа) — без выдуманных «норм» из чата.</li>
+<li>Сверьте слоты: номер главный. Печать не стартует при рассинхроне.</li>
+<li>Первую смену цвета смотрите рядом. Из комнаты не уходите. Проветривайте.</li>
+<li>Грязный шов на стыке цветов в начале нового цвета — часто норма, не «бракованная катушка». Нитки/пузыри — в журнал как «видело», не диагноз влажности.</li>
+<li>Катушка кончилась посреди печати — Stop, на горячую сами не перезаправляем, преподаватель. Не предполагать автоподмену, пока не сверено.</li>
+</ol>
+<p class="checkpoint"><strong>Можно дальше, если</strong> смена цвета видна на детали, слоты в журнале, отходы в лотке.</p>
+</section>
+
+<section id="evening-g1">
+<h2>Вечер Г1. Сеть, веб, кадр</h2>
+<p>Зачем: новый канал доставки файла. Флешка навыком остаётся. Модель — уже знакомая одноцветная (из А или лоток), чтобы не смешивать сбой сети со сбоем геометрии.</p>
+<ol class="steps">
+<li>Сеть и пароль настраивает преподаватель. Wi‑Fi у Q2 — 2,4 ГГц; если сети не видно — не «сломанный урок», разбираете вместе.</li>
+<li>Отправьте нарезку из Studio по сети. На <strong>Match filament</strong> снова слот или EXT — как задумано.</li>
+<li>Веб: можно смотреть статус, камеру, таймлапс/кадр. <strong>Нельзя:</strong> Configuration, Console, макросы, SSH, обновление с веба, ручной нагрев и движение осей с веба, смена пароля, публикация IP.</li>
+<li>Если веб просит логин — Stop, скриншот, преподаватель; пароль сама не вводит.</li>
+<li>Кадр/клип: адресную строку и поле пароля закрыть стикером или кропом <em>до</em> съёмки. В кадре нет лиц и домашних документов.</li>
+<li>Сеть не отменяет первый слой, Bed Leveling и Match filament.</li>
+</ol>
+<p class="checkpoint"><strong>Можно дальше, если</strong> отправка прошла и есть кадр без IP/пароля (или сбой разобран с преподавателем).</p>
+</section>
+
+<section id="evening-g2">
+<h2>Вечер Г2. Смесь PETG + PLA</h2>
+<p>Зачем: увидеть стык двух типов. Это эксперимент, не рецепт «идеально срастётся».</p>
+<ol class="steps">
+<li><strong>Обязательно:</strong> файлы <a href="models/level-04/l4-sandwich-lower.stl"><code>l4-sandwich-lower.stl</code></a> (PETG) и <a href="models/level-04/l4-sandwich-upper.stl"><code>l4-sandwich-upper.stl</code></a> (PLA): 30×20×3 мм каждый. В Studio поставьте верх на Z=3 мм над низом (или сложите в один стол двумя телами). Без замка и без нагрузки.</li>
+<li><strong>По желанию:</strong> вторая плитка с обратным порядком (PLA снизу, PETG сверху), если нужна вторая строка в журнале или первая разошлась по стыку.</li>
+<li>Камера (дверца / верх / стол): <strong>одна фраза после прогона автора</strong>. Сейчас в текст не гадаем — два правила PLA и PETG спорят; компромисс снимут с машины.</li>
+<li>Первый слой смеси — рядом с преподавателем. Проветривание.</li>
+<li>После остывания: попробовать разломить <em>от себя</em>, не к лицу. В журнал одно из трёх: «разошлось по стыку» / «сломалось внутри слоя» / «не разошлось». Что снизу, что сверху — обязательно.</li>
+<li>Смешанные материалы — только на этой плитке, никогда на станочных деталях Г3.</li>
+</ol>
+<p class="checkpoint"><strong>Можно дальше, если</strong> обязательная плитка есть и стык записан честно.</p>
+</section>
+
+<section id="evening-g3">
+<h2>Вечер Г3. Кронштейн Combo и Y-обход</h2>
+<p>Зачем: понять два пути подачи. Печатаете вы; ставит и проверяет ход головы — преподаватель. Y — самодельная переделка, не штатный режим wiki: штатный EXT (трубка хаба, отключение Box) должен быть понятен как запасной путь.</p>
+<ol class="steps">
+<li>Напечатайте кронштейн и Y, один материал на деталь, лицензия в журнал. Ссылки: кронштейн Combo Q2 — <a href="https://www.printables.com/model/1494002-qidi-q2-q2c-spool-holder-and-box-hub-bracket">Printables 1494002</a> (Stur0067, лучше PETG); Y — <a href="https://www.printables.com/model/1413138-bowden-y-splitter-for-qidi-box-ams-pc4-m6">1413138</a> (GoodHope, PC4-M6); при необходимости смещение хаба — <a href="https://www.printables.com/model/1627564-qidi-box-hub-offsetter">1627564</a>.</li>
+<li><strong>Нельзя:</strong> ставить на горячий или движущийся принтер; резко гнуть трубки; два прутка доведённых до Y сразу; Match «наугад»; тянуть холодную нить; подпиливать посадку «на глаз».</li>
+<li>После установки: холостой ход головы по столу (ведёт преподаватель). Стук/задевание — Stop.</li>
+<li>Перед любой печатью вслух и в журнал: «сейчас Box» или «сейчас EXT», сверка на Match filament.</li>
+<li>Красный LED на Box — Stop, не чинить самим.</li>
+<li><strong>Если не вышло:</strong> Stop → не тянуть → фото → преподаватель → откат на штатный EXT / флешку без Combo. Это не провал уровня.</li>
+<li>Мостик к Fusion: запишите 1–2 мелких неудобства посадки («сюда бы чуть сместить отверстие») — живой запрос на уровень 5.</li>
+</ol>
+<p class="checkpoint"><strong>Можно дальше, если</strong> обе детали напечатаны (или сбой разобран) и в журнале есть режим Box/EXT.</p>
+</section>
+
+<section id="journal">
+<h2>Сводка в журнале</h2>
+<ol class="steps">
+<li>Gates А и строка слот/этикетка/Studio.</li>
+<li>Печать со слота; сушка/индикатор; многоцвет и отходы.</li>
+<li>Сеть + кадр без секретов.</li>
+<li>Стык PETG→PLA (и обратный, если был).</li>
+<li>Combo/Y или разбор; «сейчас Box/EXT»; 1–2 неудобства посадки.</li>
+</ol>
+<p><strong>Уровень закрыт,</strong> когда заходы А–Г3 сделаны или сбои разобраны с преподавателем. Fusion не открывали. Сопло руками не трогали.</p>
+<p>Прошлый урок: <a href="level-03-podrobno.html">level-03-podrobno.html</a>. Дальше: уровень 5 — Fusion, не сегодня.</p>
+</section>
+
+<section id="unsynced">
+<h2>Что не сверено</h2>
+<ul>
+<li>Подписи Studio 2.07 RU и экрана: цвет слота, сушка, сеть, Match.</li>
+<li>Карта веб-UI стенда; путь таймлапса одним нажатием.</li>
+<li>Куда падает purge; нужен ли печатный лоток.</li>
+<li>Температура/время сушки — только после wiki + экран стенда.</li>
+<li>URL и посадка моделей (лоток, многоцвет, Combo, Y).</li>
+<li>Поведение стыка и компромисс дверца/стекло/стол для смеси.</li>
+<li>Bed Leveling после Combo; автоподмена катушки; NFC на ваших катушках.</li>
+</ul>
+</section>
+
+<section id="teacher">
+<h2>Для преподавателя (не для выдачи ученику как зачёт)</h2>
+<p>Сводка консилиума: <code>lessons/04-box-consilium-reply.md</code>. План: <code>school-plan-level-04-box.md</code>.</p>
+<ul>
+<li>До выдачи: закрыть список «не сверено», прогон А и В, одна фраза камеры для Г2, посадка Combo/Y.</li>
+<li>Этот блок перед выдачей со страницы ученика убрать или оставить только автору.</li>
+</ul>
+</section>
+
+</main>
+<footer class="page">
+<p>Медиа: <code>school-draft/media/lesson-04-box/</code> (пока пусто). План и консилиум в <code>school-draft/</code>.</p>
+<p>Живой учебник: <a href="https://sillyhatsonly.github.io/q2/">sillyhatsonly.github.io/q2</a>. Эта страница: <a href="https://sillyhatsonly.github.io/q2/school-draft/level-04-podrobno.html">school-draft/level-04-podrobno.html</a>.</p>
+</footer>
+</div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Просмотр изображения" hidden>
+ <div class="lb-top">
+ <span id="lb-cap"></span>
+ <button type="button" id="lb-close">Закрыть · Esc</button>
+ </div>
+ <div class="lb-stage"><img id="lb-img" class="fit" alt=""></div>
+ <div class="lb-nav">
+ <button type="button" id="lb-prev">← Предыдущая</button>
+ <button type="button" id="lb-next">Следующая →</button>
+ <button type="button" id="lb-fit" class="on">Вписать в экран</button>
+ <button type="button" id="lb-native">Размер 1:1 (пиксели)</button>
+ <button type="button" id="lb-open">Открыть файл отдельно</button>
+ </div>
+</div>
+<script>
+(() => {
+ const btn = document.getElementById("toTop");
+ if (!btn) return;
+ const threshold = () => Math.max(420, Math.round(window.innerHeight * 0.7));
+ function sync() { btn.classList.toggle("show", window.scrollY > threshold()); }
+ btn.addEventListener("click", () => {
+ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+ });
+ addEventListener("scroll", sync, { passive: true });
+ addEventListener("resize", sync, { passive: true });
+ sync();
+})();
+</script>
+<script>
+(() => {
+ const nav = document.querySelector("nav");
+ const tog = document.getElementById("tog");
+ if (tog && nav) {
+ function setNavOpen(open) {
+ nav.classList.toggle("open", open);
+ tog.setAttribute("aria-expanded", open ? "true" : "false");
+ }
+ tog.onclick = () => setNavOpen(!nav.classList.contains("open"));
+ nav.addEventListener("click", e => { if (e.target.closest("a")) setNavOpen(false); });
+ }
+ const bar = document.getElementById("bar");
+ const links = [...document.querySelectorAll("nav a[href^='#']")];
+ const heads = links.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
+ function onScroll() {
+ if (bar) {
+ const h = document.documentElement;
+ const max = h.scrollHeight - h.clientHeight;
+ bar.style.width = max > 0 ? (100 * h.scrollTop / max) + "%" : "0";
+ }
+ let cur = null;
+ for (const el of heads) {
+ if (el.getBoundingClientRect().top <= 80) cur = el.id;
+ }
+ links.forEach(a => a.classList.toggle("on", a.hash.slice(1) === cur));
+ }
+ addEventListener("scroll", onScroll, { passive: true });
+ onScroll();
+})();
+</script>
+<script>
+(() => {
+ const imgs = [...document.querySelectorAll("main figure.doc img")];
+ if (!imgs.length) return;
+ const lb = document.getElementById("lb");
+ const lbImg = document.getElementById("lb-img");
+ const lbCap = document.getElementById("lb-cap");
+ const btnClose = document.getElementById("lb-close");
+ const btnPrev = document.getElementById("lb-prev");
+ const btnNext = document.getElementById("lb-next");
+ const btnFit = document.getElementById("lb-fit");
+ const btnNative = document.getElementById("lb-native");
+ const btnOpen = document.getElementById("lb-open");
+ let i = 0; let mode = "fit"; let lastTrigger = null;
+ function setMode(m) {
+ mode = m;
+ lbImg.classList.toggle("fit", m === "fit");
+ lbImg.classList.toggle("native", m === "native");
+ btnFit.classList.toggle("on", m === "fit");
+ btnNative.classList.toggle("on", m === "native");
+ }
+ function focusables() { return [...lb.querySelectorAll("button")].filter(el => !el.disabled); }
+ imgs.forEach((img, idx) => {
+ img.setAttribute("tabindex", "0");
+ img.setAttribute("role", "button");
+ img.title = "Нажмите, чтобы увеличить";
+ const open = () => show(idx, img);
+ img.addEventListener("click", open);
+ img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+ });
+ function captionFor(img) {
+ const fig = img.closest("figure");
+ const cap = fig && fig.querySelector("figcaption");
+ if (!cap) return img.alt || "";
+ return (cap.innerText || "").trim();
+ }
+ function show(idx, trigger) {
+ if (trigger) lastTrigger = trigger;
+ i = (idx + imgs.length) % imgs.length;
+ const img = imgs[i];
+ if (!trigger) lastTrigger = lastTrigger || img;
+ lbImg.src = img.currentSrc || img.src;
+ lbImg.alt = img.alt || "";
+ lbCap.textContent = (i + 1) + " / " + imgs.length + " — " + captionFor(img);
+ setMode(mode);
+ lb.removeAttribute("hidden");
+ lb.classList.add("open");
+ document.body.style.overflow = "hidden";
+ btnClose.focus();
+ }
+ function hide() {
+ lb.classList.remove("open");
+ lb.setAttribute("hidden", "");
+ lbImg.removeAttribute("src");
+ document.body.style.overflow = "";
+ if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+ }
+ btnClose.addEventListener("click", hide);
+ btnPrev.addEventListener("click", () => show(i - 1));
+ btnNext.addEventListener("click", () => show(i + 1));
+ btnFit.addEventListener("click", () => setMode("fit"));
+ btnNative.addEventListener("click", () => setMode("native"));
+ btnOpen.addEventListener("click", () => { if (lbImg.src) window.open(lbImg.src, "_blank"); });
+ lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-stage")) hide(); });
+ addEventListener("keydown", e => {
+ if (!lb.classList.contains("open")) return;
+ if (e.key === "Escape") { e.preventDefault(); hide(); return; }
+ if (e.key === "ArrowLeft") show(i - 1);
+ if (e.key === "ArrowRight") show(i + 1);
+ if (e.key === "1") setMode("native");
+ if (e.key === "0") setMode("fit");
+ if (e.key === "Tab") {
+ const list = focusables();
+ if (!list.length) return;
+ const first = list[0], last = list[list.length - 1];
+ if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+ else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+ }
+ });
+})();
+</script>
+</body>
+</html>
+
