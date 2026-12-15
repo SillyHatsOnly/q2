@@ -237,6 +237,10 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <li><strong>Отходы смены</strong> (purge) — пластик, который принтер выплёвывает при смене цвета. Это ожидаемый расход, не поломка. Лоток под отходы — не то же самое, что контейнер силикагеля внутри Box.</li>
 <li><strong>Сушка в Box</strong> — нагрев воздуха в коробке по процедуре на экране (не то же самое, что простое хранение с силикагелем). Число влажности на экране — про воздух в модуле, не «% воды в прутке».</li>
 <li><strong>Match filament</strong> — экран перед печатью: откуда принтер берёт пластик (слот Box или EXT).</li>
+<li><strong>Bed Leveling</strong> — привычная проверка стола перед стартом; сеть и Box её не отменяют.</li>
+<li><strong>Sync</strong> — подтянуть слоты Box в Studio. На этом уроке только иконка у «Прутки» («список филаментов из BOX»); кнопку Sync info не жмём.</li>
+<li><strong>Черновая башня</strong> (prime tower) — столбик рядом с деталью при смене цвета: сопло вытирает старый цвет. Настройки не крутим.</li>
+<li><strong>Камера наблюдения</strong> — картинка с веба (Fluidd и т.п.). <strong>Камера печати</strong> — дверца / верхнее стекло / стол вокруг детали (вечер Г2). Это разные вещи.</li>
 <li><strong>Кронштейн Combo</strong> — крепление, чтобы Box и внешняя катушка стояли вместе.</li>
 <li><strong>Y-обход</strong> — Y-деталь (два входа, один выход), меняющая путь трубок мимо штатного хаба. Ставит преподаватель; это самоделка, не штатный режим wiki.</li>
 <li><strong>Чип на катушке</strong> — в документации QIDI его называют и NFC, и RFID. Если цвет сам не подхватился — задаёте вручную на экране (шаг ниже), это нормально.</li>
@@ -331,10 +335,16 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <img src="media/lesson-04-box/studio/ru-prepare-tag-1color.webp" alt="Бирка l4-tag-1color на столе Q2 в Studio">
 <figcaption class="cap">Studio 2.07 RU, вкладка Подготовка: бирка на столе Q2, размер около 40×25×2. На кадре пока один пруток и без синхронизации Box — слоты Box появятся после Sync с подключённым Box.</figcaption>
 </figure>
+<div class="imgrow">
 <figure class="doc">
 <img src="media/lesson-04-box/studio/ru-box-sync-filaments-tooltip.webp" alt="Подсказка: Синхронизировать список филаментов из BOX">
-<figcaption class="cap">На <strong>Подготовке</strong> у панели «Прутки» — иконка синхронизации с Box. Подсказка: <strong>«Синхронизировать список филаментов из BOX»</strong>. На этом уроке жмёте <strong>только её</strong>. Кнопку <strong>Sync info</strong> не трогаем.</figcaption>
+<figcaption class="cap">На <strong>Подготовке</strong> у панели «Прутки» — иконка синхронизации с Box. Подсказка: <strong>«Синхронизировать список филаментов из BOX»</strong>. На этом уроке жмёте <strong>только её</strong>.</figcaption>
 </figure>
+<figure class="doc">
+<img src="media/lesson-04-box/studio/ru-prepare-left-q2-sync-area.webp" alt="Профиль принтера Q2 и синяя кнопка Sync справа">
+<figcaption class="cap">Слева профиль <strong>Q2</strong> — ок. Синяя кнопка <strong>Sync</strong> справа (Sync info) — <strong>не жмите</strong>: на стенде 2.07 иногда закрывает программу. Нужна иконка у «Прутки», кадр слева.</figcaption>
+</figure>
+</div>
 <figure class="doc">
 <img src="media/lesson-04-box/studio/ru-box-filament-sync-dialog.webp" alt="Диалог: Синхронизировать информацию о филаментах BOX">
 <figcaption class="cap">Диалог Box: режим <strong>Сопоставление</strong> — Studio стыкует ваши строки со слотами Box. Галка «добавить неиспользуемые филаменты BOX»: без неё в список могут не попасть слоты, которые модель пока не использует. Затем <strong>Синхронизировать</strong>. Перед этим сохраните проект.</figcaption>
@@ -343,10 +353,16 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <img src="media/lesson-04-box/studio/ru-filament-panel-after-box-sync.webp" alt="Панель прутков после Sync: PETG в слотах Box">
 <figcaption class="cap">После успешного Sync: в «Прутках» видны цвета Box (здесь Generic PETG синий / фиолетовый / зелёный / красный). Строки слотов Box сами не трогаем и «−» не жмём. Лишнюю <em>ручную</em> строку убирает только преподаватель.</figcaption>
 </figure>
+<div class="imgrow">
 <figure class="doc">
 <img src="media/lesson-04-box/printer/screen-box-slot-load-menu.webp" alt="Экран: меню Load у слота BOX">
 <figcaption class="cap">На экране у слота: <strong>Edit</strong> / <strong>Load</strong>. Холодную нить силой не тяните. Из сопла должен выйти чистый цвет этой катушки.</figcaption>
 </figure>
+<figure class="doc">
+<img src="media/lesson-04-box/studio/ru-device-box-slots.webp" alt="Кнопки Извлечь, Unload и Load у слота">
+<figcaption class="cap">Те же действия в Studio/устройстве: <strong>Unload</strong> (выгрузка) и <strong>Load</strong>. «Извлечь» — соседний пункт; если неясно — к преподавателю. Холодную нить не тяните.</figcaption>
+</figure>
+</div>
 <ol class="steps">
 <li>Импорт: <strong>Файл</strong> → <strong>Импорт</strong> → <code>l4-tag-1color.stl</code>. Принтер <strong>Q2</strong>, сопло <strong>0,4</strong>, пластик с этикетки катушки в слоте.</li>
 <li><strong>Где стоит Box и дверца.</strong> Если Box стоит сверху на крышке — верхнее стекло снять нельзя. Тогда <strong>PLA со слота</strong> в этом положении не печатаем, пока преподаватель не решит иначе (переставить Box рядом или взять PETG со слота на этот заход). <strong>PETG</strong> — стекло обычно на месте; дверцу «как на лодочке» сами не копируете. Дверцу и стекло не угадывайте — диктует преподаватель для вашей машины.</li>
@@ -423,13 +439,19 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <figcaption class="cap">После «Да»: двухцветная пара на столе Q2 (здесь <code>l4-bicolor-base</code>, размер на карточке справа). Разным частям — разные слоты/цвета PETG.</figcaption>
 </figure>
 </div>
+<div class="imgrow">
+<figure class="doc">
+<img src="media/lesson-04-box/box/label-petg-purple.webp" alt="Этикетка катушки PETG, цвет Purple">
+<figcaption class="cap">Второй цвет для многоцвета: этикетка PETG Purple (без чипа — тип и цвет задаёте через Edit, как в вечере А).</figcaption>
+</figure>
 <figure class="doc">
 <img src="media/lesson-04-box/printer/screen-box1-slot-1a-petg.webp" alt="Экран BOX-1: слот 1A PETG">
-<figcaption class="cap">Перед многоцветом снова цепочка: на экране видны слоты BOX и отдельно EXT. Печать — только когда слоты совпали со Studio.</figcaption>
+<figcaption class="cap">Перед многоцветом снова четыре проверки: на экране слоты BOX и отдельно EXT. Печать — только когда слоты совпали со Studio.</figcaption>
 </figure>
+</div>
 <ol class="steps" start="4">
 <li>После <strong>Нарезать стол</strong> в блоке нарезки справа смотрите строки с <strong>граммами</strong> и <strong>временем</strong>. Отходы башни в RU часто названы «Объём сброса материала на черновой башне» — пишите эту строку, если есть; иначе то, что видно. Не подставляйте «нормы» из интернета. Если время больше, чем готовы ждать сегодня — останьтесь на биколорной паре.</li>
-<li>Сверьте цепочку слота: номер главный. Пока номер слота не совпал во всех четырёх местах — печать не начинаем.</li>
+<li>Сверьте четыре проверки слота: номер главный. Пока номер слота не совпал во всех четырёх местах — печать не начинаем.</li>
 <li>Первую смену цвета наблюдайте вместе с преподавателем, <strong>сбоку, не прижимаясь лицом к проёму</strong>. Дверцу сами не открывайте, к отходам не лезьте. Проветривание — с преподавателем.</li>
 <li>Из комнаты надолго не уходите, пока идёт многоцвет. При смене цвета оттенки на стыке могут смешаться — грязный шов в начале нового цвета сам по себе не брак катушки. Запишите, что увидели. Не решайте сами, что катушка «испорчена» или пластик «влажный» — причину разберёте с преподавателем.</li>
 <li>Катушка кончилась посреди печати — Stop, на горячую сами не перезаправляем, зовите преподавателя. Автоподмену катушки на этом уроке не ждите.</li>
@@ -490,10 +512,16 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; 
 <figcaption class="cap">Фитинг трубки и синий клипс (PC4): клипс держит трубку, чтобы не выскочила. Фитинги под Y ставит только преподаватель.</figcaption>
 </figure>
 </div>
+<div class="imgrow">
 <figure class="doc">
 <img src="media/lesson-04-box/box/tube-hub-routing.webp" alt="Трубка PTFE и соединитель у хаба">
 <figcaption class="cap">Маршрут трубки у принтера: PTFE и соединитель. Трубки — до щелчка/упора; не давить и не подпиливать.</figcaption>
 </figure>
+<figure class="doc">
+<img src="media/lesson-04-box/box/slot-closeup-feed.webp" alt="Четыре трубки от Box к принтеру, фитинг с синим кольцом">
+<figcaption class="cap">Четыре трубки от Box к принтеру: фитинг до упора. Красный ярлык на кадре — заводская подсказка про фиксацию трубки.</figcaption>
+</figure>
+</div>
 <ol class="steps">
 <li>Напечатайте кронштейн, <strong>один материал на деталь</strong> (не смесь типов с Г2). Ссылка: <a href="https://www.printables.com/model/1494002-qidi-q2-q2c-spool-holder-and-box-hub-bracket">Printables 1494002</a> — лицензию с страницы Printables в журнал в день скачивания. При необходимости смещение хаба: <a href="https://www.printables.com/model/1627564-qidi-box-hub-offsetter">1627564</a> — лицензию тоже в журнал.</li>
 <li>Y: <a href="https://www.printables.com/model/1413138-bowden-y-splitter-for-qidi-box-ams-pc4-m6">Printables 1413138</a> — лицензию в журнал. <strong>Не печатаете</strong>, пока преподаватель не скажет, что наконечники на вашей трубке подходят под PC4-M6. Иначе деталь выйдет не на вашу трубку.</li>
