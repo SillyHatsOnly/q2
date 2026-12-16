@@ -22,7 +22,7 @@
 |------|--------|------------------|---------|
 | Лоток отходов смены (2 части) | [Printables 1428946](https://www.printables.com/model/1428946-purge-poop-waste-bin-box-for-qidi-q2) | Slaw | Корпус + ящик; вечер В после учебной пары; 2 цвета PETG ок |
 | Сосуд силикагеля в Box | [Printables 1636883](https://www.printables.com/model/1636883-qidi-box-desiccant-vessel-qidi-q2-qidi-plus-4-qidi) | Smoothbrain | Большой объём; термостойкий пластик; вечер Б |
-| Benchbin (опция) | [Printables 937776](https://www.printables.com/model/937776-the-benchbin-multi-color-3d-printing-torture-test) | Prusa Research | Долгий многоцветный тест; после пары и лотка |
+| Benchbin (финал L4) | [Printables 937776](https://www.printables.com/model/937776-the-benchbin-multi-color-3d-printing-torture-test) | Prusa Research | Вечер Д; зачёт уровня; после А–Г3 |
 | Кронштейн Combo Q2 | [Printables 1494002](https://www.printables.com/model/1494002-qidi-q2-q2c-spool-holder-and-box-hub-bracket) | Stur0067 | Q2/Q2C; PETG; посадка — только с преподавателем |
 | Смещение хаба под Y (опция) | [Printables 1627564](https://www.printables.com/model/1627564-qidi-box-hub-offsetter) | Stur0067 | Если нужен зазор под Y |
 | Y-обход PTFE | [Printables 1413138](https://www.printables.com/model/1413138-bowden-y-splitter-for-qidi-box-ams-pc4-m6) | GoodHope | PC4-M6; трубка 4×3; самодельная переделка |
