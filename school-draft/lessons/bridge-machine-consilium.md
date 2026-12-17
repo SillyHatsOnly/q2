@@ -5,9 +5,10 @@
 **План (после правок):** [`../school-plan-level-bridge-machine.md`](../school-plan-level-bridge-machine.md)  
 **Raw плана:** https://raw.githubusercontent.com/SillyHatsOnly/q2/main/school-draft/school-plan-level-bridge-machine.md  
 
-Страницы ученика ещё нет. Следующий шаг автора: блокеры стенда → `level-05-podrobno.html`.  
+Страницы ученика ещё нет.  
+**Скелет:** [`05-machine-page-skeleton.md`](05-machine-page-skeleton.md) (Claude 17.12 + **А2 сопло 0.4→0.6**).  
+Следующий шаг: блокеры стенда (кадры + А2) → `level-05-podrobno.html`.  
 Указатели L1–L4: grep; остатки «Fusion = 5» — отдельный коммит сейчас.
-
 ---
 
 ## Итог консилиума (коротко)
